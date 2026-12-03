@@ -45,7 +45,7 @@
 
     q("003", "Du kjører 26 km/t over fartsgrensen i en 60-sone. Hva risikerer du?",
       "Ты превысил скорость на 26 км/ч в зоне 60. Чем это грозит?",
-      [["Tap av førerkort", "Лишением прав"], ["Bare et gebyr", "Только штрафом", "Ved så stort avvik holder det ikke med bare gebyr, du mister også førerkortet.", "При таком большом превышении одним штрафом не отделаешься — заберут ещё и права."], ["Én prikk", "Одним баллом", "Én prikk gjelder ved mindre overtredelser, ikke ved 26 km/t over i en lavfartssone.", "Один балл дают за меньшие превышения, а не за 26 км/ч сверх в зоне с низким лимитом."], ["Ingenting hvis vegen var tom", "Ничем, если дорога была пустая", "Fartsgrensen gjelder uansett trafikkmengde, det finnes ikke noe unntak for tom veg.", "Ограничение скорости действует независимо от трафика — исключения для пустой дороги нет."]],
+      [["Tap av førerkort", "Лишением прав"], ["Bare et gebyr", "Только штрафом", "Ved så stort avvik holder det ikke med bare gebyr, du mister også førerkortet.", "При таком большом превышении одним штрафом не отделаешься — заберут ещё и права."], ["Én prikk", "Одним баллом", "Fartsovertredelser gir ikke 1 prikk: små gir bare bot, større gir 2 eller 3 prikker, og 26 km/t over i en 60-sone gir tap av førerkortet.", "За скорость одного балла не дают: за небольшое превышение — только штраф, за большее — 2 или 3 балла, а +26 км/ч в зоне 60 — лишение прав."], ["Ingenting hvis vegen var tom", "Ничем, если дорога была пустая", "Fartsgrensen gjelder uansett trafikkmengde, det finnes ikke noe unntak for tom veg.", "Ограничение скорости действует независимо от трафика — исключения для пустой дороги нет."]],
       "Tapsforskriften § 2-2: der fartsgrensen er 60 km/t eller lavere, mister du normalt førerkortet ved 26 km/t eller mer over grensen. Ved 70 og 80 er terskelen 36 km/t over, og på motorveg med 100 eller 110 er den 41 km/t over.",
       "Tapsforskriften § 2-2: где ограничение 60 и ниже, права обычно отбирают при превышении на 26 км/ч и более. При 70 и 80 порог — 36 км/ч, на автомагистрали со 100 или 110 — 41 км/ч.",
       "В зоне 30 превышение на 26 (то есть 56 км/ч) — уже лишение. Низкие зоны особенно опасны для прав."),
@@ -66,7 +66,7 @@
 
     q("006", "Hvor fort kan du kjøre i et gatetun?",
       "С какой скоростью можно ехать в жилой зоне (gatetun)?",
-      [["Gangfart, det vil si omtrent 5–10 km/t", "Скорость пешехода, примерно 5–10 км/ч"], ["30 km/t", "30 км/ч", "30 km/t er en vanlig soneskilt-grense, men i gatetun gjelder gangfart, ikke 30.", "30 км/ч — типичный лимит по знаку зоны, но в gatetun действует скорость пешехода, а не 30."], ["20 km/t", "20 км/ч", "20 km/t er fortsatt for fort for et gatetun, der farten skal tilsvare gange.", "20 км/ч всё ещё слишком быстро для gatetun — там скорость должна быть как у пешехода."], ["50 km/t hvis ingen barn er ute", "50 км/ч, если детей нет", "Regelen gjelder uansett om barn er synlige der og da, gatetun har alltid gangfart.", "Правило действует независимо от того, видны ли дети рядом — в gatetun всегда скорость пешехода."]],
+      [["Gangfart, det vil si like fort som en som går (rundt 5–6 km/t)", "Скорость пешехода — как идущий человек (около 5–6 км/ч)"], ["30 km/t", "30 км/ч", "30 km/t er en vanlig soneskilt-grense, men i gatetun gjelder gangfart, ikke 30.", "30 км/ч — типичный лимит по знаку зоны, но в gatetun действует скорость пешехода, а не 30."], ["20 km/t", "20 км/ч", "20 km/t er fortsatt for fort for et gatetun, der farten skal tilsvare gange.", "20 км/ч всё ещё слишком быстро для gatetun — там скорость должна быть как у пешехода."], ["50 km/t hvis ingen barn er ute", "50 км/ч, если детей нет", "Regelen gjelder uansett om barn er synlige der og da, gatetun har alltid gangfart.", "Правило действует независимо от того, видны ли дети рядом — в gatetun всегда скорость пешехода."]],
       "I gatetun skal du kjøre i gangfart og vike for gående. Gående kan bruke hele gaten.",
       "В gatetun едешь со скоростью пешехода и уступаешь пешеходам. Они могут ходить по всей улице.",
       "Gatetun и gågate: ты гость на территории пешеходов."),
@@ -74,7 +74,7 @@
     /* ---------- Алкоголь, телефон, внимание ---------- */
     q("007", "Hva er promillegrensen for bilførere i Norge?",
       "Какой допустимый уровень алкоголя в крови для водителя в Норвегии?",
-      [["0,2 promille", "0,2 промилле"], ["0,5 promille", "0,5 промилле", "0,5 er grensen i mange andre land, men i Norge er den lavere, 0,2.", "0,5 — лимит во многих других странах, но в Норвегии он ниже — 0,2."], ["0,8 promille", "0,8 промилле", "0,8 er fire ganger den norske grensen på 0,2. Over 0,5 promille mister du førerkortet og risikerer fengsel, ikke bare bot.", "0,8 — это в четыре раза выше норвежского лимита 0,2. Свыше 0,5 промилле обычно грозит реальный тюремный срок, а не только штраф."], ["0,0 promille", "0,0 промилле", "Grensen er ikke null, den er 0,2 promille.", "Лимит не нулевой, а 0,2 промилле."]],
+      [["0,2 promille", "0,2 промилле"], ["0,5 promille", "0,5 промилле", "0,5 er grensen i mange andre land, men i Norge er den lavere, 0,2.", "0,5 — лимит во многих других странах, но в Норвегии он ниже — 0,2."], ["0,8 promille", "0,8 промилле", "0,8 er fire ganger den norske grensen på 0,2. Over 0,5 promille mister du førerkortet og risikerer fengsel, ikke bare bot.", "0,8 — это в четыре раза выше норвежского лимита 0,2. Свыше 0,5 промилле лишают прав и грозит тюремный срок (условный или реальный), а не только штраф."], ["0,0 promille", "0,0 промилле", "Grensen er ikke null, den er 0,2 promille.", "Лимит не нулевой, а 0,2 промилле."]],
       "Promillegrensen er 0,2. I praksis betyr det at du ikke skal drikke alkohol i det hele tatt før du kjører.",
       "Допустимый предел 0,2 промилле. На практике это означает: перед вождением не пить вообще.",
       "0,2 — одно из самых строгих ограничений в Европе. Одна кружка пива уже риск потерять права."),
@@ -84,7 +84,7 @@
       [["Ikke sikkert: kroppen bryter ned omtrent 0,1–0,15 promille i timen", "Не факт: организм выводит примерно 0,1–0,15 промилле в час"], ["Ja, etter søvn er alkoholen borte", "Да, после сна алкоголь выходит", "Søvn i seg selv bryter ikke ned alkohol raskere, det er bare tiden som teller.", "Сон сам по себе не ускоряет распад алкоголя, важно только количество прошедшего времени."], ["Ja, hvis du spiser frokost", "Да, если позавтракать", "Mat kan bremse opptaket før du drikker, men fjerner ikke alkoholen som allerede er i blodet.", "Еда может замедлить всасывание до того, как выпьешь, но не убирает уже попавший в кровь алкоголь."], ["Ja, kaffe nøytraliserer alkohol", "Да, кофе нейтрализует алкоголь", "Kaffe gjør deg bare mer våken, det påvirker ikke promillen i det hele tatt.", "Кофе лишь бодрит, на промилле в крови он никак не влияет."]],
       "Etter en fuktig kveld kan du fortsatt ha promille neste morgen. Verken søvn, kaffe eller mat gjør deg edru raskere.",
       "После обильного вечера утром в крови ещё может быть алкоголь. Ни сон, ни кофе, ни еда не ускоряют отрезвление.",
-      "«Dagen derpå»-кjøring — частая причина лишения прав. Если сомневаешься, не садись за руль."),
+      "«Dagen derpå»-kjøring — частая причина лишения прав. Если сомневаешься, не садись за руль."),
 
     q("009", "Hva skjer hvis du bruker håndholdt mobiltelefon under kjøring (2026)?",
       "Что будет за использование мобильного телефона в руке во время вождения (2026)?",
@@ -95,7 +95,7 @@
 
     q("010", "Hva er forelegget for å kjøre på rødt lys (2026)?",
       "Какой штраф за проезд на красный (2026)?",
-      [["10 750 kr og 3 prikker", "10 750 крон и 3 балла"], ["4 100 kr", "4 100 крон", "4 100 kr er satsen for manglende lys, ikke for kjøring på rødt lys.", "4 100 крон — это ставка за отсутствие света, а не за проезд на красный."], ["1 250 kr og 1 prikk", "1 250 крон и 1 балл", "Denne lave satsen gjelder ved en liten fartsovertredelse, ikke ved rødt lys.", "Такая маленькая сумма — это за небольшое превышение скорости, а не за красный свет."], ["Bare prikker, ingen bot", "Только баллы, без штрафа", "Overtredelsen gir alltid både gebyr og prikker samtidig, ikke bare det ene.", "Нарушение всегда даёт и штраф, и баллы вместе, а не что-то одно."]],
+      [["10 750 kr og 3 prikker", "10 750 крон и 3 балла"], ["4 100 kr", "4 100 крон", "4 100 kr er satsen for manglende lys, ikke for kjøring på rødt lys.", "4 100 крон — это ставка за отсутствие света, а не за проезд на красный."], ["1 250 kr og 1 prikk", "1 250 крон и 1 балл", "1 250 kr er satsen for inntil 5 km/t for fort, og den gir ingen prikker. Rødt lys gir 10 750 kr og 3 prikker.", "1 250 крон — это штраф за превышение до 5 км/ч, и баллов за него нет. Красный свет — 10 750 крон и 3 балла."], ["Bare prikker, ingen bot", "Только баллы, без штрафа", "Overtredelsen gir alltid både gebyr og prikker samtidig, ikke bare det ene.", "Нарушение всегда даёт и штраф, и баллы вместе, а не что-то одно."]],
       "Kjøring på rødt lys, brudd på vikeplikt, ulovlig forbikjøring og for kort avstand koster alle 10 750 kr og 3 prikker.",
       "Проезд на красный, невыполнение обязанности уступить, незаконный обгон и слишком короткая дистанция — по 10 750 крон и 3 балла каждый.",
       "Четыре нарушения «по 10 750 и 3 балла»: красный, vikeplikt, обгон, дистанция. Два таких за два года у новичка — прощай, права."),
@@ -107,10 +107,10 @@
       "Отсутствие или неправильное использование света — 4 100 крон. Ближний свет или ходовые огни обязательны круглосуточно.",
       "Проверь перед выездом: свет включён? Парковочных огней недостаточно."),
 
-    q("012", "Må du bruke nærlys om dagen i Norge?",
-      "Нужно ли включать ближний свет днём в Норвегии?",
-      [["Ja, alltid, også i dagslys", "Да, всегда, даже днём"], ["Nei, bare i mørket", "Нет, только в темноте", "Regelen gjelder hele døgnet, ikke bare når det er mørkt.", "Правило действует круглые сутки, а не только в темноте."], ["Bare om vinteren", "Только зимой", "Kravet gjelder hele året, ikke bare vintermånedene.", "Требование действует весь год, а не только зимой."], ["Bare utenfor byen", "Только за городом", "Nærlys er påbudt både i byen og utenfor, det er ingen forskjell.", "Ближний свет обязателен и в городе, и за городом — разницы нет."]],
-      "I Norge er det påbudt å kjøre med nærlys eller kjørelys hele døgnet, hele året.",
+    q("012", "Må du kjøre med lys på om dagen i Norge?",
+      "Нужно ли в Норвегии ездить днём с включённым светом?",
+      [["Ja, alltid: nærlys eller kjørelys, også i dagslys", "Да, всегда: ближний свет или дневные ходовые огни, даже днём"], ["Nei, bare i mørket", "Нет, только в темноте", "Regelen gjelder hele døgnet, ikke bare når det er mørkt.", "Правило действует круглые сутки, а не только в темноте."], ["Bare om vinteren", "Только зимой", "Kravet gjelder hele året, ikke bare vintermånedene.", "Требование действует весь год, а не только зимой."], ["Bare utenfor byen", "Только за городом", "Lys er påbudt både i byen og utenfor, det er ingen forskjell.", "Свет обязателен и в городе, и за городом — разницы нет."]],
+      "Trafikkreglene § 15 nr 1: under kjøring skal nærlys, fjernlys eller godkjent kjørelys alltid være på – hele døgnet, hele året.",
       "В Норвегии обязательно ехать с ближним светом или ходовыми огнями круглосуточно, круглый год.",
       "На экзамене это первое, на что смотрят при выезде."),
 
@@ -211,14 +211,14 @@
 
     q("026", "Hvor nær et busstopp-skilt er det forbudt å stanse?",
       "Как близко к знаку автобусной остановки запрещено останавливаться?",
-      [["Nærmere enn 20 meter", "Ближе 20 метров"], ["Nærmere enn 5 meter", "Ближе 5 метров", "5 meter er for lite, kravet ved busstopp er 20 meter.", "5 м слишком мало, требование у автобусной остановки — 20 м."], ["Nærmere enn 50 meter", "Ближе 50 метров", "50 meter er mer enn det faktiske kravet på 20 meter.", "50 м больше реального требования в 20 м."], ["Det er tillatt hvis bussen ikke kommer", "Можно, если автобуса нет", "Forbudet gjelder uansett om en buss er på vei eller ikke.", "Запрет действует независимо от того, едет автобус или нет."]],
-      "Stans er forbudt nærmere enn 20 meter fra skilt for holdeplass for buss, drosje eller sporvogn.",
-      "Остановка запрещена ближе 20 м от знака остановки автобуса, такси или трамвая.",
+      [["Nærmere enn 20 meter", "Ближе 20 метров"], ["Nærmere enn 5 meter", "Ближе 5 метров", "5 meter er for lite, kravet ved busstopp er 20 meter.", "5 м слишком мало, требование у автобусной остановки — 20 м."], ["Nærmere enn 50 meter", "Ближе 50 метров", "50 meter er mer enn det faktiske kravet på 20 meter.", "50 м больше реального требования в 20 м."], ["Nærmere enn 10 meter", "Ближе 10 метров", "10 meter er for lite, grensen ved holdeplass er 20 meter.", "10 м мало — у остановки предел 20 м."]],
+      "Stans er forbudt nærmere enn 20 meter fra skilt for holdeplass for buss, drosje eller sporvogn. Unntak: kort av- eller påstigning er lov når det ikke hindrer buss, drosje eller sporvogn (trafikkreglene § 17 nr 1 h).",
+      "Остановка запрещена ближе 20 м от знака остановки автобуса, такси или трамвая. Исключение: короткая посадка или высадка пассажира, если она не мешает автобусу, такси или трамваю (trafikkreglene § 17 nr 1 h).",
       "20 м — примерно 4 машины. Автобусу нужно место, чтобы подъехать к бордюру."),
 
     q("027", "Hva er forskjellen på «stans» og «parkering»?",
       "В чём разница между «stans» (остановка) и «parkering» (парковка)?",
-      [["Stans er kort stopp for av- og pålessing; parkering er all annen hensetting", "Остановка (stans) — короткая, для посадки или выгрузки; парковка (parkering) — любое другое оставление машины"], ["Stans er under 5 minutter, parkering er over", "Остановка — меньше 5 минут, парковка — больше", "Skillet handler ikke om et bestemt tidspunkt som 5 minutter, men om formålet med stoppet.", "Разница не в конкретном времени вроде 5 минут, а в цели остановки."], ["Det er det samme", "Это одно и то же", "Begrepene har ulik juridisk betydning og ulike regler, de er ikke det samme.", "У этих понятий разное юридическое значение и разные правила — это не одно и то же."], ["Parkering er bare på P-plass", "Парковка — только на парковочной площадке", "Parkering kan skje hvor som helst du lovlig setter fra deg bilen, ikke bare på P-plass.", "Парковкой считается оставление машины где угодно по правилам, а не только на официальной стоянке."]],
+      [["Stans er kortest mulig stopp for av- eller påstigning eller av- og pålessing; parkering er all annen hensetting", "Остановка (stans) — кратчайшая, для посадки/высадки людей или погрузки/выгрузки; парковка (parkering) — любое другое оставление машины"], ["Stans er under 5 minutter, parkering er over", "Остановка — меньше 5 минут, парковка — больше", "Skillet handler ikke om et bestemt tidspunkt som 5 minutter, men om formålet med stoppet.", "Разница не в конкретном времени вроде 5 минут, а в цели остановки."], ["Det er det samme", "Это одно и то же", "Begrepene har ulik juridisk betydning og ulike regler, de er ikke det samme.", "У этих понятий разное юридическое значение и разные правила — это не одно и то же."], ["Parkering er bare på P-plass", "Парковка — только на парковочной площадке", "Parkering kan skje hvor som helst du lovlig setter fra deg bilen, ikke bare på P-plass.", "Парковкой считается оставление машины где угодно по правилам, а не только на официальной стоянке."]],
       "Stans: kortvarig stopp for av- eller påstigning eller lasting. Parkering: enhver hensetting som ikke er stans, uansett om føreren sitter i bilen.",
       "Stans: кратковременная остановка для посадки, высадки или погрузки. Parkering: любое другое оставление машины, даже если водитель сидит внутри.",
       "Сидеть в машине и ждать друга 10 минут — это уже parkering, а не stans."),
@@ -263,11 +263,11 @@
       "Не «прижимайся» к обочине заранее и не блокируй — езжай до конца полосы и вливайся через одного."),
 
     /* ---------- Приоритет и особые случаи ---------- */
-    q("033", "Hvem må du alltid vike for, uansett skilt?",
-      "Кому ты всегда должен уступать, независимо от знаков?",
-      [["Sporvogn (trikk)", "Трамваю"], ["Busser", "Автобусам", "Busser har ikke automatisk forkjørsrett overalt, det er sporvogn som har spesialregelen.", "У автобусов нет автоматического приоритета везде — особое правило именно для трамвая."], ["Lastebiler", "Грузовикам", "Kjøretøyets størrelse gir ikke forkjørsrett, det er sporvognen som alltid har det.", "Размер машины не даёт приоритета — он всегда у трамвая."], ["Taxier", "Такси", "Taxier har ingen spesiell forkjørsrett, det gjelder sporvogn.", "У такси нет особого приоритета — он у трамвая."]],
-      "Trafikkreglene § 10 nr 2: trafikanter skal gi fri veg og om nødvendig stanse for sporvogn og jernbanetog. Sporvognen kan ikke svinge unna, og bremselengden er lang.",
-      "Trafikkreglene § 10 nr 2: все участники движения обязаны уступать дорогу трамваю и поезду и при необходимости останавливаться. Трамвай не может свернуть, а тормозной путь у него длинный.",
+    q("033", "Hvem skal du gi fri veg for, også når du selv kommer fra høyre i et kryss uten skilt og lys?",
+      "Кому ты обязан уступить, даже если сам подъезжаешь справа к перекрёстку без знаков и светофора?",
+      [["Sporvogn (trikk)", "Трамваю"], ["Busser", "Автобусам", "Busser har ikke automatisk forkjørsrett overalt, det er sporvogn som har spesialregelen.", "У автобусов нет автоматического приоритета везде — особое правило именно для трамвая."], ["Lastebiler", "Грузовикам", "Kjøretøyets størrelse gir ikke forkjørsrett. Det er sporvogn (og tog) som trafikkreglene § 10 nr 2 gir fri veg.", "Размер машины приоритета не даёт. По trafikkreglene § 10 nr 2 уступают трамваю (и поезду)."], ["Taxier", "Такси", "Taxier har ingen spesiell forkjørsrett, det gjelder sporvogn.", "У такси нет особого приоритета — он у трамвая."]],
+      "Trafikkreglene § 10 nr 2: trafikanter skal gi fri veg og om nødvendig stanse for sporvogn og jernbanetog. Sporvognen kan ikke svinge unna, og bremselengden er lang. I lyskryss gjelder likevel lyssignalet (§ 3 nr 1).",
+      "Trafikkreglene § 10 nr 2: все участники движения обязаны уступать дорогу трамваю и поезду и при необходимости останавливаться. Трамвай не может свернуть, а тормозной путь у него длинный. Но на перекрёстке со светофором действует светофор (§ 3 nr 1).",
       "Актуально в Oslo, Bergen и Trondheim: трамвай едет первым, даже если ты справа."),
 
     q("034", "Hva betyr blinkende gult lys i et trafikklys?",
@@ -390,7 +390,7 @@
       [["En avgift for å kjøre med piggdekk i enkelte storbyer som Oslo, Bergen og Trondheim", "Сбор за использование шипованных шин в некоторых крупных городах, например Осло, Бергене и Тронхейме"], ["En bot for å ikke ha piggdekk om vinteren", "Штраф за отсутствие шипованных шин зимой", "Det er ingen bot for å mangle piggdekk, gebyret er tvert imot for å bruke piggdekk i bestemte byer.", "Штрафа за отсутствие шипов нет — сбор наоборот берут за использование шипов в определённых городах."], ["En avgift alle bileiere betaler uansett dekktype", "Сбор, который платят все владельцы машин независимо от типа шин", "Gebyret gjelder bare biler med piggdekk i noen byer, ikke alle bileiere.", "Сбор касается только машин на шипах в некоторых городах, а не всех автовладельцев."], ["Et gebyr for å bytte dekk på verksted", "Плата за замену шин в автосервисе", "Dette har ingenting med verkstedtjenester å gjøre, det er en avgift for å kjøre med piggdekk i sonen.", "К услугам автосервиса это отношения не имеет — это плата за езду на шипах в зоне сбора."]],
       "I Oslo, Bergen og Trondheim må du betale piggdekkgebyr for å kjøre med piggdekk i gebyrsonen. Stavanger og Kristiansand avviklet ordningen i 2023.",
       "В Осло, Бергене и Тронхейме за езду на шипованных шинах в зоне сбора нужно платить piggdekkgebyr. Ставангер и Кристиансанн отменили сбор в 2023 году.",
-      "Купи сезонный абонемент заранее онлайн — это обычно дешевле, чем платить при каждом въезде."),
+      "Если часто ездишь на шипах, купи сезонный талон заранее онлайн — обычно это дешевле, чем покупать дневные."),
 
     q("051", "Hvor stor avstand bør du minst holde til en syklist når du kjører forbi?",
       "Какое минимальное расстояние нужно соблюдать при обгоне велосипедиста?",
@@ -415,7 +415,7 @@
 
     q("054", "Du kjører ut av en rundkjøring, og fotgjengere står klare til å krysse gangfeltet ved utkjørselen. Hvem har vikeplikt?",
       "Ты выезжаешь с круга, и пешеходы готовы перейти дорогу по переходу на выезде. У кого обязанность уступить?",
-      [["Du har vikeplikt for fotgjengerne i gangfeltet", "Ты обязан уступить пешеходам на переходе"], ["Fotgjengerne må vente til alle biler har kjørt ut", "Пешеходы должны ждать, пока все машины не выедут", "Det er tvert imot bilføreren som har vikeplikt for fotgjengerne, ikke omvendt.", "Наоборот, именно водитель обязан уступить пешеходам, а не они машине."], ["Den som kommer først har forrang", "Преимущество у того, кто подошёл первым", "Ved gangfelt gjelder ikke prinsippet «først til mølla», bilføreren har alltid vikeplikt.", "У перехода принцип «кто первый» не действует — водитель всегда обязан уступить."], ["Vikeplikten avhenger av hvor fort du kjører", "Обязанность уступить зависит от того, с какой скоростью ты едешь", "Farten din endrer ikke vikeplikten, den gjelder uansett hastighet.", "Скорость не меняет обязанность уступить — она действует независимо от того, как быстро ты едешь."]],
+      [["Du har vikeplikt for fotgjengerne i gangfeltet", "Ты обязан уступить пешеходам на переходе"], ["Fotgjengerne må vente til alle biler har kjørt ut", "Пешеходы должны ждать, пока все машины не выедут", "Det er tvert imot bilføreren som har vikeplikt for fotgjengerne, ikke omvendt.", "Наоборот, именно водитель обязан уступить пешеходам, а не они машине."], ["Den som kommer først har forrang", "Преимущество у того, кто подошёл первым", "Ved gangfelt uten lys eller politi gjelder ikke «først til mølla»: du har vikeplikt for gående som er i eller på veg ut i gangfeltet (§ 9 nr 2).", "На нерегулируемом переходе принцип «кто первый» не действует: ты уступаешь пешеходам, которые на переходе или выходят на него (§ 9 nr 2)."], ["Vikeplikten avhenger av hvor fort du kjører", "Обязанность уступить зависит от того, с какой скоростью ты едешь", "Farten din endrer ikke vikeplikten, den gjelder uansett hastighet.", "Скорость не меняет обязанность уступить — она действует независимо от того, как быстро ты едешь."]],
       "Gangfelt ved utkjørsel fra rundkjøring fungerer som alle andre gangfelt: bilister har vikeplikt for fotgjengere som er i ferd med å krysse eller står klare til det.",
       "Переход на выезде с круга работает так же, как любой другой переход: водители обязаны уступать пешеходам, которые переходят или готовы перейти дорогу.",
       "Не расслабляйся сразу после круга — переход на выезде такой же «настоящий», как и любой другой."),
@@ -571,15 +571,15 @@
       "Снежные брустверы от уборки могут перекрывать обзор на перекрёстке, даже если формально знаков про это нет. Снизь скорость, будь готов остановиться и аккуратно продвигайся вперёд, пока не появится свободный обзор, прежде чем ехать дальше.",
       "Не видишь дорогу за сугробом — веди себя так, будто там точно кто-то есть."),
 
-    qm("m16", "Hvem har normalt lov til å kjøre i kollektivfelt, i tillegg til buss og taxi? Velg alle riktige.", "Кому, помимо автобусов и такси, обычно разрешено ехать по полосе для общественного транспорта? Выбери все верные.", [
+    qm("m16", "Hvem har normalt lov til å kjøre i kollektivfelt, i tillegg til buss? Velg alle riktige.", "Кому, помимо автобусов, обычно разрешено ехать по полосе для общественного транспорта? Выбери все верные.", [
       ["Elbil (elektrisk bil)", "Электромобиль", true],
       ["Motorsykkel og moped", "Мотоцикл и мопед", true],
       ["Utrykningskjøretøy med blålys i tjeneste", "Спецтранспорт с включённой мигалкой при исполнении", true],
       ["Vanlig bensin- eller dieselbil med bare føreren om bord", "Обычная бензиновая или дизельная машина только с водителем", false, "En vanlig bensin- eller dieselbil uten passasjerer har ikke generell adgang til kollektivfelt, med mindre lokal skilting sier noe annet.", "Обычная бензиновая или дизельная машина без пассажиров по умолчанию не имеет права ехать по полосе для общественного транспорта, если местные знаки не разрешают иное."]
     ],
-    "Trafikkreglene § 5 nr. 2 åpner kollektivfeltet, i tillegg til buss og taxi, også for elbil, hydrogenbil, motorsykkel og moped, vanlig sykkel, elsparkesykkel og utrykningskjøretøy i tjeneste. En vanlig fossilbil med bare føreren har ikke generell adgang.",
-    "Trafikkreglene § 5 nr. 2, помимо автобусов и такси, разрешает ехать по полосе для общественного транспорта электромобилям, машинам на водороде, мотоциклам и мопедам, обычным велосипедам, электросамокатам и спецтранспорту при исполнении. Обычная машина на бензине или дизеле только с водителем такого права не имеет.",
-    "Запоминай списком: элбиль, водород, мото/мопед, велосипед/самокат, спецслужбы — и автобус с такси, конечно."),
+    "Trafikkreglene § 5 nr. 2 åpner kollektivfeltet, i tillegg til buss, også for elbil, hydrogenbil, motorsykkel og moped, vanlig sykkel, elsparkesykkel og utrykningskjøretøy i tjeneste. En vanlig fossilbil med bare føreren har ikke generell adgang. Taxi med taklykt kan bruke feltet når skiltet sier «for buss og drosje» (skilt 508.2).",
+    "Trafikkreglene § 5 nr. 2, помимо автобусов, разрешает ехать по полосе для общественного транспорта электромобилям, машинам на водороде, мотоциклам и мопедам, обычным велосипедам, электросамокатам и спецтранспорту при исполнении. Обычная машина на бензине или дизеле только с водителем такого права не имеет.",
+    "Запоминай списком: элбиль, водород, мото/мопед, велосипед/самокат, спецслужбы — и автобус, конечно. Такси — только если на знаке «buss og drosje»."),
 
     /* ---------- Несколько правильных ответов ---------- */
     qm("m01", "Hvilket utstyr er lovpålagt å ha i en personbil? Velg alle riktige.", "Какое оборудование обязательно по закону в легковой машине? Выбери все верные.", [
@@ -608,8 +608,8 @@
       ["I vegkryss og nærmere enn 5 meter fra krysset", "На перекрёстке и ближе 5 м от него", true],
       ["På alle veger med fartsgrense 50 km/t", "На всех дорогах с лимитом 50", false, "Fartsgrensen bestemmer ikke om stans er forbudt; det avgjøres av skilt og de faste avstandsreglene.", "Лимит скорости не определяет запрет остановки — его задают знаки и правила дистанций."]
     ],
-    "Trafikkreglene § 17: stans er forbudt i vegkryss og nærmere enn 5 meter fra krysset, nærmere enn 5 meter foran gangfelt og innenfor 20 meter fra holdeplasskilt.",
-    "Trafikkreglene § 17: остановка запрещена на перекрёстке и ближе 5 м от него, ближе 5 м перед переходом и в пределах 20 м от знака остановки транспорта.",
+    "Trafikkreglene § 17: stans er forbudt i vegkryss og nærmere enn 5 meter fra krysset, nærmere enn 5 meter foran gangfelt og innenfor 20 meter fra holdeplasskilt (unntatt kort av- eller påstigning som ikke hindrer bussen).",
+    "Trafikkreglene § 17: остановка запрещена на перекрёстке и ближе 5 м от него, ближе 5 м перед переходом и в пределах 20 м от знака остановки транспорта (кроме короткой посадки или высадки, если она не мешает автобусу).",
     "Две цифры: 5 м (переход, перекрёсток) и 20 м (остановка автобуса/трамвая)."),
 
     qm("m04", "Hvem har du vikeplikt for når du kjører ut fra en parkeringsplass? Velg alle riktige.", "Кому ты уступаешь, выезжая с парковки? Выбери все верные.", [
@@ -663,13 +663,13 @@
     "Три города: Oslo, Bergen, Trondheim."),
 
     qm("m09", "Hva er riktig om bruk av lys? Velg alle riktige.", "Что верно про использование света? Выбери все верные.", [
-      ["Nærlys er påbudt hele døgnet, også om dagen", "Ближний свет обязателен круглосуточно, и днём", true],
+      ["Nærlys eller kjørelys skal være på hele døgnet, også om dagen", "Ближний свет или дневные ходовые огни обязательны круглосуточно, и днём", true],
       ["Fjernlys skal slås av ved møtende trafikk", "Дальний свет выключают при встречном транспорте", true],
       ["Fjernlys skal slås av når du ligger bak en annen bil", "Дальний свет выключают, когда едешь за другой машиной", true],
       ["Tåkelys kan brukes når som helst", "Противотуманные фары можно включать когда угодно", false, "Tåkelys skal bare brukes ved tåke, snøvær eller annen dårlig sikt, ellers blender de.", "Противотуманки — только в туман, снегопад или другую плохую видимость, иначе они слепят."]
     ],
-    "Trafikkreglene § 15: nærlys hele døgnet; fjernlys skal ikke brukes slik at det blender møtende eller bilen foran. Tåkelys bare ved dårlig sikt.",
-    "Trafikkreglene § 15: ближний свет всегда; дальний нельзя использовать так, чтобы слепить встречных или машину впереди. Противотуманки только при плохой видимости.",
+    "Trafikkreglene § 15: nærlys eller kjørelys hele døgnet; fjernlys skal ikke brukes slik at det blender møtende eller bilen foran. Tåkelys bare ved dårlig sikt.",
+    "Trafikkreglene § 15: ближний свет или ходовые огни всегда; дальний нельзя использовать так, чтобы слепить встречных или машину впереди. Противотуманки только при плохой видимости.",
     "Дальний свет = «никого впереди и навстречу». Иначе ближний."),
 
     qm("m10", "Hva er riktig om dekk om vinteren? Velg alle riktige.", "Что верно про зимние шины? Выбери все верные.", [
@@ -764,8 +764,8 @@
         ["Venter bak til bilen har svingt ferdig, siden forbikjøring her er helt forbudt", "Жду сзади, пока машина не закончит поворот — обгон здесь вообще запрещён", "Forbikjøring på høyre side av en venstresvingende bil er tillatt når det er plass og forsvarlig, det er ikke forbudt i denne situasjonen.", "Обгон справа машины, поворачивающей налево, разрешён, если есть место и это безопасно — в этой ситуации он не запрещён."],
         ["Blinker venstre og legger meg tett inntil bilen foran før jeg kjører forbi til høyre", "Включаю левый поворотник и прижимаюсь к машине впереди перед обгоном справа", "Å blinke venstre når du skal forbi på høyre side gir feil signal om hvor du skal, og å legge deg tett inntil øker faren unødig.", "Включать левый поворотник, когда обгоняешь справа, даёт неверный сигнал другим о твоих намерениях, а слишком плотное сближение без нужды повышает риск."]
       ],
-      "Trafikkreglene § 12 nr 1 a: en bil som har lagt seg til venstre og tydelig skal svinge til venstre, kan kjøres forbi på høyre side, forutsatt at det er plass og forsvarlig.",
-      "Trafikkreglene § 12 nr 1 a: машину, которая сместилась влево и явно собирается повернуть налево, можно обгонять справа, если есть место и это безопасно.",
+      "Trafikkreglene § 12 nr 1 a: en bil som har lagt seg til venstre og tydelig skal svinge til venstre, skal kjøres forbi på høyre side, når det er plass og forsvarlig.",
+      "Trafikkreglene § 12 nr 1 a: машину, которая сместилась влево и явно собирается повернуть налево, обгоняют справа (так требует закон), если есть место и это безопасно.",
       "Левый поворотник впереди — значит обгоняй справа, а не слева."),
 
     q("077", "Du blir stoppet i en kontroll og blåser 0,3 i promille, altså over grensen på 0,2 men under 0,5. Hva er riktig om dette?",
@@ -990,8 +990,8 @@
         ["Det kommer av at du kjørte i tettbygd strøk i det første tilfellet, og det er alltid strengere der enn utenfor", "Это потому, что первый случай был в населённом пункте, а там всегда строже, чем за городом", "Det avgjørende her er selve fartsgrensen (opp til 60 mot fra 70), ikke om stedet er tettbygd eller ikke.", "Решающий фактор здесь — само ограничение скорости (до 60 или от 70), а не то, в населённом пункте это место или нет."],
         ["Prikker gis bare ved fartsovertredelser i fartsgrense 50, aldri ved høyere fartsgrenser", "Баллы начисляются только при превышении в зоне с ограничением 50, никогда при более высоких ограничениях", "Også i høyere fartsgrenser gir større overtredelser prikker, for eksempel +20 km/t i en 70-sone gir 2 prikker, det er bare terskelen som ligger høyere.", "И при высоких ограничениях крупные превышения дают баллы — например, +20 км/ч в зоне 70 даёт 2 балла, просто порог там выше."]
       ],
-      "Bøtesatsene for fart er delt i to skalaer: en for fartsgrenser opp til 60, der +15 km/t allerede gir 2 prikker, og en for fartsgrenser fra 70, der prikker først starter ved +20 km/t. Det er derfor samme antall km/t for fort kan gi forskjellig reaksjon.",
-      "Таблица штрафов за скорость разделена на две шкалы: для ограничений до 60, где уже +15 км/ч даёт 2 балла, и для ограничений от 70, где баллы начинаются только с +20 км/ч. Поэтому одно и то же превышение в км/ч может давать разную реакцию.",
+      "Bøtesatsene for fart er delt i to skalaer: en for fartsgrenser opp til 60, der allerede 11–15 km/t over gir 2 prikker, og en for fartsgrenser fra 70, der prikkene først starter ved 16–20 km/t over (2 prikker). Det er derfor samme antall km/t for fort kan gi forskjellig reaksjon.",
+      "Таблица штрафов за скорость разделена на две шкалы: для ограничений до 60, где уже +11…15 км/ч дают 2 балла, и для ограничений от 70, где баллы начинаются только с +16…20 км/ч (2 балла). Поэтому одно и то же превышение в км/ч может давать разную реакцию.",
       "До 60 и от 70 — разные таблицы штрафов, не только разные числа."),
 
     qm("m18", "Hva er riktig om forenklet forelegg og prikker i 2026? Velg alle riktige.", "Что верно про упрощённые штрафы и баллы в 2026 году? Выбери все верные.", [

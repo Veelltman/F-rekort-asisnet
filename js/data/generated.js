@@ -359,10 +359,10 @@
           why_ru: i === 0 ? null : `Это ставка за другую ступень превышения. Здесь превышение ${over} км/ч в зоне ${zone}, и за него положено: ${correct.ru}.` })),
         explanation_no: low
           ? `I 60-sone eller lavere: til og med 5 over = 1 250 kr, 10 = 3 350, 15 = 5 950 og 2 prikker, 20 = 8 650 og 3 prikker, 25 = 13 450 og 3 prikker. Fra 26 over mister du førerkortet. Her: ${over} km/t over.`
-          : `I 70-sone eller høyere: til og med 5 over = 1 250 kr, 10 = 3 350, 15 = 5 350, 20 = 7 450 og 2 prikker, 25 = 10 100, 30 = 13 450, 35 = 16 050 (3 prikker). Tap av førerkort fra 36 over ved 70–80, fra 41 over på motorveg med 100–110. Her: ${over} km/t over.`,
+          : `I 70-sone eller høyere: til og med 5 over = 1 250 kr, 10 = 3 350, 15 = 5 350, 20 = 7 450 og 2 prikker, 25 = 10 100, 30 = 13 450, 35 = 16 050 (fra 21 over: 3 prikker). ${zone >= 100 ? "På motorveg med 100–110: 36–40 over = 16 700 kr og 3 prikker, tap av førerkort fra 41 over." : "Ved 70–80: tap av førerkort fra 36 over."} Her: ${over} km/t over.`,
         explanation_ru: low
           ? `В зонах 60 и ниже: до 5 сверх = 1 250 kr, до 10 = 3 350, до 15 = 5 950 и 2 балла, до 20 = 8 650 и 3 балла, до 25 = 13 450 и 3 балла. От 26 сверх — лишение прав. Здесь превышение ${over} км/ч.`
-          : `В зонах 70 и выше: до 5 сверх = 1 250 kr, до 10 = 3 350, до 15 = 5 350, до 20 = 7 450 и 2 балла, до 25 = 10 100, до 30 = 13 450, до 35 = 16 050 (3 балла). Лишение: от 36 сверх при 70–80, от 41 на автомагистрали со 100–110. Здесь превышение ${over} км/ч.`,
+          : `В зонах 70 и выше: до 5 сверх = 1 250 kr, до 10 = 3 350, до 15 = 5 350, до 20 = 7 450 и 2 балла, до 25 = 10 100, до 30 = 13 450, до 35 = 16 050 (с 21 сверх — 3 балла). ${zone >= 100 ? "На автомагистрали 100–110: 36–40 сверх = 16 700 kr и 3 балла, лишение от 41 сверх." : "При 70–80: лишение от 36 сверх."} Здесь превышение ${over} км/ч.`,
         tip_ru: "Сначала посчитай, на сколько превысил, потом вспомни порог зоны: ≤60 или ≥70."
       };
     }),
@@ -371,7 +371,7 @@
       /* 2 балла, 5 баллов, 21 балл */
       const bRu = n => { const m10 = n % 10, m100 = n % 100; return n + " " + (m10 === 1 && m100 !== 11 ? "балл" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? "балла" : "баллов"); };
       const nyFører = rnd([true, false]);
-      const gamle = rnd([2, 3, 4, 5, 6]);
+      const gamle = nyFører ? rnd([4, 6]) : rnd([2, 3, 4, 5, 6]); /* в испытательный срок записанные баллы уже удвоены */
       /* у нового водителя (права меньше 2 лет) старые баллы могут быть только свежие */
       const alder = nyFører ? 1 : rnd([1, 2, 4]);
       const nye = rnd([2, 3]);
@@ -390,17 +390,17 @@
         why_no: nyFører ? "Feil: i prøveperioden (de første 2 årene) teller hver prikk dobbelt." : "Feil: prikkene dobles bare i prøveperioden, og den er over her.", why_ru: nyFører ? "Неверно: в испытательный срок (первые 2 года) каждый балл считается вдвое." : "Неверно: баллы удваиваются только в испытательный срок, а он здесь уже прошёл." },
         alder > 3
           ? { text_no: `${jaNei(wrongOld)}: gamle prikker teller alltid, ${wrongOld} totalt`, text_ru: `${daNet(wrongOld)}: старые баллы считаются всегда, всего ${bRu(wrongOld)}`, correct: false,
-              why_no: "Prikker slettes 3 år etter overtredelsen. Prikkene fra 4 år siden teller ikke lenger.", why_ru: "Баллы сгорают через 3 года после нарушения. Баллы 4-летней давности уже не считаются." }
+              why_no: "Prikker slettes 3 år etter at de ble ilagt. Prikkene fra 4 år siden teller ikke lenger.", why_ru: "Баллы сгорают через 3 года после того, как их назначили. Баллы 4-летней давности уже не считаются." }
           : { text_no: `${jaNei(nye * (nyFører ? 2 : 1))}: bare de nye prikkene teller`, text_ru: `${daNet(nye * (nyFører ? 2 : 1))}: считаются только новые баллы`, correct: false,
-              why_no: "De gamle prikkene er under 3 år gamle og teller fortsatt. Prikker slettes først 3 år etter overtredelsen.", why_ru: "Старым баллам меньше 3 лет, они ещё считаются. Баллы сгорают только через 3 года после нарушения." }
+              why_no: "De gamle prikkene er under 3 år gamle og teller fortsatt. Prikker slettes først 3 år etter at de ble ilagt.", why_ru: "Старым баллам меньше 3 лет, они ещё считаются. Баллы сгорают только через 3 года после назначения." }
       ];
       return {
-        prompt_no: `Du ${nyFører ? "er i prøveperioden (fikk førerkort for under 2 år siden)" : "har hatt førerkort i 5 år"}. Du har ${gamle} prikker fra ${alder === 1 ? "ett år siden" : alder + " år siden"} og får nå ${nye} nye. Mister du førerkortet?`,
-        prompt_ru: `Ты ${nyFører ? "в испытательном периоде (права меньше 2 лет)" : "с правами 5 лет"}. У тебя ${bRu(gamle)} за нарушение ${alder === 1 ? "годичной" : alder + "-летней"} давности, и сейчас ты получаешь ещё ${nye}. Лишат ли прав?`,
+        prompt_no: `Du ${nyFører ? "er i prøveperioden (fikk førerkort for under 2 år siden)" : "har hatt førerkort i 5 år"}. Du har ${gamle} prikker registrert fra ${alder === 1 ? "ett år siden" : alder + " år siden"}. Nå gjør du et brudd som normalt gir ${nye} prikker. Mister du førerkortet?`,
+        prompt_ru: `Ты ${nyFører ? "в испытательном периоде (права меньше 2 лет)" : "с правами 5 лет"}. У тебя записано ${bRu(gamle)} за нарушения ${alder === 1 ? "годичной" : alder + "-летней"} давности. Теперь ты совершаешь нарушение, за которое обычно дают ${bRu(nye)}. Лишат ли прав?`,
         image: null,
         options: opts,
-        explanation_no: `Prikker slettes 3 år etter overtredelsen (${alder > 3 ? "de gamle teller ikke lenger" : "de gamle teller fortsatt"}). ${nyFører ? "I prøveperioden dobles nye prikker: " + nye + " blir " + nye * 2 + "." : ""} Totalt ${total}; grensen for tap er 8.`,
-        explanation_ru: `Баллы сгорают через 3 года после нарушения (${alder > 3 ? "старые уже не считаются" : "старые ещё считаются"}). ${nyFører ? "В испытательный период новые баллы удваиваются: " + nye + " → " + nye * 2 + "." : ""} Итого ${bRu(total)}; порог лишения — 8.`,
+        explanation_no: `Prikker slettes 3 år etter at de ble ilagt (${alder > 3 ? "de gamle teller ikke lenger" : "de gamle teller fortsatt"}). ${nyFører ? "I prøveperioden dobles nye prikker: " + nye + " blir " + nye * 2 + "." : ""} Totalt ${total}; grensen for tap er 8.`,
+        explanation_ru: `Баллы сгорают через 3 года после назначения (${alder > 3 ? "старые уже не считаются" : "старые ещё считаются"}). ${nyFører ? "В испытательный период новые баллы удваиваются: " + nye + " → " + nye * 2 + "." : ""} Итого ${bRu(total)}; порог лишения — 8.`,
         tip_ru: "Две проверки: не старше ли баллы 3 лет, и не удваиваются ли новые (первые 2 года с правами)."
       };
     }),
@@ -422,15 +422,15 @@
         ok ? { text_no: "Bare hvis det er lite trafikk", text_ru: "Только если мало машин", correct: false,
         why_no: `Trafikkmengden spiller ingen rolle her: ${x} meter er utenfor grensen på ${ctx.limit} meter, så stans er tillatt.`, why_ru: `Плотность движения тут ни при чём: ${x} м — дальше предела ${ctx.limit} м, так что остановка разрешена.` }
         : { text_no: "Ja, hvis det er lite trafikk", text_ru: "Да, если мало машин", correct: false,
-        why_no: "Stansforbudet i trafikkreglene § 17 gjelder alltid, uavhengig av trafikkmengde.", why_ru: "Запрет остановки по trafikkreglene § 17 действует всегда, независимо от плотности движения." }
+        why_no: "Stansforbudet i trafikkreglene § 17 gjelder uavhengig av trafikkmengde.", why_ru: "Запрет остановки по trafikkreglene § 17 действует независимо от плотности движения." }
       ];
       return {
         prompt_no: `Kan du stanse ${x} meter ${ctx.no}?`,
         prompt_ru: `Можно ли остановиться в ${x} м ${ctx.ru}?`,
         image: null,
         options: opts,
-        explanation_no: "Stans er forbudt nærmere enn 5 meter foran gangfelt, nærmere enn 5 meter fra vegkryss og nærmere enn 20 meter fra skilt for holdeplass.",
-        explanation_ru: "Остановка запрещена ближе 5 м перед переходом, ближе 5 м от перекрёстка и ближе 20 м от знака остановки общественного транспорта.",
+        explanation_no: "Stans er forbudt nærmere enn 5 meter foran gangfelt, nærmere enn 5 meter fra vegkryss og nærmere enn 20 meter fra skilt for holdeplass. Ved holdeplass er kort av- eller påstigning likevel lov når det ikke hindrer buss, drosje eller sporvogn (§ 17 nr 1 h).",
+        explanation_ru: "Остановка запрещена ближе 5 м перед переходом, ближе 5 м от перекрёстка и ближе 20 м от знака остановки общественного транспорта. У остановки короткая посадка или высадка всё же разрешена, если не мешает автобусу, такси или трамваю (§ 17 nr 1 h).",
         tip_ru: "Два числа: 5 (переход, перекрёсток) и 20 (остановка)."
       };
     }),
@@ -440,8 +440,8 @@
       const henger = rnd([500, 750, 900, 1200, 1500]);
       const ok = henger <= 750 || bil + henger <= 3500;
       const opts = [
-        { text_no: ok ? (henger <= 750 ? "Ja: hengeren er ikke tyngre enn 750 kg" : `Ja: ${bil} + ${henger} = ${bil + henger} kg, ikke over 3 500 kg`) : `Nei: ${bil} + ${henger} = ${bil + henger} kg, over 3 500 kg. Trenger kode 96 eller BE`,
-          text_ru: ok ? (henger <= 750 ? "Да: прицеп не тяжелее 750 кг" : `Да: ${bil} + ${henger} = ${bil + henger} кг, не больше 3 500`) : `Нет: ${bil} + ${henger} = ${bil + henger} кг, больше 3 500. Нужен код 96 или BE`, correct: true },
+        { text_no: ok ? (henger <= 750 ? "Ja: hengeren er ikke tyngre enn 750 kg" : `Ja: ${bil} + ${henger} = ${bil + henger} kg, ikke over 3 500 kg`) : `Nei: ${bil} + ${henger} = ${bil + henger} kg, over 3 500 kg. ${bil + henger <= 4250 ? "Trenger kode 96 eller BE" : "Over 4 250 kg trenger du klasse BE"}`,
+          text_ru: ok ? (henger <= 750 ? "Да: прицеп не тяжелее 750 кг" : `Да: ${bil} + ${henger} = ${bil + henger} кг, не больше 3 500`) : `Нет: ${bil} + ${henger} = ${bil + henger} кг, больше 3 500. ${bil + henger <= 4250 ? "Нужен код 96 или BE" : "Свыше 4 250 кг нужна категория BE"}`, correct: true },
         { text_no: ok ? "Nei: klasse B tillater bare henger under 500 kg" : "Ja: klasse B tillater alle hengere under 3 500 kg", text_ru: ok ? "Нет: категория B только до 500 кг" : "Да: категория B допускает любой прицеп до 3 500 кг", correct: false,
         why_no: ok ? "Grensen for henger uten vilkår er 750 kg, ikke 500 kg." : "Feil: det er summen av bil og henger som ikke kan overstige 3 500 kg, ikke hengeren alene.", why_ru: ok ? "Предел для прицепа без условий — 750 кг, а не 500." : "Неверно: 3 500 кг — это предел суммы масс машины и прицепа, а не прицепа отдельно." },
         { text_no: ok ? "Nei: totalvekten er over 3 500 kg" : "Ja: hengeren er under 3 500 kg", text_ru: ok ? "Нет: полная масса больше 3 500" : "Да: прицеп легче 3 500 кг", correct: false,

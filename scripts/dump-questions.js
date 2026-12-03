@@ -23,6 +23,7 @@ function show(q) {
   q.options.forEach(o => {
     lines.push(`${o.correct ? "+" : "-"} ${o.text_no} / ${o.text_ru}`);
     if (o.why_no) lines.push(`    why: ${o.why_no}`);
+    if (o.why_ru) lines.push(`    why_ru: ${o.why_ru}`);
   });
   lines.push(`E: ${q.explanation_no}`, `ER: ${q.explanation_ru}`, `T: ${q.tip_ru || ""}`, "");
   return lines.join("\n");
