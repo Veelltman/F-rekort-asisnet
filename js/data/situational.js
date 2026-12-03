@@ -121,7 +121,7 @@
       "«Уступи дорогу» означает: уступаешь ВСЕМ на пересекаемой дороге — и справа, и слева. Останавливаться не обязательно, если дорога свободна.",
       "Vikeplikt ≠ Stopp. При vikeplikt можно проехать не останавливаясь, если никому не мешаешь."),
 
-    q("004", scene({ you: { from: "south", to: "north" }, others: [{ from: "east", to: "west" }], signs: { south: "priority" } }),
+    q("004", scene({ you: { from: "south", to: "north" }, others: [{ from: "east", to: "west" }], signs: { south: "priority", east: "yield" } }),
       "Du (A) kjører på forkjørsvei. Bil B kommer fra høyre fra sidevei. Hvem har vikeplikt?",
       "Ты (A) на главной дороге. Машина B выезжает справа с второстепенной. Кто уступает?",
       [
@@ -139,12 +139,12 @@
       "Ты (A) поворачиваешь налево. Машина B едет навстречу прямо. Кто уступает?",
       [
         ["Jeg viker — møtende trafikk rett fram har forrang", "Я уступаю — встречный, едущий прямо, имеет преимущество"],
-        ["B viker — jeg var først i krysset", "B уступает — я первый на перекрёстке", "Rekkefølgen inn i krysset er ikke avgjørende, den som svinger til venstre skal alltid vike for møtende som kjører rett fram.", "Порядок въезда на перекрёсток тут не важен — поворачивающий налево всегда уступает встречному, едущему прямо."],
+        ["B viker — jeg var først i krysset", "B уступает — я первый на перекрёстке", "Rekkefølgen inn i krysset er ikke avgjørende, den som svinger til venstre, skal vike for møtende som kjører rett fram.", "Порядок въезда на перекрёсток тут не важен — поворачивающий налево уступает встречному, едущему прямо."],
         ["Jeg svinger raskt før B kommer", "Быстро поворачиваю до приезда B", "Å prøve å rekke unna før møtende trafikk er farlig og bryter med vikeplikten ved venstresving.", "Пытаться проскочить перед встречным опасно и нарушает обязанность уступить при повороте налево."],
-        ["Høyreregelen avgjør", "Решает правило правой руки", "Høyreregelen gjelder ikke her, det er den spesielle regelen om venstresving mot møtende trafikk som avgjør.", "Правило правой руки тут ни при чём — действует особое правило про поворот налево навстречу транспорту."]
+        ["B viker, fordi jeg har blinket i god tid", "B уступает, ведь я заранее включил поворотник", "Blinklyset viser bare hva du skal gjøre (§ 14 nr 2). Det gir ingen forrang: den som svinger til venstre, viker for møtende som kjører rett fram (§ 7 nr 2).", "Поворотник только показывает твой манёвр (§ 14 nr 2) и преимущества не даёт: поворачивающий налево уступает встречному, едущему прямо (§ 7 nr 2)."]
       ],
-      "Når du svinger til venstre, må du vike for møtende trafikk som kjører rett fram eller svinger til høyre.",
-      "При повороте налево ты уступаешь встречному транспорту, который едет прямо или поворачивает направо.",
+      "Når du svinger til venstre, må du vike for møtende trafikk som kjører rett fram eller svinger til høyre (trafikkreglene § 7 nr 2: møtende kommer da på din høyre side).",
+      "При повороте налево ты уступаешь встречному транспорту, который едет прямо или поворачивает направо (trafikkreglene § 7 nr 2: встречный тогда оказывается справа от тебя).",
       "Поворот налево — самый «слабый» манёвр на перекрёстке: уступаешь встречным, пешеходам, велосипедистам."),
 
     q("006", scene({ you: { from: "south", to: "east" }, others: [{ from: "north", to: "east" }] }),
@@ -173,7 +173,7 @@
       "На круговом движении всегда уступаешь тем, кто уже на кругу, откуда бы они ни ехали.",
       "Круг — исключение из правила правой руки: там уступаешь тем, кто слева (уже на кругу)."),
 
-    q("008", scene({ you: { from: "south", to: "east" }, roundabout: true }),
+    q("008", scene({ you: { from: "south", to: "east", blink: null }, roundabout: true }),
       "Du kjører ut av rundkjøringen i første avkjøring (til høyre). Skal du bruke blinklys?",
       "Ты выезжаешь с круга на первом съезде (направо). Нужно ли включать поворотник?",
       [
@@ -264,7 +264,7 @@
       "Выезд с парковки, двора, заправки — ты всегда уступаешь транспорту на дороге и пешеходам на тротуаре.",
       "Здесь правило правой руки НЕ работает. Выезжающий со «второстепенной территории» уступает всем."),
 
-    q("015", street({ features: [{ type: "busStop", y: 116, side: "right", bay: true }, { type: "sign", kind: "speed:50", y: 290, side: "left" }], actors: [{ kind: "bus", x: 245, y: 120, label: "B", blink: "left", path: [[245, 70], [216, 30], [216, 6]] }, { label: "A", y: 255, path: [[216, 190]] }] }),
+    q("015", street({ features: [{ type: "busStop", y: 116, side: "right", bay: true }, { type: "sign", kind: "speed:50", y: 290, side: "right" }], actors: [{ kind: "bus", x: 245, y: 120, label: "B", blink: "left", path: [[245, 70], [216, 30], [216, 6]] }, { label: "A", y: 255, path: [[216, 190]] }] }),
       "En buss med blinklys signaliserer at den vil kjøre ut fra holdeplass i 50-sone. Hva gjør du?",
       "Автобус с поворотником показывает, что выезжает с остановки в зоне 50 км/ч. Что делаешь?",
       [
@@ -286,8 +286,8 @@
         ["Kjører fortere for å komme unna", "Ускоряюсь, чтобы уехать", "Å øke farten gjør situasjonen farligere i stedet for å gi utrykningskjøretøyet fri vei på en trygg måte.", "Ускорение делает ситуацию опаснее вместо того, чтобы безопасно освободить дорогу спецтранспорту."],
         ["Bremser hardt midt i krysset", "Резко торможу посреди перекрёстка", "Brå bremsing midt i krysset skaper fare, du bør heller finne et trygt sted å stanse eller flytte deg til siden.", "Резкое торможение посреди перекрёстка опасно — лучше найти безопасное место, чтобы остановиться или сместиться в сторону."]
       ],
-      "Utrykningskjøretøy med blålys og sirene har forrang foran alt annet. Gi fri vei, men ikke gjør noe farlig eller brått.",
-      "Спецтранспорт с мигалками и сиреной имеет преимущество перед всем. Освободи дорогу, но без опасных резких манёвров.",
+      "Utrykningskjøretøy som varsler med blinkende blått lys, skal du gi fri veg (trafikkreglene § 10 nr 1). Gi fri vei, men ikke gjør noe farlig eller brått.",
+      "Спецтранспорту с синим проблесковым маячком нужно освободить дорогу (trafikkreglene § 10 nr 1). Освободи её, но без опасных резких манёвров.",
       "Не тормози резко посреди перекрёстка — лучше спокойно доехать до места, где можно безопасно уступить."),
 
     q("017", street({ features: [{ type: "sideRoad", y: 110, side: "right" }], actors: [{ label: "B", x: 330, y: 95, rot: 270, color: "#e0483a", blink: "right", path: [[246, 95], [216, 70], [216, 10]] }, { label: "A", y: 250, path: [[216, 140]] }] }),
@@ -342,7 +342,7 @@
       "При повороте ты уступаешь пешеходам и велосипедистам, пересекающим дорогу, на которую сворачиваешь.",
       "Пешеходы на зелёный и ты на зелёный одновременно — норма в Норвегии. Ты ждёшь."),
 
-    q("021", scene({ you: { from: "south", to: "west", lane: "left", blink: "left" }, roundabout: true, lanes: 2 }),
+    q("021", scene({ you: { from: "south", to: "west", lane: "none", path: false, dist: 96 }, roundabout: true, lanes: 2, flare: 22 }),
       "Rundkjøring med to felt. Du skal ta tredje avkjøring (til venstre). Hvilket felt velger du inn?",
       "Круг с двумя полосами. Тебе нужен третий съезд (налево). Какую полосу выбрать при въезде?",
       [
@@ -446,7 +446,7 @@
       "Усталость за рулём очень опасна и может вызвать микросон. Музыка и открытое окно помогают лишь ненадолго. Правильное решение — остановиться и отдохнуть.",
       "Микросон длится всего пару секунд, но на скорости 80 км/ч машина за это время проезжает десятки метров без контроля."),
 
-    q("029", street({ actors: [{ label: "A", x: 220, y: 150, door: "right" }, { kind: "child", x: 244, y: 162, rot: 90, color: "#f08c1a", walk: [256, 162] }, { label: "B", lane: "left", y: 40, color: "#e0483a", path: [[184, 260]] }], tags: [{ text: "FORTAU", x: 300, y: 250 }] }),
+    q("029", street({ actors: [{ label: "A", x: 220, y: 150 }, { label: "B", lane: "left", y: 40, color: "#e0483a", path: [[184, 260]] }], tags: [{ text: "FORTAU", x: 300, y: 250 }, { text: "BARN I BAKSETET", x: 300, y: 110 }] }),
       "Du har parkert langs høyre side av en trafikkert vei. Barnet ditt sitter i baksetet. Hvordan skal barnet gå ut av bilen?",
       "Ты припарковался у правого края оживлённой дороги. Ребёнок сидит на заднем сиденье. Как ребёнку выходить из машины?",
       [
@@ -472,7 +472,7 @@
       "Знак с животным предупреждает об участках с частым переходом диких животных, особенно в сумерках. Снизь скорость и будь особенно внимателен — если появилось одно животное, за ним часто следуют другие.",
       "Столкновение с лосем на скорости очень опасно из-за высоты животного. Лучше сбросить скорость заранее, чем экстренно тормозить."),
 
-    q("031", street({ features: [{ type: "sideRoad", y: 120, side: "right", w: 44 }], actors: [{ kind: "arrow", pts: [[236, 92], [262, 118], [330, 120]], color: "#1f63e0", opts: { dash: "7 6" } }, { label: "A", x: 214, y: 52, trailer: "box", trailerRot: -55, steer: -26 }], tags: [{ text: "RYGGER INN TIL HØYRE", x: 318, y: 40 }] }),
+    q("031", street({ features: [{ type: "sideRoad", y: 120, side: "right", w: 44 }], actors: [{ kind: "arrow", pts: [[236, 92], [262, 118], [330, 120]], color: "#1f63e0", opts: { dash: "7 6" } }, { label: "A", x: 214, y: 52, trailer: "box", trailerRot: -55, steer: 0 }], tags: [{ text: "RYGGER INN TIL HØYRE", x: 318, y: 40 }] }),
       "Du skal rygge en bil med tilhenger inn på en smal vei. Hva er viktig å huske?",
       "Тебе нужно сдать назад на машине с прицепом на узкую дорогу. Что важно помнить?",
       [
@@ -725,7 +725,7 @@
       [
         ["Syklisten har vikeplikt for deg", "Велосипедист уступает тебе"],
         ["Du har vikeplikt for syklisten, syklister har alltid forrang i trafikken", "Ты уступаешь велосипедисту — у велосипедистов всегда преимущество", "Syklister har ikke automatisk forrang. Den som forlater en sykkelvei og skal ut på vanlig veg, skal selv vike for trafikken der.", "У велосипедистов нет автоматического преимущества. Тот, кто съезжает с велодорожки на обычную дорогу, сам обязан уступить транспорту на ней."],
-        ["Høyreregelen avgjør, siden syklisten kommer fra venstre", "Решает правило правой руки — велосипедист слева", "Høyreregelen gjelder i kryss mellom veger, ikke når noen forlater en sykkelvei. Der gjelder en egen regel: syklisten viker.", "Правило правой руки действует на перекрёстках дорог, а не там, где кто-то съезжает с велодорожки. Там своё правило: уступает велосипедист."],
+        ["Høyreregelen avgjør: syklisten kommer fra høyre, så jeg viker", "Решает правило правой руки: велосипедист справа, значит я уступаю", "Høyreregelen gjelder i kryss mellom veger, ikke når noen forlater en sykkelvei. Der gjelder en egen regel: syklisten viker.", "Правило правой руки действует на перекрёстках дорог, а не там, где кто-то съезжает с велодорожки. Там своё правило: уступает велосипедист."],
         ["Den som kommer først har forrang", "Преимущество у того, кто подъехал первым", "Ankomsttidspunktet har ingen betydning her. Regelen er entydig: syklisten som forlater sykkelveien, skal vike.", "Момент прибытия тут роли не играет. Правило однозначное: велосипедист, съезжающий с велодорожки, обязан уступить."]
       ],
       "Trafikkreglene § 7 nr. 4: den som kjører ut fra sykkelveg, gangveg, fortau eller lignende, skal vike for trafikk på vegen han kjører ut på. Dette gjelder selv om syklisten skal samme vei som deg.",
@@ -827,7 +827,7 @@
       "Du nærmer deg en rundkjøring der det også står et trafikklys, og lyset er rødt. Hva gjør du?",
       "Ты подъезжаешь к кругу, на котором есть светофор, и горит красный. Что делаешь?",
       [
-        ["Stopper for det røde lyset, selv om det ikke er andre biler i rundkjøringen", "Останавливаюсь на красный, даже если на круге никого нет"],
+        ["Stopper for det røde lyset, selv om jeg ser at det er plass i rundkjøringen", "Останавливаюсь на красный, даже если вижу, что на круге есть место"],
         ["Kjører inn som vanlig, i rundkjøring er det bare vikeplikt, ikke stopplikt", "Еду как обычно — на круге действует только уступание, а не остановка", "Der en rundkjøring er signalregulert, går lyset foran den vanlige vikeplikten. Rødt lys betyr stopp, akkurat som i et vanlig kryss.", "Там, где круг регулируется светофором, сигнал важнее обычного правила уступания. Красный значит стоп, точно как на обычном перекрёстке."],
         ["Senker bare farten litt og kjører videre", "Просто немного сбрасываю скорость и еду дальше", "Rødt lys krever full stopp, ikke bare fartsreduksjon, selv i en rundkjøring.", "Красный требует полной остановки, а не просто снижения скорости, даже на круге."],
         ["Ser bort fra lyset fordi rundkjøringer alltid styres av vikeplikt", "Игнорирую светофор — круги всегда регулируются уступанием", "Noen rundkjøringer er signalregulerte nettopp for å styre stor trafikkmengde, og da gjelder lyset, ikke den vanlige vikeplikten.", "Некоторые круги как раз регулируются светофором, чтобы справляться с большим потоком — тогда действует сигнал, а не обычное правило уступания."]
@@ -855,8 +855,8 @@
       [
         ["Senker farten, viser ekstra aktsomhet og slipper fotgjengeren fram i gangfeltet", "Снижаю скорость, проявляю особую осторожность и пропускаю пешехода на переходе"],
         ["Kjører som normalt, blinkende gult betyr at jeg har forrang", "Еду как обычно — мигающий жёлтый значит, что у меня преимущество", "Blinkende gult gir ingen forrang til noen, det er bare et varsel om å vise særlig aktsomhet. Fotgjengeren i gangfeltet har fortsatt rett til å gå, og du skal slippe ham fram.", "Мигающий жёлтый никому не даёт преимущества — это просто сигнал проявить особую осторожность. Пешеход на переходе всё равно имеет право пройти, а ты его пропускаешь."],
-        ["Stopper helt opp foran gangfeltet i alle tilfeller", "В любом случае полностью останавливаюсь перед переходом", "Blinkende gult krever ikke alltid full stopp, men aktsomhet og at du faktisk slipper fram fotgjengere som skal krysse.", "Мигающий жёлтый не всегда требует полной остановки — важна осторожность и то, что пешехода на переходе действительно пропускают."],
-        ["Kjører forbi fordi lyset ikke er rødt", "Проезжаю, ведь сигнал не красный", "Fraværet av rødt lys fritar deg ikke for vikeplikten overfor fotgjengere som allerede står klare i gangfeltet.", "Отсутствие красного не освобождает от обязанности уступить пешеходам, которые уже готовы перейти на переходе."]
+        ["Stopper midt i gangfeltet og vinker fotgjengeren over", "Останавливаюсь прямо на переходе и машу пешеходу, чтобы переходил", "Du skal unngå stans på gangfelt (trafikkreglene § 9 nr 4). Stans foran gangfeltet.", "Останавливаться на переходе нельзя (trafikkreglene § 9 nr 4) — останавливайся перед ним."],
+        ["Kjører forbi fordi lyset ikke er rødt", "Проезжаю, ведь сигнал не красный", "Fraværet av rødt lys fritar deg ikke for vikeplikten overfor fotgjengere som står klare til å gå ut i gangfeltet.", "Отсутствие красного не освобождает от обязанности уступить пешеходам, которые готовы выйти на переход."]
       ],
       "Blinkende gult lys betyr «særlig aktpågivenhet og varsomhet» — det gir ingen automatisk forrang. Ved et gangfelt har fotgjengere som skal krysse, uansett rett til å gå, og du skal senke farten og slippe dem fram.",
       "Мигающий жёлтый значит «особая внимательность и осторожность» — сам по себе он никому не даёт автоматического преимущества. На пешеходном переходе пешеход, который переходит, в любом случае имеет право пройти, и ты обязан снизить скорость и пропустить его.",
@@ -902,15 +902,15 @@
       "Три секунды — это минимум на сухой дороге. На мокрой или зимой мысленно удваивай счёт."),
 
     /* ---------- Несколько правильных ответов ---------- */
-    qm("m01", street({ features: [{ type: "zebra", y: 120 }], actors: [{ kind: "adult", x: 246, y: 128, rot: 270, color: "#6b4fa0", walk: [230, 128] }, { kind: "car", lane: "left", y: 150, label: false, color: "#8e5bd6", brake: true }, { label: "A", y: 250, path: [[216, 180]] }] }),
+    qm("m01", street({ features: [{ type: "zebra", y: 120 }], actors: [{ kind: "adult", x: 246, y: 128, rot: 270, color: "#6b4fa0", walk: [230, 128] }, { kind: "car", y: 168, label: false, color: "#8e5bd6", brake: true }, { label: "A", y: 255 }] }),
       "Du nærmer deg et gangfelt. Hva skal du gjøre? Velg alle riktige.", "Ты подъезжаешь к пешеходному переходу. Что нужно делать? Выбери все верные.", [
       ["Senke farten i god tid", "Заранее снизить скорость", true],
       ["Være klar til å stoppe for gående som er på veg ut i gangfeltet", "Быть готовым остановиться перед пешеходом, выходящим на переход", true],
       ["Ikke kjøre forbi en bil som har stanset foran gangfeltet", "Не объезжать машину, остановившуюся перед переходом", true],
       ["Tute for å varsle de gående om at du kommer", "Посигналить, чтобы пешеходы знали, что ты едешь", false, "Lydsignal skal bare brukes for å avverge fare, ikke for å få gående til å vente.", "Сигнал — только чтобы предотвратить опасность, а не чтобы пешеходы подождали."]
     ],
-    "Trafikkreglene § 9: ved gangfelt skal du kjøre slik at du kan stoppe, og vike for gående som er i eller på veg ut i feltet. Forbikjøring rett foran gangfelt er forbudt.",
-    "Trafikkreglene § 9: у перехода едешь так, чтобы суметь остановиться, и уступаешь пешеходам на переходе или выходящим на него. Обгон прямо перед переходом запрещён.",
+    "Trafikkreglene § 9 nr 2: ved gangfelt uten trafikklys har du vikeplikt for gående som er i gangfeltet eller på veg ut i det. Derfor senker du farten i god tid og er klar til å stanse. § 12 nr 6: du må ikke kjøre forbi et kjøretøy som hindrer sikten til gangfeltet, for eksempel en bil som har stanset foran det.",
+    "Trafikkreglene § 9 nr 2: у перехода без светофора ты уступаешь пешеходам, которые на переходе или выходят на него. Поэтому заранее снижаешь скорость и готов остановиться. § 12 nr 6: нельзя обгонять машину, которая закрывает обзор перехода, например остановившуюся перед ним.",
     "Переход = «нога на тормозе». Машина, стоящая перед зеброй, стоит не просто так."),
 
     qm("m02", scene({ you: { from: "south", to: "west" }, others: [{ from: "east", to: "south" }], roundabout: true }),
@@ -931,8 +931,8 @@
       ["Kjøre på rødt lys for å slippe det fram", "Проехать на красный, чтобы его пропустить", false, "Du skal ikke bryte trafikkreglene for å gi fri veg. Kjør til siden eller stans der du er, uten å kjøre på rødt.", "Ради освобождения дороги правила нарушать нельзя. Отъедь в сторону или остановись, но на красный не езжай."],
       ["Øke farten for å komme unna", "Ускориться, чтобы уйти вперёд", false, "Høyere fart skaper bare mer fare. Utrykningskjøretøyet trenger at du blir forutsigbar og gir plass.", "Больше скорости — больше опасности. Спецмашине нужно, чтобы ты был предсказуем и дал место."]
     ],
-    "Trafikkreglene § 10: alle skal gi fri veg for utrykningskjøretøy med blålys og sirene, og om nødvendig stanse. Det gir ikke rett til å kjøre på rødt.",
-    "Trafikkreglene § 10: все обязаны освободить дорогу спецтранспорту с мигалкой и сиреной и при необходимости остановиться. Права проезжать на красный это не даёт.",
+    "Trafikkreglene § 10: alle skal gi fri veg for utrykningskjøretøy som varsler med blinkende blått lys, og om nødvendig stanse. Det gir ikke rett til å kjøre på rødt.",
+    "Trafikkreglene § 10: все обязаны освободить дорогу спецтранспорту с синим проблесковым маячком и при необходимости остановиться. Права проезжать на красный это не даёт.",
     "Прижмись вправо, остановись, не суетись. Красный остаётся красным."),
 
     qm("m04", scene({ you: { from: "south", to: "north" }, signs: { south: "stop" }, peds: ["north"] }),
@@ -1096,9 +1096,9 @@
       "Лошади могут испугаться машин, звука и скорости. Проявляй особую осторожность: заметно снижай скорость и держи хорошую дистанцию, обгоняя всадников.",
       "Лошадь — не машина с правилами, а живое существо: главное — медленно и без резких сигналов."),
 
-    q("073", street({ sides: { left: "snow", right: "snow" }, weather: "snow", features: [{ type: "sign", kind: "chains", y: 214, size: 28, under: "A0430-additional-trucks" }], actors: [{ label: "A", y: 250, path: [[216, 170]] }, { kind: "truck", lane: "left", y: 70, color: "#8a949e", label: false }], tags: [{ text: "FJELLOVERGANG", x: 92, y: 40 }] }),
+    q("073", street({ sides: { left: "snow", right: "snow" }, weather: "snow", actors: [{ label: "A", y: 250, path: [[216, 170]] }, { kind: "truck", lane: "left", y: 70, color: "#8a949e", label: false }], tags: [{ text: "FJELLOVERGANG", x: 92, y: 40 }, { text: "KJETTINGPÅBUD", x: 306, y: 196 }, { text: "FOR TUNGE KJØRETØY", x: 306, y: 220 }] }),
       "Du skal kjøre over et fjellovergang om vinteren der det er skiltet kjettingpåbud for tunge kjøretøy. Du kjører personbil med gode vinterdekk uten kjetting. Gjelder påbudet for deg?",
-      "Ты едешь через горный перевал зимой, где установлен знак об обязательных цепях противоскольжения для тяжёлых машин. Ты на легковой машине с хорошими зимними шинами без цепей. Касается ли тебя этот запрет?",
+      "Ты едешь через горный перевал зимой, где объявлено требование цепей противоскольжения для тяжёлых машин. Ты на легковой машине с хорошими зимними шинами без цепей. Касается ли тебя это требование?",
       [
         ["Nei, kjettingpåbudet gjelder som regel bare tunge kjøretøy, men jeg bør likevel kjøre etter forholdene", "Нет, требование цепей обычно касается только тяжёлых машин, но мне всё равно нужно ехать по обстановке"],
         ["Ja, kjettingpåbud gjelder alle kjøretøy uten unntak når det er skiltet", "Да, требование цепей касается всех машин без исключений, если есть знак", "Skiltet kjettingpåbud retter seg normalt mot tunge kjøretøy, personbiler er vanligvis ikke omfattet selv om skiltet står der.", "Знак об обязательных цепях обычно адресован тяжёлым машинам, легковые обычно не подпадают под него, даже если знак стоит."],
@@ -1197,7 +1197,7 @@
       "Выезд с парковки, двора, заправки и подобных мест всегда означает уступить движению на дороге, куда ты выезжаешь, независимо от того, с какой стороны оно едет.",
       "Выезжаешь «не с дороги» на дорогу — уступаешь всем, кто уже на ней, слева и справа."),
 
-    q("080", scene({ you: { from: "south", to: "north", lane: "right" }, roundabout: true, lanes: 2, others: [{ from: "south", to: "west", lane: "left", entering: true, dist: 104, label: "B", blink: "left" }] }),
+    q("080", scene({ you: { from: "south", to: "north", lane: "none", path: false, dist: 96 }, roundabout: true, lanes: 2, flare: 22 }),
       "Du kjører inn i en rundkjøring med to felt og skal ta andre avkjøring, rett fram. Hvilket felt bør du som regel velge inn i rundkjøringen?",
       "Ты въезжаешь в круговое движение с двумя полосами и должен взять второй съезд, то есть проехать прямо. Какую полосу обычно нужно выбрать при въезде?",
       [
@@ -1210,13 +1210,13 @@
       "В круговом движении с двумя полосами обычно используют правую полосу для одного из первых съездов (прямо или раньше), а левую — когда едешь далеко по кругу или налево. Но всегда следуй разметке и знакам, если они есть.",
       "Едешь недалеко по кругу — держись правой полосы; едешь далеко или налево — левой."),
 
-    q("081", street({ sides: { left: "none", right: "none" }, features: [{ type: "inTunnel", exit: 70, lay: 200 }], actors: [{ label: "A", x: 224, y: 200, smoke: true, blink: "hazard" }, { kind: "adult", x: 250, y: 150, rot: 0, color: "#6b4fa0", walk: [262, 90] }], tags: [{ text: "NØDUTGANG", x: 320, y: 40 }] }),
+    q("081", street({ sides: { left: "none", right: "none" }, features: [{ type: "inTunnel", exit: 70 }], actors: [{ label: "A", y: 200, smoke: true }] }),
       "Du kjører i en lang tunnel, og bilen din tar plutselig fyr. Hva er riktig fremgangsmåte?",
       "Ты едешь по длинному тоннелю, и в машине внезапно начинается пожар. Как правильно действовать?",
       [
         ["Kjører bilen ut av tunnelen hvis det fortsatt er mulig, ellers kjører jeg helt til siden, slår av motoren, går ut og beveger meg til nærmeste nødutgang mens jeg varsler nødetatene", "Если ещё возможно, выезжаю на машине из тоннеля; если нет — съезжаю максимально к краю, выключаю двигатель, выхожу и иду к ближайшему эвакуационному выходу, вызывая спасателей"],
         ["Blir sittende i bilen med dørene låst til brannvesenet kommer", "Остаюсь в машине с заблокированными дверями, пока не приедут пожарные", "Å bli sittende i en brennende bil i en tunnel er livsfarlig, du skal komme deg ut og bort fra bilen så raskt som trygt mulig.", "Оставаться в горящей машине в тоннеле опасно для жизни — нужно как можно быстрее безопасно выйти и отойти от машины."],
-        ["Snur bilen og kjører tilbake mot møtende kjøreretning for å komme ut raskere", "Разворачиваюсь и еду назад против движения, чтобы быстрее выехать", "Å snu og kjøre mot kjøreretningen i en tunnel skaper stor fare for kollisjon med andre bilister og er ikke tillatt.", "Разворачиваться и ехать против движения в тоннеле создаёт большую опасность столкновения с другими машинами и запрещено."],
+        ["Snur bilen og kjører tilbake mot møtende kjøreretning for å komme ut raskere", "Разворачиваюсь и еду назад против движения, чтобы быстрее выехать", "Å snu og kjøre mot kjøreretningen i en tunnel skaper stor fare for kollisjon med andre bilister.", "Разворачиваться и ехать против движения в тоннеле создаёт большую опасность столкновения с другими машинами."],
         ["Prøver først å slukke brannen selv før jeg varsler noen", "Сначала пытаюсь сам потушить пожар, прежде чем кого-то вызывать", "Du skal varsle nødetatene og komme deg i sikkerhet først, å bruke tid på selv å slukke en bilbrann kan koste liv.", "Сначала нужно вызвать спасателей и обеспечить свою безопасность — тратить время на самостоятельное тушение пожара в машине может стоить жизни."]
       ],
       "Ved brann i tunnel skal du om mulig kjøre bilen ut. Går ikke det, kjør helt til siden, slå av motoren, kom deg ut av bilen og gå til nærmeste nødutgang eller sikkert sted, og varsle nødetatene så raskt som mulig.",
@@ -1298,7 +1298,7 @@
       "Приоритет означает, что можно ехать дальше в обычном темпе, но это не освобождает от внимательности. У знака «Уступи дорогу» (202) полностью останавливаться не обязательно, но пропустить тебя водитель обязан. Следи за машиной и будь готов притормозить, если она всё же не уступит.",
       "Приоритет — не повод терять внимательность: следи, уступит ли другая машина на самом деле."),
 
-    q("089", street({ lanes: ["up", "up"], sides: { left: "none", right: "none" }, features: [{ type: "inTunnel" }, { type: "ramp", kind: "off" }], actors: [{ label: "A", lane: 1, y: 150, path: [[216, 30]] }], tags: [{ text: "AVKJØRINGEN ER PASSERT", x: 300, y: 270 }] }),
+    q("089", street({ lanes: ["up", "up"], sides: { left: "none", right: "none" }, features: [{ type: "inTunnel" }], actors: [{ label: "A", lane: 1, y: 150, path: [[216, 30]] }], tags: [{ text: "AVKJØRINGEN ER PASSERT", x: 300, y: 270 }] }),
       "Du kjører inn i en lang tunnel og ser etter noen sekunder at du skulle ha tatt en avkjøring du nå har kjørt forbi. Hva gjør du?",
       "Ты въезжаешь в длинный тоннель и через несколько секунд понимаешь, что проехал нужный тебе съезд. Что делаешь?",
       [
@@ -1324,7 +1324,7 @@
       "Нельзя ехать, пока все стёкла, зеркала и фонари не очищены от инея, льда или снега — нужен полный обзор во все стороны. Маленького очищенного пятачка недостаточно.",
       "Инеем покрыты все стёкла — чисти все, а не только «дырочку» для обзора вперёд."),
 
-    q("091", street({ noRoad: true, features: [{ type: "lot" }], actors: [{ label: "A", x: 212, y: 200, rot: 200 }, { label: false, kind: "car", x: 228, y: 252, rot: 180, color: "#8e5bd6" }, { kind: "crash", x: 222, y: 228 }, { kind: "note", x: 228, y: 262 }], tags: [{ text: "INGEN I BILEN", x: 300, y: 286 }] }),
+    q("091", street({ noRoad: true, features: [{ type: "lot" }], actors: [{ label: "A", x: 212, y: 200, rot: 20 }, { label: false, kind: "car", x: 228, y: 252, rot: 180, color: "#8e5bd6" }, { kind: "crash", x: 222, y: 228 }], tags: [{ text: "INGEN I BILEN", x: 300, y: 286 }] }),
       "Du rygger ut fra en parkeringsplass og kjenner et lite smell. Du ser at du har skrapt opp en parkert bil som står uten fører. Ingen har sett det. Hva er du pliktig til å gjøre?",
       "Ты сдаёшь назад с парковки и чувствуешь лёгкий толчок. Оказывается, ты поцарапал припаркованную машину, в которой никого нет. Никто этого не видел. Что ты обязан сделать?",
       [
@@ -1350,7 +1350,7 @@
       "Предел промилле в Норвегии — 0,2, и он действует независимо от того, чувствуешь ли ты опьянение, и выпил ли ты случайно. Если точно не знаешь, сколько алкоголя попало в организм — за руль садиться не стоит.",
       "«Чувствую себя нормально» не считается — важен только промилле, а его на глаз не определить."),
 
-    qm("m10", street({ sides: { left: "grass", right: "grass" }, actors: [{ label: "A", y: 90, blink: "hazard" }, { kind: "worker", x: 236, y: 168, rot: 180 }, { kind: "triangle", x: 216, y: 268 }] }), "Bilen din får motorstopp midt på en vanlig vei utenfor tettbygd strøk, og du må gjøre en nødstans i kjørebanen. Velg alle riktige.", "Твоя машина внезапно сломалась прямо на обычной дороге за городом, и тебе нужно сделать вынужденную остановку прямо на проезжей части. Выбери все верные.", [
+    qm("m10", street({ sides: { left: "grass", right: "grass" }, actors: [{ label: "A", y: 120 }], tags: [{ text: "MOTORSTOPP", x: 300, y: 120 }] }), "Bilen din får motorstopp midt på en vanlig vei utenfor tettbygd strøk, og du må gjøre en nødstans i kjørebanen. Velg alle riktige.", "Твоя машина внезапно сломалась прямо на обычной дороге за городом, и тебе нужно сделать вынужденную остановку прямо на проезжей части. Выбери все верные.", [
       ["Jeg setter på nødblinklysene så snart bilen stopper", "Включаю аварийку, как только машина останавливается", true],
       ["Alle som går ut av bilen, tar på seg refleksvest, uansett om det er mørkt eller lyst", "Все, кто выходит из машины, надевают светоотражающий жилет — независимо от времени суток", true],
       ["Jeg setter varseltrekanten i god avstand bak bilen, om mulig minst 150 meter", "Ставлю аварийный треугольник подальше позади машины, по возможности не ближе 150 метров", true],
@@ -1365,15 +1365,15 @@
       "Ты поворачиваешь налево на обычном нерегулируемом перекрёстке. Навстречу едет машина (B), которая поедет прямо. Кто уступает?",
       [
         ["Jeg har vikeplikt, en bil som svinger skal vike for møtende som kjører rett fram", "Я уступаю — поворачивающая машина уступает встречной, которая едет прямо"],
-        ["B har vikeplikt siden jeg kom til krysset litt før B", "У B уступка, ведь я подъехал к перекрёстку чуть раньше", "Det er ikke avgjørende hvem som kom først, en venstresving skal alltid vike for møtende trafikk som skal rett fram.", "Кто подъехал первым — не имеет значения: при повороте налево ты всегда уступаешь встречной машине, которая едет прямо."],
+        ["B har vikeplikt siden jeg kom til krysset litt før B", "У B уступка, ведь я подъехал к перекрёстку чуть раньше", "Det er ikke avgjørende hvem som kom først, den som svinger til venstre, skal vike for møtende trafikk som skal rett fram.", "Кто подъехал первым — не имеет значения: при повороте налево ты уступаешь встречной машине, которая едет прямо."],
         ["Ingen har vikeplikt, vi kan begge kjøre samtidig siden vegene er like store", "Никто не уступает, можем проехать одновременно — дороги одинаковые", "Det finnes alltid en vikeplikt når to kjøretøy skal gjennom samme punkt i krysset, her er det du som svinger som må vike.", "В такой ситуации уступка всегда есть: раз два пути пересекаются в одной точке, уступает тот, кто поворачивает, то есть ты."],
-        ["B har vikeplikt siden høyreregelen gjelder, og B kommer fra min venstre side", "Уступает B, ведь действует правило правой руки, а B для меня слева", "Høyreregelen gjelder ikke her, dette er møtende trafikk rett fram og sving, ikke kryssende trafikk fra siden.", "Правило правой руки здесь не при делах — это встречная машина, едущая прямо, а не машина, пересекающая с боковой дороги."]
+        ["B har vikeplikt siden høyreregelen gjelder, og B kommer fra min venstre side", "Уступает B, ведь действует правило правой руки, а B для меня слева", "B kommer ikke fra venstre, B kommer imot deg. Når du svinger til venstre, kommer B på din høyre side, og da har du vikeplikt (§ 7 nr 2).", "B едет не слева, а навстречу. Когда ты поворачиваешь налево, B оказывается справа от тебя, поэтому уступаешь ты (§ 7 nr 2)."]
       ],
       "Når du svinger til venstre i et kryss, skal du vike for møtende kjøretøy som kommer rett mot deg og skal rett fram eller svinge til høyre. Dette gjelder uansett hvem som kom til krysset først.",
       "Когда поворачиваешь налево на перекрёстке, ты уступаешь встречной машине, которая едет прямо или поворачивает направо. Это действует независимо от того, кто подъехал к перекрёстку первым.",
       "Поворот налево — ты всегда «подстраиваешься» под того, кто едет прямо навстречу."),
 
-    q("094", scene({ you: { from: "south", to: "north" }, others: [{ from: "east", to: "west" }, { from: "west", to: "east" }] }),
+    q("094", scene({ you: { from: "south", to: "north" }, others: [{ from: "east", to: "west", label: "C" }, { from: "west", to: "east", label: "B" }] }),
       "Kryss uten skilt. To biler nærmer seg samtidig: en fra høyre (C) og en fra venstre (B), begge skal rett fram. Hvem har du vikeplikt for?",
       "Нерегулируемый перекрёсток. Одновременно подъезжают две машины: одна слева (B), другая справа (C), обе едут прямо. Кому из них ты уступаешь?",
       [
@@ -1412,7 +1412,7 @@
       "Нельзя выезжать на переезд, если нет уверенности, что хватит места проехать полностью на другую сторону. Застрять прямо на рельсах крайне опасно, даже если поезда в этот момент нет. А если мигает красный или опускаются шлагбаумы — останавливаться нужно всегда.",
       "Правило простое: не видишь свободного места за переездом — не въезжаешь, очередь или нет."),
 
-    q("097", street({ lanes: ["down", "up", "up"], sides: { left: "walk", right: "walk" }, features: [{ type: "roadwork", lane: 2, from: 10, to: 110 }], actors: [{ label: "B", x: 200, y: 150, color: "#e0483a", path: [[200, 60]] }, { label: "A", x: 232, y: 220, blink: "left", path: [[232, 170], [204, 128], [204, 40]] }, { kind: "car", x: 200, y: 262, color: "#22a06b", label: false }] }),
+    q("097", street({ lanes: ["down", "up", "up"], sides: { left: "walk", right: "walk" }, features: [{ type: "roadwork", lane: 2, from: 10, to: 110 }], actors: [{ label: "B", x: 200, y: 150, color: "#e0483a", path: [[200, 60]] }, { label: "A", x: 232, y: 220 }, { kind: "car", x: 200, y: 262, color: "#22a06b", label: false }] }),
       "Et kjørefelt er stengt på grunn av vegarbeid, og kjeglene tvinger trafikken til å flette sammen til ett felt. Du kjører i feltet som blir stengt. Hva er riktig fremgangsmåte?",
       "Из-за дорожных работ одна полоса закрыта, конусы заставляют поток слиться в одну полосу. Ты едешь по закрывающейся полосе. Как правильно поступить?",
       [
@@ -1425,7 +1425,7 @@
       "Trafikkreglene § 8 nr 1: когда число полос в одном направлении сокращается, обязанность уступать при перестроении не действует. Обе стороны подстраивают скорость так, чтобы машины проезжали поочерёдно («молния», glidelåsprinsippet). В пробке обе полосы используют до самого места слияния.",
       "Сужение полосы — это «молния»: по одной машине из каждой полосы, а не «кто раньше втиснулся»."),
 
-    q("098", street({ features: [{ type: "sideRoad", y: 120, side: "right", w: 44 }], actors: [{ kind: "arrow", pts: [[240, 100], [266, 120], [334, 122]], color: "#1f63e0", opts: { dash: "7 6" } }, { label: "A", x: 214, y: 48, trailer: "caravan", trailerRot: -55, steer: -26 }, { kind: "adult", x: 300, y: 152, rot: 270, color: "#22a06b", wave: true }], tags: [{ text: "MEDHJELPER", x: 314, y: 180 }] }),
+    q("098", street({ features: [{ type: "sideRoad", y: 120, side: "right", w: 44 }], actors: [{ kind: "arrow", pts: [[240, 100], [266, 120], [334, 122]], color: "#1f63e0", opts: { dash: "7 6" } }, { label: "A", x: 214, y: 48, trailer: "caravan", trailerRot: -55, steer: -26 }] }),
       "Du skal rygge en bil med tilhenger inn på en smal vei, men ser dårlig bakover i speilene på grunn av tilhengerens størrelse. Hva er tryggest å gjøre?",
       "Тебе нужно сдать назад на машине с прицепом на узкую дорогу, но из-за размера прицепа в зеркалах почти ничего не видно позади. Как безопаснее поступить?",
       [
@@ -1799,7 +1799,7 @@
       "Trafikkreglene § 12 nr 2: перед обгоном нужно, среди прочего, убедиться, что тебя сзади никто уже не начал обгонять (буква c). § 12 nr 4: когда тебя обгоняют слева, держишься как можно правее и не прибавляешь скорость. Поэтому перед выездом на обгон всегда смотри в зеркало и в слепую зону.",
       "Перед обгоном — зеркало. Если сзади уже обгоняют тебя, сначала пропусти их."),
 
-    q("126", street({ sides: { left: "grass", right: "grass" }, actors: [{ kind: "truck", x: 208, y: 110, label: "B", color: "#f2b01e", beacon: "amber" }, { label: "A", y: 240 }], tags: [{ text: "GULT BLINKLYS", x: 300, y: 70 }] }),
+    q("126", street({ sides: { left: "grass", right: "grass" }, actors: [{ kind: "truck", x: 208, y: 110, label: "B", color: "#e8ecf0", beacon: "amber" }, { label: "A", y: 240 }], tags: [{ text: "GULT BLINKLYS", x: 300, y: 70 }] }),
       "Foran deg kjører en lastebil som brukes til vegarbeid (B). Den kjører svært sakte, litt over midtlinjen, og har blinkende gult lys på taket. Hva betyr det gule blinklyset?",
       "Впереди едет грузовик дорожной службы (B). Он едет очень медленно, немного заезжая за осевую, и на крыше у него мигает жёлтый маячок. Что означает этот жёлтый маячок?",
       [
@@ -1864,7 +1864,7 @@
       "Vegtrafikkloven § 3: каждый должен вести себя на дороге уважительно, быть внимательным и осторожным, чтобы не возникла опасность и никому не был причинён вред. Участники движения должны считаться и с теми, кто живёт или находится у дороги. Если у лужи стоят пешеходы, сбрасываешь скорость и, когда это безопасно, держишься подальше.",
       "Видишь лужу и людей рядом — представь, что это ты стоишь на остановке в чистой куртке."),
 
-    q("131", street({ sides: { left: "grass", right: "grass" }, features: [{ type: "sign", kind: "rail", y: 214, side: "right", size: 28 }, { type: "rail", y: 96 }], actors: [{ label: "A", y: 258, path: [[216, 170]] }] }),
+    q("131", street({ sides: { left: "grass", right: "grass" }, features: [{ type: "sign", kind: "rail", y: 272, side: "right", size: 28 }, { type: "rail", y: 96 }], actors: [{ label: "A", y: 205, path: [[216, 140]] }] }),
       "Du har passert varselskiltet Planovergang uten bom. Ved sporet står bare skiltet Jernbanespor (andreaskors). Det er ingen bom og ikke noe lyssignal, og du ser eller hører ikke noe tog. Hva gjør du?",
       "Ты проехал предупреждающий знак «Переезд без шлагбаума». У самих путей стоит только знак «Железнодорожный путь» (андреевский крест). Ни шлагбаума, ни светофора нет, поезда не видно и не слышно. Что делаешь?",
       [
@@ -1890,7 +1890,7 @@
       "Trafikkreglene § 12 nr 5: обгон запрещён там, где обзор закрыт вершиной подъёма, поворотом или чем-то ещё. Исключение — обгон по полосе, где встречное движение не разрешено. Запрет нужен, чтобы не было лобовых столкновений, а на полосе без встречных такой опасности нет. Но § 13 nr 1 действует всегда: ты должен успеть остановиться на участке, который видишь, а за вершиной может стоять пробка.",
       "Запрет обгона у вершины — про встречку. Нет встречки в твоей полосе — нет и запрета, но тормозной путь никто не отменял."),
 
-    q("133", street({ sides: { left: "grass", right: "grass" }, features: [{ type: "busStop", y: 116, side: "right", bay: true }, { type: "sign", kind: "speed:80", y: 290, side: "left" }], actors: [{ kind: "bus", x: 245, y: 120, label: "B", blink: "left" }, { label: "A", y: 255 }] }),
+    q("133", street({ sides: { left: "grass", right: "grass" }, features: [{ type: "busStop", y: 116, side: "right", bay: true }, { type: "sign", kind: "speed:80", y: 290, side: "right" }], actors: [{ kind: "bus", x: 245, y: 120, label: "B", blink: "left" }, { label: "A", y: 255 }] }),
       "Du kjører på en landeveg med fartsgrense 80 km/t. Foran deg står en buss (B) ved en holdeplass i en lomme. Bussen blinker til venstre for å kjøre ut. Hva gjelder?",
       "Ты едешь по загородной дороге с ограничением 80 км/ч. Впереди в «кармане» остановки стоит автобус (B) и включает левый поворотник, чтобы выехать. Что действует?",
       [
@@ -1981,7 +1981,7 @@
       "Skiltforskriften § 24, сигнал 1090 «Kjørefeltsignal» (сигнал над полосой): красный крест — полосой пользоваться нельзя, зелёная стрелка — можно, жёлтая стрелка — полосу скоро закроют, и нужно сразу перестроиться туда, куда показывает стрелка. При перестроении ты уступаешь тем, кто уже едет по полосе, куда ты перестраиваешься (trafikkreglene § 8 nr 1).",
       "Над полосой: зелёная стрелка — едь, жёлтая стрелка — уходи из полосы, красный крест — сюда нельзя."),
 
-    q("140", street({ sides: { left: "grass", right: "grass" }, features: [{ type: "sign", kind: "noOvertaking", y: 230, side: "right" }], actors: [{ kind: "tractor", y: 110, color: "#2f8f3a", label: false }, { label: "A", y: 250 }], tags: [{ text: "TRAKTOR", x: 292, y: 110 }] }),
+    q("140", street({ sides: { left: "grass", right: "grass" }, features: [{ type: "sign", kind: "noOvertaking", y: 276, side: "right" }], actors: [{ kind: "tractor", y: 110, color: "#2f8f3a", label: false }, { label: "A", y: 215 }], tags: [{ text: "TRAKTOR", x: 292, y: 110 }] }),
       "Du har nettopp passert skilt 334 Forbikjøringsforbud. Vegen er rett og oversiktlig, midtlinjen er stiplet, og ingen biler kommer imot. Foran deg kjører en traktor sakte rett fram, helt til høyre i feltet. Kan du kjøre forbi traktoren?",
       "Ты только что проехал знак 334 «Обгон запрещён». Дорога прямая, всё хорошо видно, осевая прерывистая, встречных нет. Впереди медленно едет трактор — прямо, у правого края полосы. Можно обогнать трактор?",
       [

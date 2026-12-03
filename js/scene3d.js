@@ -123,9 +123,12 @@ function stripes(g, colors, y0, hw, z0, z1) {
     m.position.set(sx * (hw + 0.25), y0, z0 + step * (i + 0.5)); g.add(m);
   }); });
 }
-function lightBar(g, color, y) {
-  const m = mesh(new THREE.BoxGeometry(12, 1.6, 3), mat(color, { emissive: color, ei: 2.4, rough: 0.3 }), false, false);
-  m.position.set(0, y, 0); g.add(m);
+/* маячок на крыше: чистый цвет (без засветки в белый) + мягкое свечение вокруг, чтобы его было видно сверху */
+function lightBar(g, color, y, z = 0) {
+  const m = mesh(new THREE.BoxGeometry(12, 1.8, 3.4), new THREE.MeshBasicMaterial({ color }), false, false);
+  m.position.set(0, y, z); g.add(m);
+  const glow = mesh(new THREE.CircleGeometry(8, 20), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, depthWrite: false }), false, false);
+  glow.rotation.x = -Math.PI / 2; glow.position.set(0, y + 1, z); g.add(glow);
 }
 function police(o) {
   const g = car(0xf3f5f7, o);
@@ -148,7 +151,7 @@ function truck(color, o) {
   g.add(lamp(0xfff3c4, -6.5, 7, -37.2, 4, 1.6), lamp(0xfff3c4, 6.5, 7, -37.2, 4, 1.6));
   g.add(lamp(0xff2a1a, -8, 6, 38.1, 3.4, 1.6, 0.6, o.brake ? 2.6 : 0.7), lamp(0xff2a1a, 8, 6, 38.1, 3.4, 1.6, 0.6, o.brake ? 2.6 : 0.7));
   addBlink(g, o.blink, 11, 37, 7);
-  if (o.beacon) lightBar(g, o.beacon === "amber" ? 0xffb000 : 0x3b82f6, 19);
+  if (o.beacon) lightBar(g, o.beacon === "amber" ? 0xffb000 : 0x3b82f6, 18.8, -27);
   return g;
 }
 function bus(color, o) {
@@ -400,6 +403,15 @@ function light3d(d) {
     const m = mesh(new THREE.CircleGeometry(2, 18), mat(lit ? col : 0x2a2c30, { emissive: lit ? col : 0x000000, ei: lit ? 3.2 : 0, rough: 0.3 }), false, false);
     m.position.set(0, y, 3.5); head.add(m);
     if (lit) { const glow = mesh(new THREE.CircleGeometry(4.2, 18), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.28, depthWrite: false }), false, false); glow.position.set(0, y, 3.6); head.add(glow); }
+  });
+  /* камера смотрит сверху: горящий цвет повторён «огоньком» на крышке головы, иначе зелёный и жёлтый не видны */
+  const litCols = lampsAt.filter(([c]) => on(c)).map(([, col]) => col), top = d.ped ? 12 : 17;
+  litCols.forEach((col, i) => {
+    const x = litCols.length > 1 ? (i ? 1.8 : -1.8) : 0, r = litCols.length > 1 ? 1.5 : 2.2;
+    const cap = mesh(new THREE.CircleGeometry(r, 18), mat(col, { emissive: col, ei: 3.2, rough: 0.3 }), false, false);
+    cap.rotation.x = -Math.PI / 2; cap.position.set(x, top + 0.15, 1.7); head.add(cap);
+    const halo = mesh(new THREE.CircleGeometry(r * 2.1, 18), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.32, depthWrite: false }), false, false);
+    halo.rotation.x = -Math.PI / 2; halo.position.set(x, top + 0.25, 1.7); head.add(halo);
   });
   return g;
 }

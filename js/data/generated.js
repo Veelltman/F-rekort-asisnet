@@ -55,11 +55,15 @@
   };
   /* exclude — варианты, которые в этой ситуации не будут явной ошибкой
      (например «кто слева, тот первый», когда B слева и действительно едет первой). */
+  const WHY_NONE = {
+    other: { no: "B har ikke vikeplikt her, men det har ikke du heller: ingen av dere skal vike for den andre.", ru: "B здесь не обязан уступать, но и ты тоже: никто никому не уступает." }
+  };
   function whoOptions(correctKey, exclude) {
     const skip = new Set([correctKey].concat(exclude || []));
     const wrong = shuffle(Object.keys(WHO).filter(k => !skip.has(k))).slice(0, 3);
+    const why = k => (correctKey === "none" && WHY_NONE[k]) ? { no: WHY_NONE[k].no, ru: WHY_NONE[k].ru } : { no: WHO[k].why_no, ru: WHO[k].why_ru };
     return [correctKey, ...wrong].map((k, i) => ({ text_no: WHO[k].no, text_ru: WHO[k].ru, correct: i === 0,
-      why_no: i === 0 ? null : WHO[k].why_no, why_ru: i === 0 ? null : WHO[k].why_ru }));
+      why_no: i === 0 ? null : why(k).no, why_ru: i === 0 ? null : why(k).ru }));
   }
 
   function gen(id, fresh) {
@@ -142,7 +146,7 @@
       const [aMan, bMan] = crossingPair(side, ["straight", "left", "right"], ["straight", "left", "right"]);
       return {
         prompt_no: `Du (A) har vikepliktskilt og skal ${MAN_KEY[aMan].no}. Bil B kommer ${FROM[side].no} på den kryssende vegen og skal ${MAN_KEY[bMan].no}. Hvem har vikeplikt?`,
-        prompt_ru: `У тебя (A) знак «уступи дорогу», едешь ${MAN_KEY[aMan].ru}. Машина B едет ${FROM[side].ru} по пересекаемой дороге. Кто уступает?`,
+        prompt_ru: `У тебя (A) знак «уступи дорогу», едешь ${MAN_KEY[aMan].ru}. Машина B едет ${FROM[side].ru} по пересекаемой дороге и ${bMan === "straight" ? "едет прямо" : "поворачивает " + MAN_KEY[bMan].ru}. Кто уступает?`,
         image: scene({ you: { from: "south", to: toFor("south", aMan) }, others: [{ from: side, to: toFor(side, bMan) }], signs: { south: "yield" } }),
         options: whoOptions("me", side === "west" ? ["left"] : []),
         explanation_no: `Vikeplikt betyr at du viker for all trafikk på kryssende veg, både fra høyre og venstre. Her kommer B ${FROM[side].no}: du venter.`,
@@ -186,6 +190,8 @@
         ? ["Når du svinger til venstre, må du vike for møtende trafikk som kjører rett fram eller svinger til høyre.", "При повороте налево ты уступаешь встречным, которые едут прямо или поворачивают направо."]
         : res === "other"
         ? ["B svinger til venstre og må vike for deg som kjører rett fram eller til høyre.", "B поворачивает налево и уступает тебе, потому что ты едешь прямо или направо."]
+        : aMan === "left" && bMan === "left"
+        ? ["Dere skal begge til venstre og kan svinge samtidig foran hverandre (trafikkreglene § 6 nr 4). Ingen av dere har vikeplikt for den andre.", "Вы оба поворачиваете налево и можете повернуть одновременно, «перед носом» друг у друга (trafikkreglene § 6 nr 4). Никто никому не уступает."]
         : ["Dere krysser ikke hverandres bane, så ingen har vikeplikt. Begge kjører med vanlig aktsomhet.", "Ваши траектории не пересекаются, уступать никому не нужно. Оба едут с обычной осторожностью."];
       return {
         prompt_no: `${ctx === "priority" ? "Dere kjører begge på forkjørsveg. " : "Kryss uten skilt. "}Du (A) skal ${MAN_KEY[aMan].no}. Møtende bil B skal ${MAN_KEY[bMan].no}. Hvem har vikeplikt?`,
@@ -245,17 +251,20 @@
     /* 10. Выезд с территории */
     gen("utkjoring", () => {
       const place = rnd([
-        { no: "en parkeringsplass", ru: "с парковки" },
-        { no: "en bensinstasjon", ru: "с заправки" },
-        { no: "en gårdsveg", ru: "со двора" },
-        { no: "et gatetun", ru: "из жилой зоны (gatetun)" },
-        { no: "en gågate", ru: "с пешеходной улицы" }
+        { no: "en parkeringsplass", ru: "с парковки", tag: "PARKERING" },
+        { no: "en bensinstasjon", ru: "с заправки", tag: "BENSINSTASJON" },
+        { no: "en gårdsveg", ru: "с дороги к хутору (gårdsveg)", tag: "GÅRDSVEG", surface: "#cdbfae" },
+        { no: "et gatetun", ru: "из жилой зоны (gatetun)", tag: "GATETUN", surface: "#c9c0b4" },
+        { no: "en gågate", ru: "с пешеходной улицы", tag: "GÅGATE", surface: "#c9c0b4" }
       ]);
       const side = rnd(["east", "west"]);
       return {
         prompt_no: `Du (A) kjører ut fra ${place.no} og inn på vegen. Bil B kommer ${FROM[side].no} på vegen. Hvem har vikeplikt?`,
         prompt_ru: `Ты (A) выезжаешь ${place.ru} на дорогу. Машина B едет по дороге ${FROM[side].ru}. Кто уступает?`,
-        image: scene({ you: { from: "south", to: "north" }, others: [{ from: side, to: side === "east" ? "west" : "east" }] }),
+        /* A на выезде справа, смотрит налево (на дорогу); справа от A — север: B оттуда едет вниз по левой полосе */
+        image: window.SK.street({ features: [{ type: "driveway", y: 120, side: "right", label: place.tag, surface: place.surface }],
+          actors: [{ label: "A", x: 296, y: 120, rot: 270, path: [[244, 120], [222, 106], [216, 60]] },
+            side === "east" ? { label: "B", lane: "left", y: 40, color: "#e0483a", path: [[184, 200]] } : { label: "B", y: 250, color: "#e0483a", path: [[216, 180]] }] }),
         options: whoOptions("me", side === "west" ? ["left"] : []),
         explanation_no: "Den som kjører ut fra parkeringsplass, gårdsveg, bensinstasjon, gatetun eller gågate har vikeplikt for all trafikk på vegen, også gående på fortauet.",
         explanation_ru: "Выезжающий с парковки, двора, заправки, gatetun или gågate уступает всему транспорту на дороге и пешеходам на тротуаре.",
@@ -266,20 +275,20 @@
     /* 11. Велосипедист справа при повороте направо */
     gen("sykkel-hoyre", () => {
       return {
-        prompt_no: "Du (A) skal svinge til høyre. Det er sykkelfelt på høyre side, og syklist S bak deg kjører rett fram. Hvem har vikeplikt?",
-        prompt_ru: "Ты (A) поворачиваешь направо. Справа велополоса, велосипедист S сзади едет прямо. Кто уступает?",
+        prompt_no: "Du (A) skal svinge til høyre. Syklist S kommer bak deg langs høyre kant av kjørebanen og skal rett fram. Hvem har vikeplikt?",
+        prompt_ru: "Ты (A) поворачиваешь направо. Велосипедист S догоняет тебя сзади у правого края проезжей части и едет прямо. Кто уступает?",
         image: scene({ you: { from: "south", to: "east" }, others: [{ from: "south", to: "north", label: "S", kind: "bike" }] }),
         options: [
           { text_no: "Jeg (A) må vike for syklisten", text_ru: "Я (A) уступаю велосипедисту", correct: true },
           { text_no: "Syklisten må vike for meg", text_ru: "Велосипедист уступает мне", correct: false,
-            why_no: "Den som svinger, har vikeplikt for syklende som skal rett fram på kjørebanen (trafikkreglene § 7 nr 3). Sykkelfeltet er en del av kjørebanen.", why_ru: "Поворачивающий уступает велосипедистам, которые едут прямо по проезжей части (trafikkreglene § 7 nr 3). Велополоса — часть проезжей части." },
+            why_no: "Den som svinger, har vikeplikt for syklende som skal rett fram på kjørebanen (trafikkreglene § 7 nr 3).", why_ru: "Поворачивающий уступает велосипедистам, которые едут прямо по проезжей части (trafikkreglene § 7 nr 3)." },
           { text_no: "Ingen har vikeplikt", text_ru: "Никто не уступает", correct: false,
-            why_no: "Du krysser sykkelfeltet der syklisten kjører, så én må vike, og det er den som svinger.", why_ru: "Ты пересекаешь велополосу, по которой едет велосипедист, значит кто-то уступает — и это поворачивающий." },
+            why_no: "Du krysser banen til syklisten, så én må vike, og det er den som svinger.", why_ru: "Ты пересекаешь путь велосипедиста, значит кто-то уступает — и это поворачивающий." },
           { text_no: "Den som er raskest", text_ru: "Кто быстрее", correct: false,
             why_no: "Fart gir aldri forkjørsrett. Den som svinger, viker for syklende som skal rett fram.", why_ru: "Скорость никогда не даёт приоритета. Поворачивающий уступает велосипедисту, который едет прямо." }
         ],
-        explanation_no: "Trafikkreglene § 7 nr 3: den som svinger, har vikeplikt for syklende som skal rett fram på kjørebanen, også de som kommer bakfra i sykkelfeltet.",
-        explanation_ru: "Trafikkreglene § 7 nr 3: поворачивающий уступает велосипедистам, которые едут прямо по проезжей части, в том числе догоняющим сзади по велополосе.",
+        explanation_no: "Trafikkreglene § 7 nr 3: den som svinger, har vikeplikt for syklende som skal rett fram på kjørebanen, også de som kommer bakfra langs høyre kant eller i sykkelfelt.",
+        explanation_ru: "Trafikkreglene § 7 nr 3: поворачивающий уступает велосипедистам, которые едут прямо по проезжей части, в том числе догоняющим сзади у правого края или по велополосе.",
         tip_ru: "Правое зеркало и взгляд через плечо перед каждым правым поворотом."
       };
     }),
@@ -287,14 +296,14 @@
     /* 12. Пешеход у перехода */
     gen("gangfelt", () => {
       const st = rnd([
-        { no: "står på fortauet og ser på deg", ru: "стоит на тротуаре и смотрит на тебя" },
-        { no: "er på veg ut i gangfeltet", ru: "уже ступает на переход" },
-        { no: "går i gangfeltet på motsatt side av vegen", ru: "идёт по переходу на противоположной стороне" }
+        { no: "står på fortauet og ser på deg", ru: "стоит на тротуаре и смотрит на тебя", ped: { x: 252, y: 128, rot: 270 } },
+        { no: "er på veg ut i gangfeltet", ru: "уже ступает на переход", ped: { x: 238, y: 128, rot: 270, walk: [222, 128] } },
+        { no: "går i gangfeltet på motsatt side av vegen", ru: "идёт по переходу на противоположной стороне", ped: { x: 184, y: 128, rot: 90, walk: [202, 128] } }
       ]);
       return {
         prompt_no: `Du nærmer deg et gangfelt. En fotgjenger ${st.no}. Hva gjør du?`,
         prompt_ru: `Ты подъезжаешь к пешеходному переходу. Пешеход ${st.ru}. Что делаешь?`,
-        image: window.ROAD({ crossing: true }),
+        image: window.SK.street({ features: [{ type: "zebra", y: 120 }], actors: [Object.assign({ kind: "adult", color: "#6b4fa0" }, st.ped), { label: "A", y: 245, path: [[216, 178]] }] }),
         options: [
           { text_no: "Senker farten og stopper om nødvendig for å slippe fotgjengeren over", text_ru: "Снижаю скорость и при необходимости останавливаюсь, чтобы пропустить", correct: true },
           { text_no: "Kjører: fotgjengeren er ikke foran bilen", text_ru: "Еду: пешеход не перед машиной", correct: false,

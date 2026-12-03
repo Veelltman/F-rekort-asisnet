@@ -144,6 +144,8 @@
   }
 
   /* Ярлык A/B/C — всегда прямо, на крыше */
+  /* светлый цвет (белый, серебристый) — значок рисуем тёмным, иначе буква не видна */
+  function pale(c) { const m = /^#([0-9a-f]{6})$/i.exec(c || ""); if (!m) return false; const n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 200; }
   function badge(x, y, label, color) {
     if (!label) return "";
     return `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="8.5" fill="#fff" stroke="${color}" stroke-width="2.4"/>` +
@@ -173,12 +175,15 @@
     const beacon = (o.beacon === "amber" || o.beacon === "blue") && kind !== "police" ? (() => { const c = o.beacon === "amber" ? "#ffb000" : "#3b82f6";
       return `<rect x="-6" y="${by0 - 2}" width="12" height="4" rx="1.5" fill="${c}"/><circle cx="0" cy="${by0}" r="9" fill="${c}" opacity="0.5"><animate attributeName="opacity" values="0.7;0.05;0.7" dur="0.8s" repeatCount="indefinite"/></circle>`; })() : "";
     const body = `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${rot})">${trailer}${bodyFn(col, opts)}${door}${smoke}${beacon}</g>`;
-    const bx = o.badgeAt ? o.badgeAt[0] : o.x, by = o.badgeAt ? o.badgeAt[1] : o.y;
+    /* у машин с маячком на крыше значок сдвинут к багажнику, чтобы не закрывать маячок */
+    const roofLight = !o.badgeAt && (kind === "emergency" || (kind === "police" && o.beacon !== false) || o.beacon === "amber" || o.beacon === "blue");
+    const back = roofLight ? (kind === "truck" || kind === "bus" ? 30 : 18) : 0, ra = rot * Math.PI / 180;
+    const bx = o.badgeAt ? o.badgeAt[0] : o.x - back * Math.sin(ra), by = o.badgeAt ? o.badgeAt[1] : o.y + back * Math.cos(ra);
     const small = kind === "bike" || kind === "scooter";
-    const lb = o.label === false ? "" : badge(small ? bx + 14 : bx, small ? by + 4 : by, o.label, o.badgeColor || (kind === "bike" || kind === "scooter" ? P.green : col === "#f3f5f7" ? P.ink : col));
+    const lb = o.label === false ? "" : badge(small ? bx + 14 : bx, small ? by + 4 : by, o.label, (o.badgeColor && !pale(o.badgeColor) ? o.badgeColor : null) || (kind === "bike" || kind === "scooter" ? P.green : pale(col) ? P.ink : col));
     const d = { t: "veh", kind, x: o.x, y: o.y, rot, color: col };
     ["blink", "brake", "trailer", "trailerRot", "sway", "door", "smoke", "beacon", "beams", "steer", "doors", "rider"].forEach(k => { if (o[k] != null && o[k] !== false) d[k] = o[k]; });
-    return M(d, body) + (lb ? M({ t: "ui", x: small ? bx + 14 : bx, y: small ? by + 4 : by, z: kind === "bus" || kind === "truck" || kind === "tram" ? 40 : small ? 22 : 26 }, lb) : "");
+    return M(d, body) + (lb ? M({ t: "ui", x: small ? bx + 14 : bx, y: small ? by + 4 : by, z: roofLight ? 14 : kind === "bus" || kind === "truck" || kind === "tram" ? 40 : small ? 22 : 26 }, lb) : "");
   }
 
   /* ---------- Люди и животные ----------
@@ -527,7 +532,7 @@
       /* via — свои точки пути после старта (например, левые повороты «перед носом» друг у друга, § 6 nr 4) */
       const pts = v.via ? [laneIn(v.from, dist, shift)].concat(v.via) : junctionPath(v.from, v.to, dist, shift);
       const man = manOf(v.from, v.to);
-      paths += arrow(pts, v.color);
+      if (v.path !== false) paths += arrow(pts, v.color);
       const [x, y] = pts[0];
       cars += vehicle({ x, y, rot: ROT_IN[v.from], kind: v.kind, color: v.kind === "tram" || v.kind === "bus" ? undefined : v.color, label: v.label,
         blink: v.blink !== undefined ? v.blink : man === "left" ? "left" : man === "right" ? "right" : null, brake: v.brake, badgeColor: v.color });
@@ -562,7 +567,7 @@
     g += `<circle cx="${CX}" cy="${CY}" r="${RO}" fill="${P.asph}"/>`;
     g += `<circle cx="${CX}" cy="${CY}" r="${RIN}" fill="${P.walk}"/><circle cx="${CX}" cy="${CY}" r="${RI}" fill="${P.grass2}"/>` + tree(CX - 8, CY - 6, 11) + tree(CX + 12, CY + 8, 8);
     if (two) g += `<circle cx="${CX}" cy="${CY}" r="${MID}" fill="none" stroke="${P.line}" stroke-width="2" stroke-dasharray="10 9" opacity="0.9"/>` +
-      `<line x1="${CX + HALFW}" y1="${CY + Math.sqrt(RO * RO - 60 * 60) + 4}" x2="${CX + HALFW}" y2="${H}" stroke="${P.line}" stroke-width="2" stroke-dasharray="12 10"/>`;
+      `<line x1="${CX + HALFW}" y1="${CY + Math.sqrt(RO * RO - 60 * 60) + 4}" x2="${CX + HALFW}" y2="${cfg.flare ? f1(CY + Math.sqrt(RO * RO - 60 * 60) + cfg.flare) : H}" stroke="${P.line}" stroke-width="2" stroke-dasharray="12 10"/>`;
     /* островки-разделители на въездах */
     DIRS.forEach(d => {
       const a = ANG[d], x = CX + (RO + 20) * Math.cos(rad(a)), y = CY + (RO + 20) * Math.sin(rad(a));
@@ -580,7 +585,7 @@
     /* путь машины: въезд (или уже на кольце) → по кольцу против часовой → выезд */
     function ringPath(v) {
       const inner = v.lane === "left", r = inner ? rIn : rOut;
-      const shift = two && v.from === "south" && !inner ? 30 : 0;
+      const shift = two && v.from === "south" && !inner ? (v.lane === "none" ? 15 : 30) : 0;
       const pts = [];
       let a1;
       if (v.onRing) a1 = v.at != null ? v.at : ANG[v.from] - 12;
@@ -601,7 +606,7 @@
     list.forEach(v => {
       const { pts, r } = ringPath(v);
       if (v.you) youR = r;
-      paths += arrow(pts, v.color, { radius: 18 });
+      if (v.path !== false) paths += arrow(pts, v.color, { radius: 18 });
       const heading = ang(pts[0], pts[1]) + 90;
       const man = manOf(v.from, v.to);
       cars += vehicle({ x: pts[0][0], y: pts[0][1], rot: v.onRing ? heading : ROT_IN[v.from], kind: v.kind, color: v.kind === "truck" || v.kind === "bike" ? v.color : v.color, label: v.label, badgeColor: v.color,
@@ -1076,7 +1081,7 @@
         `<g fill="#fff" opacity="0.75"><circle cx="-10" cy="0" r="3"/><circle cx="8" cy="12" r="2.5"/><circle cx="-4" cy="24" r="2"/></g><line x1="14" y1="-76" x2="2" y2="12" stroke="${P.red}" stroke-width="4" stroke-linecap="round"/></g>` +
         `<g transform="translate(105 222)">${T(0, 0, "«ALKOHOLFRI»?", 14)}${T(0, 20, "inneholdt litt alkohol", 11, "#4b5563")}</g>` +
         card(212, 30, 166, 240) + `<g transform="translate(295 118) scale(0.78)">${carSide(0, 0, P.you)}</g>` +
-        `<g transform="translate(295 200)"><rect x="-62" y="-22" width="124" height="44" rx="12" fill="${P.ink}"/>${T(0, 8, "GRENSE 0,2 ‰", 15, "#ffd21f")}</g>`;
+        `<g transform="translate(295 200)"><rect x="-62" y="-22" width="124" height="44" rx="12" fill="${P.ink}"/>${T(0, 8, "KJØRE HJEM?", 15, "#ffd21f")}</g>`;
     }
     if (kind === "medicine") {
       g += card(30, 26, 340, 248) + `<g transform="translate(150 146)"><rect x="-86" y="-66" width="172" height="120" rx="12" fill="#f8fafc" stroke="#9aa6b2" stroke-width="2.5"/>` +
