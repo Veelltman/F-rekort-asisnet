@@ -395,7 +395,7 @@
         { text_no: taper ? `Ja: ${total} prikker, førerkortet ryker i 6 måneder` : `Nei: ${total} prikker, grensen er 8`, text_ru: taper ? `Да: ${bRu(total)}, права отбирают на 6 месяцев` : `Нет: ${bRu(total)}, порог 8`, correct: true },
         { text_no: taper ? `Nei: ${total} prikker er under grensen` : `Ja: ${total} prikker er over grensen`, text_ru: taper ? `Нет: ${bRu(total)} — ниже порога` : `Да: ${bRu(total)} — выше порога`, correct: false,
         why_no: `Regn på nytt: prikker som teller er ${total}, og grensen er 8.`, why_ru: `Пересчитай: засчитывается ${bRu(total)}, порог — 8.` },
-        { text_no: nyFører ? `${jaNei(wrongDouble)}: ${wrongDouble} prikker, prøveperioden spiller ingen rolle` : `${jaNei(wrongDouble)}: ${wrongDouble} prikker, alle nye prikker dobles`, text_ru: nyFører ? `${daNet(wrongDouble)}: ${bRu(wrongDouble)}, испытательный срок не важен` : `${daNet(wrongDouble)}: ${bRu(wrongDouble)}, новые баллы всегда удваиваются`, correct: false,
+        { text_no: nyFører ? `${jaNei(wrongDouble)}: ${wrongDouble} prikker, i prøveperioden dobles ikke prikkene` : `${jaNei(wrongDouble)}: ${wrongDouble} prikker, alle nye prikker dobles`, text_ru: nyFører ? `${daNet(wrongDouble)}: ${bRu(wrongDouble)}, в испытательный срок баллы не удваиваются` : `${daNet(wrongDouble)}: ${bRu(wrongDouble)}, новые баллы всегда удваиваются`, correct: false,
         why_no: nyFører ? "Feil: i prøveperioden (de første 2 årene) teller hver prikk dobbelt." : "Feil: prikkene dobles bare i prøveperioden, og den er over her.", why_ru: nyFører ? "Неверно: в испытательный срок (первые 2 года) каждый балл считается вдвое." : "Неверно: баллы удваиваются только в испытательный срок, а он здесь уже прошёл." },
         alder > 3
           ? { text_no: `${jaNei(wrongOld)}: gamle prikker teller alltid, ${wrongOld} totalt`, text_ru: `${daNet(wrongOld)}: старые баллы считаются всегда, всего ${bRu(wrongOld)}`, correct: false,
@@ -408,8 +408,8 @@
         prompt_ru: `Ты ${nyFører ? "в испытательном периоде (права меньше 2 лет)" : "с правами 5 лет"}. У тебя записано ${bRu(gamle)} за нарушения ${alder === 1 ? "годичной" : alder + "-летней"} давности. Теперь ты совершаешь нарушение, за которое обычно дают ${bRu(nye)}. Лишат ли прав?`,
         image: null,
         options: opts,
-        explanation_no: `Prikker slettes 3 år etter at de ble ilagt (${alder > 3 ? "de gamle teller ikke lenger" : "de gamle teller fortsatt"}). ${nyFører ? "I prøveperioden dobles nye prikker: " + nye + " blir " + nye * 2 + "." : ""} Totalt ${total}; grensen for tap er 8.`,
-        explanation_ru: `Баллы сгорают через 3 года после назначения (${alder > 3 ? "старые уже не считаются" : "старые ещё считаются"}). ${nyFører ? "В испытательный период новые баллы удваиваются: " + nye + " → " + nye * 2 + "." : ""} Итого ${bRu(total)}; порог лишения — 8.`,
+        explanation_no: `Prikker slettes 3 år etter at de ble ilagt (${alder > 3 ? "de gamle teller ikke lenger" : "de gamle teller fortsatt"}).${nyFører ? " I prøveperioden dobles nye prikker: " + nye + " blir " + nye * 2 + "." : ""} Totalt ${total}; grensen for tap er 8.`,
+        explanation_ru: `Баллы сгорают через 3 года после назначения (${alder > 3 ? "старые уже не считаются" : "старые ещё считаются"}).${nyFører ? " В испытательный период новые баллы удваиваются: " + nye + " → " + nye * 2 + "." : ""} Итого ${bRu(total)}; порог лишения — 8.`,
         tip_ru: "Две проверки: не старше ли баллы 3 лет, и не удваиваются ли новые (первые 2 года с правами)."
       };
     }),
