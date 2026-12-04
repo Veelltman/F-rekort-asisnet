@@ -255,13 +255,13 @@
       "Du kjører ut fra en parkeringsplass og inn på veien. Hvem har vikeplikt?",
       "Ты выезжаешь с парковки на дорогу. Кто уступает?",
       [
-        ["Jeg — den som kjører ut fra parkeringsplass, gårdsvei eller bensinstasjon viker for all trafikk", "Я — выезжающий с парковки, двора или заправки уступает всем"],
+        ["Jeg — den som kjører ut fra parkeringsplass, gårdsvei eller bensinstasjon viker for all trafikk", "Я — выезжающий с парковки, дороги к хутору или заправки уступает всем"],
         ["Trafikken på veien viker for meg", "Транспорт на дороге уступает мне", "Det er omvendt: den som kjører ut fra parkeringsplass har alltid vikeplikt for veitrafikken.", "Всё наоборот: выезжающий с парковки всегда уступает транспорту на дороге."],
         ["Høyreregelen gjelder", "Действует правило правой руки", "Høyreregelen gjelder mellom likestilte veier, ikke ved utkjøring fra parkeringsplass, der du alltid viker.", "Правило правой руки действует между равнозначными дорогами, а не при выезде с парковки, где ты всегда уступаешь."],
         ["Ingen har vikeplikt", "Никто не уступает", "Den som kjører ut fra parkeringsplass har alltid vikeplikt, det finnes ikke situasjon uten den.", "У выезжающего с парковки всегда есть обязанность уступить — ситуации без неё тут не бывает."]
       ],
       "Utkjøring fra parkeringsplass, gårdsvei, bensinstasjon o.l. gir alltid vikeplikt for trafikken på veien — også for fotgjengere på fortauet.",
-      "Выезд с парковки, двора, заправки — ты всегда уступаешь транспорту на дороге и пешеходам на тротуаре.",
+      "Выезд с парковки, дороги к хутору, заправки — ты всегда уступаешь транспорту на дороге и пешеходам на тротуаре.",
       "Здесь правило правой руки НЕ работает. Выезжающий со «второстепенной территории» уступает всем."),
 
     q("015", street({ features: [{ type: "busStop", y: 116, side: "right", bay: true }, { type: "sign", kind: "speed:50", y: 290, side: "right" }], actors: [{ kind: "bus", x: 245, y: 120, label: "B", blink: "left", path: [[245, 70], [216, 30], [216, 6]] }, { label: "A", y: 255, path: [[216, 190]] }] }),
@@ -355,7 +355,7 @@
       "Если налево или разворот — левая полоса и левый поворотник при въезде. Перед съездом перестраивайся вправо с правым поворотником.",
       "Правая полоса — для первого и второго съезда. Левая — для третьего и разворота."),
 
-    q("022", street({ lanes: ["up", "up"], sides: { left: "grass", right: "grass" }, features: [{ type: "ramp", kind: "on", to: 60 }, { type: "sign", kind: "motorway", x: 128, y: 70, size: 26 }], actors: [{ label: "A", x: 247, y: 240, blink: "left", path: [[247, 160], [216, 80], [216, 6]] }, { label: "B", lane: 1, y: 170, color: "#e0483a", path: [[216, 40]] }, { label: "C", lane: 0, y: 120, color: "#22a06b", path: [[184, 30]] }] }),
+    q("022", street({ lanes: ["up", "up"], sides: { left: "grass", right: "grass" }, features: [{ type: "ramp", kind: "on", to: 60 }, { type: "sign", kind: "motorway", y: 70, size: 26 }], actors: [{ label: "A", x: 247, y: 240, blink: "left", path: [[247, 160], [216, 80], [216, 6]] }, { label: "B", lane: 1, y: 170, color: "#e0483a", path: [[216, 40]] }, { label: "C", lane: 0, y: 120, color: "#22a06b", path: [[184, 30]] }] }),
       "Du kjører inn på motorveg via påkjøringsfelt. Hvem har vikeplikt?",
       "Ты въезжаешь на автомагистраль по полосе разгона. Кто уступает?",
       [
@@ -417,7 +417,7 @@
         ["Ingen har vikeplikt", "Никто не уступает", "Den som kjører ut fra gatetun har alltid vikeplikt, det finnes ikke situasjon uten den.", "У выезжающего из gatetun всегда есть обязанность уступить — ситуации без неё не бывает."]
       ],
       "Utkjøring fra gatetun, gågate, parkeringsplass, bensinstasjon eller gårdsveg gir alltid vikeplikt for trafikken du kjører inn i.",
-      "Выезд из gatetun, gågate, парковки, заправки или двора всегда означает уступить транспорту, в который ты вливаешься.",
+      "Выезд из gatetun, gågate, парковки, заправки или с дороги к хутору всегда означает уступить транспорту, в который ты вливаешься.",
       "Все «выезды с территорий» работают одинаково: ты последний в очереди."),
 
     q("027", street({ sides: { left: "grass", right: "grass" }, features: [{ type: "tunnel", y: 100, sign: true }], weather: "sun", actors: [{ label: "A", y: 240, path: [[216, 120]] }] }),
@@ -576,7 +576,7 @@
       "Аквапланирование возникает, когда слой воды приподнимает шины над дорогой, и машина теряет сцепление с покрытием. Плавно отпусти газ, избегай резкого торможения и резких движений рулём, пока шины снова не «зацепятся» за дорогу.",
       "Резкое торможение или руль в сторону во время аквапланирования — верный способ уйти в занос. Главное — не паниковать и ехать прямо."),
 
-    q("039", street({ sides: { left: "grass", right: "grass" }, features: [{ type: "sign", kind: "temp:50", y: 220, size: 28 }, { type: "sign", kind: "speed:80", y: 290, side: "left", size: 26 }, { type: "sign", kind: "roadwork", y: 120, size: 24 }], actors: [{ kind: "cone", x: 228, y: 40 }, { kind: "cone", x: 228, y: 62 }, { kind: "cone", x: 228, y: 84 }, { kind: "worker", x: 262, y: 64, rot: 270 }, { label: "A", y: 250, path: [[216, 170]] }] }),
+    q("039", street({ sides: { left: "grass", right: "grass" }, features: [{ type: "sign", kind: "temp:50", y: 220, size: 28 }, { type: "sign", kind: "speed:80", y: 292, size: 26 }, { type: "sign", kind: "roadwork", y: 120, size: 24 }], actors: [{ kind: "cone", x: 228, y: 40 }, { kind: "cone", x: 228, y: 62 }, { kind: "cone", x: 228, y: 84 }, { kind: "worker", x: 262, y: 64, rot: 270 }, { label: "A", y: 250, path: [[216, 170]] }] }),
       "Du kjører inn i et anleggsområde med gule (midlertidige) skilt som viser en lavere fartsgrense enn den faste skiltingen. Hva gjelder?",
       "Ты въезжаешь в зону дорожных работ с жёлтыми (временными) знаками, показывающими ограничение скорости ниже обычного. Что действует?",
       [
@@ -611,8 +611,8 @@
         ["Ringer bare eget forsikringsselskap uken etter, uten å snakke med den andre føreren", "Просто звоню в свою страховую через неделю, не разговаривая со вторым водителем", "Det er ikke nok å ringe forsikringen senere, du skal utveksle opplysninger med den andre føreren på stedet.", "Позвонить в страховую позже недостаточно — данными нужно обменяться со вторым водителем на месте."],
         ["Tar bilde av skaden og drar, det holder", "Фотографирую повреждения и уезжаю — этого достаточно", "Bilder erstatter ikke plikten til å utveksle navn og adresse med den andre parten.", "Фотографии не заменяют обязанность обменяться именем и адресом с другой стороной."]
       ],
-      "Alle involvert i en trafikkulykke plikter å oppgi navn og adresse, og bli på stedet til nødvendige opplysninger er utvekslet. Dette gjelder også ved kun materiell skade.",
-      "Все участники ДТП обязаны сообщить имя и адрес и оставаться на месте, пока не обменяются необходимыми данными. Это касается и случаев только с материальным ущербом.",
+      "Vegtrafikkloven § 12: alle som er innblandet i en trafikkulykke, skal straks stanse og har plikt til å oppgi navn og adresse (føreren også eierens navn og bilens kjennemerke). Det gjelder også ved bare materiell skade.",
+      "Vegtrafikkloven § 12: все участники ДТП обязаны сразу остановиться и сообщить имя и адрес (водитель — ещё имя владельца и номер машины). Это касается и случаев только с материальным ущербом.",
       "Не позволяй второму водителю просто уехать — обмен данными обязателен по закону, а не только «по-хорошему»."),
 
     q("042", SK.illus("wine-morning"),
@@ -654,7 +654,7 @@
       "Зелёный свет даёт право ехать, но не преимущество перед пешеходами, которые законно переходят по переходу на улице, куда ты поворачиваешь. Обязанность уступить пешеходам действует независимо от того, откуда ты едешь.",
       "Поворот налево на зелёный — частая причина наезда на пешехода. Всегда проверяй переход перед въездом в улицу."),
 
-    q("045", scene({ you: { from: "south", to: "north" }, others: [{ from: "west", to: "east" }], signs: { south: "priority" } }),
+    q("045", scene({ you: { from: "south", to: "north" }, others: [{ from: "west", to: "east" }], signs: { south: "priority", west: "yield" } }),
       "Du kjører på forkjørsvei rett fram. Bil B kommer fra venstre fra en sidevei. Hvem har vikeplikt?",
       "Ты едешь прямо по главной дороге. Машина B едет слева со второстепенной. Кто уступает?",
       [
@@ -789,13 +789,13 @@
       "Ты поворачиваешь налево, и трамвай едет прямо через тот же перекрёсток. Кто уступает?",
       [
         ["Du skal gi trikken fri veg: alle trafikanter skal vike for sporvogn", "Ты уступаешь трамваю: все участники движения обязаны пропускать трамвай"],
-        ["Trikken må vike siden du svinger og den kjører rett fram på skinner", "Уступает трамвай, раз ты поворачиваешь, а он просто едет по рельсам", "Det er omvendt: trafikkreglene § 10 nr 2 sier at alle skal gi sporvogn fri veg, uansett om den kjører rett fram eller du svinger.", "У трамвая приоритет перед всеми остальными участниками движения по § 10, независимо от того, едет он прямо или ты поворачиваешь."],
+        ["Trikken må vike siden du svinger og den kjører rett fram på skinner", "Уступает трамвай, раз ты поворачиваешь, а он просто едет по рельсам", "Det er omvendt: trafikkreglene § 10 nr 2 sier at alle skal gi sporvogn fri veg, uansett om den kjører rett fram eller du svinger.", "Наоборот: по § 10 nr 2 трамваю уступают все, едет ли он прямо или поворачиваешь ты."],
         ["Det avhenger av hvem som kom først til krysset", "Зависит от того, кто подъехал к перекрёстку первым", "Ankomsttidspunktet spiller ingen rolle her, trikken har forrang etter en egen regel, ikke etter høyreregelen.", "Момент прибытия тут ни при чём — у трамвая приоритет по отдельному правилу, а не по правилу правой руки."],
-        ["Høyreregelen avgjør", "Решает правило правой руки", "Høyreregelen gjelder ikke overfor sporvogn. Alle skal gi trikken fri veg, uansett hvilken side den kommer fra.", "Правило правой руки не применяется к трамваю. У него приоритет всегда, независимо от того, с какой стороны он едет."]
+        ["Høyreregelen avgjør", "Решает правило правой руки", "Høyreregelen gjelder ikke overfor sporvogn. Alle skal gi trikken fri veg, uansett hvilken side den kommer fra.", "Правило правой руки к трамваю не применяется: ему уступают все, с какой бы стороны он ни ехал."]
       ],
       "Trafikkreglene § 10 nr. 2: trafikanter skal gi fri veg og om nødvendig stanse for sporvogn. Det gjelder også når du svinger og trikken kjører rett fram.",
       "Trafikkreglene § 10 nr. 2: все участники движения обязаны уступать дорогу трамваю и при необходимости останавливаться. Это действует и тогда, когда ты поворачиваешь, а трамвай едет прямо.",
-      "Трамвай — как король на шахматной доске: ему уступают всегда, никакие другие правила его не перебивают."),
+      "Трамваю уступают все — если светофор или знаки не говорят иного."),
 
     q("056", scene({ you: { from: "south", to: "north", dist: 104 }, lights: { south: "red" }, extra: [{ kind: "car", x: 215, y: 214, rot: 0, color: "#8e5bd6", label: false, brake: true }], tags: [{ text: "RØDT LYS — KØ", x: 300, y: 285 }] }),
       "Du står i kø for rødt lys og telefonen din pipir med en melding. Har du lov til å lese eller skrive på håndholdt mobil nå?",
@@ -849,7 +849,7 @@
       "Правило правой руки действует одинаково для всех, независимо от размера. Если машина едет слева от тебя на перекрёстке без знаков и светофора, уступать должна именно она — хоть велосипед, хоть фура.",
       "Забудь про размер машины — на перекрёстке без знаков решает только направление: «слева» всегда уступает."),
 
-    q("060", street({ features: [{ type: "zebra", y: 120 }, { type: "light", y: 96, state: "flash" }], actors: [{ kind: "adult", x: 244, y: 128, rot: 270, color: "#6b4fa0", walk: [228, 128] }, { label: "A", y: 245, path: [[216, 170]] }] }),
+    q("060", street({ features: [{ type: "zebra", y: 120 }, { type: "light", y: 172, state: "flash" }], actors: [{ kind: "adult", x: 244, y: 128, rot: 270, color: "#6b4fa0", walk: [228, 128] }, { label: "A", y: 245, path: [[216, 170]] }] }),
       "Du nærmer deg et gangfelt der det henger et blinkende gult lys over veien, uten rødt eller grønt. En fotgjenger står klar til å krysse. Hva gjør du?",
       "Ты подъезжаешь к пешеходному переходу, над которым мигает жёлтый сигнал — без красного и зелёного. Пешеход готов переходить дорогу. Что делаешь?",
       [
@@ -1194,7 +1194,7 @@
         ["Bare hvis B eller C blinker med lysene", "Только если B или C мигнут фарами", "Vikeplikten din ved utkjøring fra parkeringsplass gjelder uansett om de andre bilene gir et lyssignal eller ikke.", "Твоя обязанность уступить при выезде с парковки действует независимо от того, подают ли другие машины световой сигнал."]
       ],
       "Utkjøring fra en parkeringsplass, gårdsveg, bensinstasjon eller lignende sted gir alltid vikeplikt for trafikken på vegen du kjører ut på, uansett hvilken retning den kommer fra.",
-      "Выезд с парковки, двора, заправки и подобных мест всегда означает уступить движению на дороге, куда ты выезжаешь, независимо от того, с какой стороны оно едет.",
+      "Выезд с парковки, дороги к хутору, заправки и подобных мест всегда означает уступить движению на дороге, куда ты выезжаешь, независимо от того, с какой стороны оно едет.",
       "Выезжаешь «не с дороги» на дорогу — уступаешь всем, кто уже на ней, слева и справа."),
 
     q("080", scene({ you: { from: "south", to: "north", lane: "none", path: false, dist: 96 }, roundabout: true, lanes: 2, flare: 22 }),
@@ -1386,18 +1386,18 @@
       "На перекрёстке без знаков правило правой руки действует для каждого отдельно: ты уступаешь той машине, что справа от тебя (C), а B, что слева, уступает тебе. Как разберутся между собой B и C — их личное дело.",
       "Правая рука — только она даёт приоритет. Левая сторона тебе не указ."),
 
-    q("095", scene({ you: { from: "south", to: "north" }, others: [{ from: "west", to: "east", kind: "tram", label: "T" }], signs: { south: "priority" }, rails: "ew" }),
-      "Du kjører på en forkjørsvei med forkjørsskilt. Fra sideveien til venstre kommer en trikk rett mot krysset. Hvem har vikeplikt?",
-      "Ты едешь по главной дороге со знаком приоритета. Слева с боковой улицы к перекрёстку приближается трамвай. Кто уступает?",
+    q("095", scene({ you: { from: "south", to: "north" }, others: [{ from: "west", to: "east", kind: "tram", label: "T" }], rails: "ew" }),
+      "Du kjører rett fram i et kryss uten skilt og lys. Fra venstre kommer en trikk på skinnene tvers over krysset. Hvem har vikeplikt?",
+      "Ты едешь прямо через перекрёсток без знаков и светофора. Слева по рельсам поперёк перекрёстка едет трамвай. Кто уступает?",
       [
-        ["Jeg har vikeplikt for trikken, trikk har forrang foran all annen trafikk uansett forkjørsskilt", "Я уступаю трамваю — у трамвая преимущество перед любым транспортом, даже если у меня знак приоритета"],
-        ["Trikken har vikeplikt siden jeg kjører på forkjørsvei", "Уступает трамвай, ведь я на главной дороге", "Forkjørsskiltet gjelder for vanlige kjøretøy fra sidevegen. For trikk gjelder § 10 nr 2: alle skal gi den fri veg, også på forkjørsveg.", "Знак приоритета действует для обычных машин с боковой дороги. Для трамвая действует § 10 nr 2: ему уступают все, даже на главной дороге."],
-        ["Ingen av oss har vikeplikt, trikken må følge vanlige vikepliktregler som biler", "Никто не уступает — трамвай подчиняется тем же правилам, что и машины", "Trikk følger egne regler og har forrang foran alle andre kjøretøy, det er ikke samme regel som for biler.", "У трамвая свои правила — он имеет приоритет перед всеми, это не те же правила, что у машин."],
-        ["Jeg har bare vikeplikt for trikken hvis den ringer med klokken sin", "Уступаю трамваю только если он звонит в звонок", "Trikkens forrang gjelder uansett om den varsler med lyd eller ikke, det er ingen slik betingelse.", "Преимущество трамвая действует независимо от того, подаёт он звуковой сигнал или нет — такого условия нет."]
+        ["Jeg har vikeplikt: alle skal gi trikken fri veg, også når den kommer fra venstre", "Уступаю я: трамваю уступают все, даже если он едет слева"],
+        ["Trikken har vikeplikt, fordi jeg kommer fra høyre for den", "Уступает трамвай, ведь я для него справа", "Høyreregelen gjelder ikke overfor sporvogn. Etter § 10 nr 2 skal alle gi trikken fri veg, uansett hvilken side den kommer fra.", "Правило правой руки к трамваю не применяется. По § 10 nr 2 трамваю уступают все, с какой бы стороны он ни ехал."],
+        ["Ingen av oss har vikeplikt, trikken må følge vanlige vikepliktregler som biler", "Никто не уступает — трамвай подчиняется тем же правилам, что и машины", "For sporvogn gjelder en egen regel: § 10 nr 2 sier at alle skal gi den fri veg og om nødvendig stanse.", "Для трамвая есть отдельное правило: по § 10 nr 2 ему все уступают и при необходимости останавливаются."],
+        ["Jeg har bare vikeplikt for trikken hvis den ringer med klokken sin", "Уступаю трамваю только если он звонит в звонок", "Plikten til å gi trikken fri veg gjelder uansett om den varsler med lyd eller ikke, det er ingen slik betingelse.", "Обязанность уступить трамваю действует независимо от того, подаёт он звуковой сигнал или нет — такого условия нет."]
       ],
-      "Trafikkreglene § 10 nr 2: trafikant skal gi fri veg og om nødvendig stanse for sporvogn og jernbanetog. Det gjelder også når du kjører på forkjørsveg: skiltet gir deg forrang bare foran vanlige kjøretøy fra sidevegene. (Står det trafikklys i krysset, følger alle lyset.)",
-      "Trafikkreglene § 10 nr 2: трамваю и поезду нужно уступить дорогу и при необходимости остановиться. Это действует и на главной дороге: знак приоритета даёт преимущество только перед обычными машинами с боковых дорог. (Если на перекрёстке светофор — все едут по светофору.)",
-      "Трамваю уступают все — даже если у тебя знак главной дороги."),
+      "Trafikkreglene § 10 nr 2: trafikant skal gi fri veg og om nødvendig stanse for sporvogn og jernbanetog. Høyreregelen gjelder ikke overfor trikken, selv om den kommer fra venstre. (Står det trafikklys, eller vikepliktskilt for trikken, gjelder de foran denne regelen, § 3.)",
+      "Trafikkreglene § 10 nr 2: трамваю и поезду нужно уступить дорогу и при необходимости остановиться. Правило правой руки к трамваю не применяется, даже если он едет слева. (Если стоит светофор или у самого трамвая знак «уступи дорогу», действуют они, § 3.)",
+      "Трамваю уступают все — даже если он слева. Исключение — светофор или знак «уступи» у самого трамвая."),
 
     q("096", street({ features: [{ type: "rail", y: 150, barriers: "up", lights: "off" }], actors: [{ kind: "car", y: 110, color: "#8e5bd6", label: false, brake: true }, { kind: "car", y: 62, color: "#e0483a", label: false, brake: true }, { kind: "car", y: 14, color: "#22a06b", label: false, brake: true }, { label: "A", y: 250, path: [[216, 205]] }], tags: [{ text: "KØ", x: 270, y: 60 }] }),
       "Du nærmer deg en planovergang. Bommene er oppe, og lyset blinker ikke. Det står en bilkø på andre siden, og det er usikkert om det er plass til bilen din helt over skinnene. Hva gjør du?",
@@ -1578,7 +1578,7 @@
       "Trafikkreglene § 12 nr 4: когда тебя хотят обогнать слева, ты держишься как можно правее и не прибавляешь скорость. Если ты едешь медленно или на большой машине, а дорога плохо просматривается или есть встречные, при необходимости принимаешь вправо, сбрасываешь скорость или останавливаешься.",
       "Тебя обгоняют — правее и не газуй. Помоги обгону закончиться, а не соревнуйся."),
 
-    q("109", street({ laneW: 34, features: [{ type: "tramRails" }], actors: [{ kind: "tram", x: 200, y: 96, label: "T" }, { label: "A", x: 200, y: 250, path: [[220, 200], [222, 110], [222, 40]], pathOpts: { dash: "8 6" } }] }),
+    q("109", street({ laneW: 34, features: [{ type: "tramRails" }], actors: [{ kind: "tram", x: 200, y: 96, label: "T" }, { label: "A", x: 200, y: 250, path: false }] }),
       "Du kjører i en bygate bak en trikk som kjører midt i gaten. Trikken er ikke ved en holdeplass, og det er god plass i kjørebanen til høyre for den. Kan du kjøre forbi trikken på høyre side?",
       "Ты едешь по городской улице за трамваем, который идёт посередине улицы. Трамвай не на остановке, справа от него на проезжей части много места. Можно обогнать трамвай справа?",
       [

@@ -956,7 +956,7 @@
     },
     stopLine(ft, g) { const c = g.center != null ? g.center : g.x0; return { marks: `<rect x="${c}" y="${ft.y}" width="${g.x1 - c}" height="4" fill="${P.line}"/>` }; },
     /* светофор у правого края: { y, state } */
-    light(ft, g) { return { furniture: light(g.x1 + 14, ft.y, ft.state) }; },
+    light(ft, g) { return { furniture: light(ft.x != null ? ft.x : ft.side === "left" ? g.x0 - 14 : g.x1 + 14, ft.y, ft.state) }; },
     /* любой знак: { kind, y, side, size } */
     sign(ft, g) { return { furniture: sign(ft.kind, ft.x != null ? ft.x : ft.side === "left" ? g.x0 - 16 : g.x1 + 16, ft.y, ft.size || 26, ft.under) }; },
     /* железная дорога вдоль дороги слева: { x, train: { y, dir: 1 вниз | -1 вверх } } */

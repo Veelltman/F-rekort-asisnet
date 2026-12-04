@@ -148,7 +148,7 @@
         prompt_no: `Du (A) har vikepliktskilt og skal ${MAN_KEY[aMan].no}. Bil B kommer ${FROM[side].no} på den kryssende vegen og skal ${MAN_KEY[bMan].no}. Hvem har vikeplikt?`,
         prompt_ru: `У тебя (A) знак «уступи дорогу», едешь ${MAN_KEY[aMan].ru}. Машина B едет ${FROM[side].ru} по пересекаемой дороге и ${bMan === "straight" ? "едет прямо" : "поворачивает " + MAN_KEY[bMan].ru}. Кто уступает?`,
         image: scene({ you: { from: "south", to: toFor("south", aMan) }, others: [{ from: side, to: toFor(side, bMan) }], signs: { south: "yield" } }),
-        options: whoOptions("me", side === "west" ? ["left"] : []),
+        options: whoOptions("me", ["left"]),
         explanation_no: `Vikeplikt betyr at du viker for all trafikk på kryssende veg, både fra høyre og venstre. Her kommer B ${FROM[side].no}: du venter.`,
         explanation_ru: `Знак «уступи» означает: уступаешь всем на пересекаемой дороге, и справа, и слева. B едет ${FROM[side].ru}: ты ждёшь.`,
         tip_ru: "При vikeplikt сторона не важна. Останавливаться не обязательно, если дорога свободна."
@@ -160,7 +160,7 @@
       const side = rnd(["east", "west"]);
       const near = rnd([true, false]);
       const opts = [
-        { text_no: "Stopper helt ved stopplinjen, ser meg for og viker for B", text_ru: "Полностью останавливаюсь у стоп-линии, смотрю и уступаю B", correct: true },
+        { text_no: near ? "Stopper helt ved stopplinjen, ser meg for og viker for B" : "Stopper helt ved stopplinjen, ser meg for og kjører bare hvis jeg ikke hindrer B", text_ru: near ? "Полностью останавливаюсь у стоп-линии, смотрю и уступаю B" : "Полностью останавливаюсь у стоп-линии, смотрю и еду, только если не помешаю B", correct: true },
         { text_no: "Senker farten og kjører hvis det ser fritt ut", text_ru: "Снижаю скорость и еду, если выглядит свободно", correct: false,
           why_no: "Stoppskilt krever full stopp hver gang, også når det ser fritt ut. «Rullende stopp» er et brudd.", why_ru: "Знак STOP требует полной остановки всегда, даже если кажется свободно. «Катящаяся остановка» — нарушение." },
         { text_no: side === "west" ? "Kjører: B kommer fra venstre" : "Kjører: jeg kom først", text_ru: side === "west" ? "Еду: B слева" : "Еду: я приехал первым", correct: false,
@@ -261,13 +261,13 @@
       return {
         prompt_no: `Du (A) kjører ut fra ${place.no} og inn på vegen. Bil B kommer ${FROM[side].no} på vegen. Hvem har vikeplikt?`,
         prompt_ru: `Ты (A) выезжаешь ${place.ru} на дорогу. Машина B едет по дороге ${FROM[side].ru}. Кто уступает?`,
-        /* A на выезде справа, смотрит налево (на дорогу); справа от A — север: B оттуда едет вниз по левой полосе */
+        /* A на выезде справа, смотрит на запад; справа от A — север: B оттуда едет вниз по дальней полосе, и тогда A поворачивает налево, через неё (иначе пути не пересекаются) */
         image: window.SK.street({ features: [{ type: "driveway", y: 120, side: "right", label: place.tag, surface: place.surface }],
-          actors: [{ label: "A", x: 296, y: 120, rot: 270, path: [[244, 120], [222, 106], [216, 60]] },
+          actors: [{ label: "A", x: 296, y: 120, rot: 270, path: side === "east" ? [[244, 120], [200, 124], [184, 176]] : [[244, 120], [222, 106], [216, 60]] },
             side === "east" ? { label: "B", lane: "left", y: 40, color: "#e0483a", path: [[184, 200]] } : { label: "B", y: 250, color: "#e0483a", path: [[216, 180]] }] }),
         options: whoOptions("me", side === "west" ? ["left"] : []),
         explanation_no: "Den som kjører ut fra parkeringsplass, gårdsveg, bensinstasjon, gatetun eller gågate har vikeplikt for all trafikk på vegen, også gående på fortauet.",
-        explanation_ru: "Выезжающий с парковки, двора, заправки, gatetun или gågate уступает всему транспорту на дороге и пешеходам на тротуаре.",
+        explanation_ru: "Выезжающий с парковки, дороги к хутору (gårdsveg), заправки, gatetun или gågate уступает всему транспорту на дороге и пешеходам на тротуаре.",
         tip_ru: "Все «выезды с территорий» работают одинаково: ты последний в очереди, правило правой руки не действует."
       };
     }),
@@ -309,7 +309,7 @@
           { text_no: "Kjører: fotgjengeren er ikke foran bilen", text_ru: "Еду: пешеход не перед машиной", correct: false,
             why_no: "Vikeplikten gjelder også for fotgjengere som er på vei ut i gangfeltet, ikke bare de som står rett foran deg.", why_ru: "Уступать нужно и пешеходу, который только выходит на переход, а не только тому, кто уже перед капотом." },
           { text_no: "Tuter så fotgjengeren venter", text_ru: "Сигналю, чтобы подождал", correct: false,
-            why_no: "Horn skal bare brukes for å avverge fare. Fotgjengeren har forrang i gangfeltet, du kan ikke «tute deg fram».", why_ru: "Сигнал — только для предотвращения опасности. У пешехода на переходе приоритет, «просигналить себе дорогу» нельзя." },
+            why_no: "Unødig bruk av lydsignal er forbudt (§ 14 nr 1). Fotgjengeren har forrang i gangfeltet, du kan ikke «tute deg fram».", why_ru: "Ненужный звуковой сигнал запрещён (§ 14 nr 1). У пешехода на переходе приоритет, «просигналить себе дорогу» нельзя." },
           { text_no: "Øker farten for å passere først", text_ru: "Ускоряюсь, чтобы проехать первым", correct: false,
             why_no: "Foran gangfelt skal du senke farten, ikke øke den. Å kjøre forbi en fotgjenger som er på vei ut koster 10 750 kr og 3 prikker.", why_ru: "Перед переходом скорость снижают, а не увеличивают. Проезд перед выходящим пешеходом — 10 750 kr и 3 балла." }
         ],
