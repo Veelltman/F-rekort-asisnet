@@ -173,6 +173,23 @@ export default {
         return new Response(upstream.body, { status: upstream.status, headers });
       }
 
+      /* ---------- Владелец: новый PIN для друга, который забыл свой ----------
+         Старый PIN не восстановить (хранится только хэш), поэтому владелец задаёт новый.
+         Прогресс и updatedAt не трогаем — синхронизация не сбивается. */
+      if (path === "/api/reset-pin" && request.method === "POST") {
+        const owner = await env.USERS.get("meta:owner");
+        if (!owner || owner.toLowerCase() !== user.name.toLowerCase()) return err("Только владелец", 403, cors);
+        const body = await request.json();
+        const target = await getUser(env, normName(body.name));
+        if (!target) return err("Нет такого пользователя", 404, cors);
+        const pin = String(body.pin || "");
+        if (!/^\d{4,6}$/.test(pin)) return err("PIN должен быть из 4–6 цифр", 400, cors);
+        target.salt = randomHex(8);
+        target.pinHash = await sha256(target.salt + pin);
+        await putUser(env, target);
+        return json({ ok: true, name: target.name }, 200, cors);
+      }
+
       /* ---------- Владелец: список допущенных к учителю ---------- */
       if (path === "/api/teacher-allowed" && request.method === "PUT") {
         const owner = await env.USERS.get("meta:owner");

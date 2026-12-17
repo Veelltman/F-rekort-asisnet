@@ -336,10 +336,59 @@
             </div>`;
           }).join("")}
         </div>
-        <p class="muted small">${tr("Сегодня — результат задания дня")} ${key.split("-").reverse().join(".")}. ${tr("Верно — доля верных ответов за всё время. Экзамены — сдано из попыток.")}</p>`;
+        <p class="muted small">${tr("Сегодня — результат задания дня")} ${key.split("-").reverse().join(".")}. ${tr("Верно — доля верных ответов за всё время. Экзамены — сдано из попыток.")}</p>
+        ${pinResetBlock(data)}`;
+      bindPinReset();
     } catch (e) {
       el.innerHTML = `<p class="muted">${tr("Не удалось загрузить круг:")} ${esc(e.message)}</p>`;
     }
+  }
+
+  /* ---------- Владелец: новый PIN для друга, который забыл свой ---------- */
+  function pinResetBlock(data) {
+    if (!data.owner || data.me !== data.owner) return "";
+    const others = data.rows.map(r => r.name).filter(n => n !== data.me);
+    if (!others.length) return "";
+    return `
+      <details class="pin-reset">
+        <summary>${tr("Друг забыл PIN?")}</summary>
+        <p class="muted small">${tr("Старый PIN узнать нельзя: он хранится зашифрованным. Задай новый, скажи его другу, и он войдёт с ним. Прогресс сохранится.")}</p>
+        <form id="pin-reset-form">
+          <label class="field"><span>${tr("Кому")}</span>
+            <select id="pin-reset-name">${others.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select></label>
+          <label class="field"><span>${tr("Новый PIN (4–6 цифр)")}</span>
+            <input type="text" id="pin-reset-pin" inputmode="numeric" pattern="\\d{4,6}" maxlength="6" required autocomplete="off"></label>
+          <button class="btn btn-primary btn-small" type="submit">${tr("Сбросить PIN")}</button>
+          <p class="small" id="pin-reset-msg" role="status"></p>
+        </form>
+      </details>`;
+  }
+
+  function bindPinReset() {
+    const form = document.getElementById("pin-reset-form");
+    if (!form) return;
+    form.onsubmit = async ev => {
+      ev.preventDefault();
+      const name = document.getElementById("pin-reset-name").value;
+      const input = document.getElementById("pin-reset-pin");
+      const msg = document.getElementById("pin-reset-msg");
+      const pin = input.value.trim();
+      if (!/^\d{4,6}$/.test(pin)) { msg.className = "small danger-text"; msg.textContent = tr("PIN должен быть из 4–6 цифр"); return; }
+      if (!confirm(`${tr("Поставить новый PIN для")} «${name}»?`)) return;
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      try {
+        await C.resetPin(name, pin);
+        input.value = "";
+        msg.className = "small good-text";
+        msg.textContent = `${tr("Готово. Теперь")} «${name}» ${tr("входит с новым PIN.")}`;
+      } catch (e) {
+        msg.className = "small danger-text";
+        msg.textContent = e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    };
   }
 
   /* ---------- Экзамен: 45 вопросов, 90 минут, максимум 7 ошибок ---------- */

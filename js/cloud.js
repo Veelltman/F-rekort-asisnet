@@ -186,6 +186,11 @@
     return api("/api/teacher-allowed", { method: "PUT", body: JSON.stringify({ names }) });
   }
 
+  /* только владелец: задать новый PIN другу, который забыл свой */
+  async function resetPin(name, pin) {
+    return api("/api/reset-pin", { method: "POST", body: JSON.stringify({ name, pin }) });
+  }
+
   if (isLoggedIn()) {
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem("forerkort-trener-v1:cloud:" + session.name) || "null"); } catch (e) { /* ignore */ }
@@ -203,7 +208,7 @@
   window.addEventListener("pagehide", flush);
 
   window.Cloud = {
-    enabled, isLoggedIn, me, teacherAllowed, register, login, logout, pull, schedulePush, pushNow, circle, teacherFetch, setTeacherAllowed,
+    enabled, isLoggedIn, me, teacherAllowed, register, login, logout, pull, schedulePush, pushNow, circle, teacherFetch, setTeacherAllowed, resetPin,
     get status() { return isLoggedIn() ? status : "local"; },
     get statusMsg() { return statusMsg; },
     get dirty() { return dirty; },

@@ -725,6 +725,11 @@ main {
 .circle-name { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crown { color: var(--warn-strong); }
 .good-text { color: var(--ok); font-weight: 650; }
+.danger-text { color: var(--danger); font-weight: 650; }
+.pin-reset { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+.pin-reset summary { cursor: pointer; font-weight: 650; color: var(--brand-ink); font-size: 0.9rem; }
+.pin-reset form { margin-top: 10px; max-width: 320px; }
+.pin-reset .field { margin-bottom: 12px; }
 @media (max-width: 719px) {
   .circle-row { grid-template-columns: 1.4fr 0.8fr 0.8fr 0.9fr 0.9fr; gap: 4px; font-size: 0.8rem; padding: 8px; }
 }
