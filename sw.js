@@ -4,7 +4,7 @@
    - Картинки знаков и звук — отдельный долгоживущий кэш: отдаём из кэша, при промахе тянем из сети.
    - Новая версия не подменяет старую молча: ждёт сообщения SKIP_WAITING от страницы (тост «Обновить»). */
 
-const APP_VERSION = "mxrz6rie";
+const APP_VERSION = "mxrzugja";
 const SHELL_CACHE = "forerkort-shell-" + APP_VERSION;
 const ASSET_CACHE = "forerkort-assets";
 
@@ -41,6 +41,7 @@ self.addEventListener("message", e => {
 });
 
 function isAsset(url) {
+  if (url.pathname.includes("/js/icons/")) return false;   /* это код, а не картинки */
   return /\/(img|audio|icons|fonts|vendor)\//.test(url.pathname);
 }
 

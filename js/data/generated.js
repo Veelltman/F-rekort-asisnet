@@ -8,7 +8,7 @@
 
   const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
   const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-  const shuffle = arr => arr.slice().sort(() => Math.random() - 0.5);
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   /* ---------- Словарь ---------- */
   const TO = { north: "north", east: "east", west: "west" };

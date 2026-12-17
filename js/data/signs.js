@@ -10,11 +10,19 @@
     return `<img class="sign-img" src="img/signs/${entry.file}" alt="${entry.no}" loading="lazy">`;
   }
 
+  /* перемешивание Фишера–Йетса: при заданном генераторе случайных чисел («Задание дня»)
+     даёт одинаковый результат в любом браузере, в отличие от sort(random) */
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
   function pick(arr, n, exclude) {
     const pool = arr.filter(x => !exclude.has(x.group));
     const out = [];
     const seen = new Set();
-    const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+    const shuffled = shuffle(pool);
     for (const x of shuffled) {
       if (seen.has(x.group)) continue;
       seen.add(x.group);
@@ -29,8 +37,8 @@
      Служебные слова не считаются, чтобы «til», «for», «slutt på» не роднили всё подряд. */
   const STOP = new Set(["til", "for", "med", "uten", "og", "på", "av", "fra", "i", "eller", "slutt", "underskilt", "forbudt", "påbudt", "fare", "farlig", "farlige", "warning", "prohibited", "information", "mandatory", "additional", "png", "action", "access", "direction", "directions", "cargo", "sign", "end", "zone"]);
   function tokens(entry) {
-    const words = entry.no.toLowerCase().replace(/[^a-zæøå0-9 ]/g, " ").split(/s+/);
-    const parts = entry.file.toLowerCase().replace(/.png$/, "").split("-").filter(x => !/^[a-z]d{4}$/.test(x));
+    const words = entry.no.toLowerCase().replace(/[^a-zæøå0-9 ]/g, " ").split(/\s+/);
+    const parts = entry.file.toLowerCase().replace(/\.png$/, "").split("-").filter(x => !/^[a-z]\d{4}$/.test(x));
     return new Set(words.concat(parts).filter(w => w.length >= 3 && !STOP.has(w)));
   }
   function similarity(a, b) {
@@ -132,7 +140,7 @@
     const fNo = forkj ? " Merk: skilt 210 er trekantet som et fareskilt, men hører til vikeplikt- og forkjørsskiltene (200-serien)." : "";
     const fRu = forkj ? " Важно: знак 210 треугольный, как предупреждающий, но относится к знакам приоритета (серия 200)." : "";
     base.fresh = () => {
-      const keys = Object.keys(CATS).filter(k => k !== entry.cat).sort(() => Math.random() - 0.5).slice(0, 3);
+      const keys = shuffle(Object.keys(CATS).filter(k => k !== entry.cat)).slice(0, 3);
       const opts = [entry.cat, ...keys];
       return {
         id: base.id, topic: "signs",

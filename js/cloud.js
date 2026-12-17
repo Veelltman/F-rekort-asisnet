@@ -34,6 +34,7 @@
   let statusMsg = "";
   let lastPushError = null;
   let lastPulledAt = 0;
+  let rev = 0;                   /* растёт с каждым изменением: что изменилось, пока шла отправка */
 
   function setDirty(v) {
     dirty = v;
@@ -59,7 +60,12 @@
     if (opts.raw) return res;
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      if (res.status === 401 && session && path !== "/api/login") { logout(); }
+      if (res.status === 401 && session && path !== "/api/login") {
+        /* вход больше не действует (например, сменили PIN): выходим без отправки, копия прогресса остаётся на устройстве */
+        dropSession();
+        if (window.PWA && window.PWA.toast) window.PWA.toast(t("Войди заново: вход больше не действует."));
+        if (window.refreshView) window.refreshView();
+      }
       const err = new Error(data.error || `${t("Ошибка сервера (")}${res.status})`);
       err.status = res.status;
       err.data = data;
@@ -90,14 +96,22 @@
     const data = await api("/api/login", { method: "POST", body: JSON.stringify({ name, pin }) });
     session = { token: data.token, name: data.name, teacher: !!data.teacher, base: 0 };
     writeSession(session);
-    const remote = await api("/api/state");
+    let remote;
+    try { remote = await api("/api/state"); }
+    catch (e) { session = null; writeSession(null); throw e; }   /* не оставляем вход на полпути */
     session.base = remote.updatedAt || 0;
     writeSession(session);
     let merged = remote.state || {};
+    /* копия этого аккаунта на устройстве: ответы, не успевшие уйти (выход без сети) */
+    const cached = readCloudCopy(data.name);
+    if (cached) merged = window.StateMerge.merge(merged, cached);
     if (!window.StateMerge.isEmpty(local)) {
       const n = Object.keys(local.answers || {}).length;
-      const keep = window.StateMerge.isEmpty(remote.state) || confirm(`${t("В этом браузере уже есть прогресс (")}${n} ${t("вопросов). Объединить его с аккаунтом «")}${data.name}»?`);
-      if (keep) merged = window.StateMerge.merge(local, remote.state || {});
+      const keep = window.StateMerge.isEmpty(merged) || confirm(`${t("В этом браузере уже есть прогресс (")}${n} ${t("вопросов). Объединить его с аккаунтом «")}${data.name}»?`);
+      /* «Сбросить прогресс», нажатый без входа, не должен стирать прогресс аккаунта */
+      const guest = Object.assign({}, local);
+      delete guest.resetAt;
+      if (keep) merged = window.StateMerge.merge(guest, merged);
     }
     window.Storage.useCloudProfile(data.name, merged);
     setDirty(true);
@@ -107,16 +121,25 @@
 
   async function logout() {
     if (dirty && isLoggedIn()) { try { await pushNow(); } catch (e) { /* уходим всё равно */ } }
+    dropSession();
+  }
+  function dropSession() {
+    clearTimeout(pushTimer); clearTimeout(retryTimer);
     session = null;
     writeSession(null);
     setDirty(false);
     window.Storage.useLocalProfile();
     setStatus("local");
+    if (window.renderProfileSwitch) window.renderProfileSwitch();
+  }
+  function readCloudCopy(name) {
+    try { return JSON.parse(localStorage.getItem("forerkort-trener-v1:cloud:" + name) || "null"); } catch (e) { return null; }
   }
 
   async function pull() {
     if (!isLoggedIn()) return;
     const remote = await api("/api/state");
+    if (!isLoggedIn()) return;
     session.teacher = !!remote.teacher;
     session.base = remote.updatedAt || 0;
     writeSession(session);
@@ -129,6 +152,7 @@
 
   function schedulePush() {
     if (!isLoggedIn()) return;
+    rev += 1;
     setDirty(true);
     setStatus("saving");
     clearTimeout(pushTimer);
@@ -142,16 +166,19 @@
     clearTimeout(retryTimer); retryTimer = null;
     if (navigator.onLine === false) { setStatus("offline"); return; }
     const body = JSON.stringify(window.Storage.exportState());
+    const sentRev = rev;
     const q = "?base=" + (session.base || 0) + (opts.replace ? "&replace=1" : "");
     try {
       const res = await api("/api/state" + q, { method: "PUT", body, keepalive: !!opts.keepalive });
+      if (!session) return;
       session.base = res.updatedAt || session.base;
       writeSession(session);
-      setDirty(false);
       retries = 0;
       lastPushError = null;
-      setStatus("synced");
+      if (rev === sentRev) { setDirty(false); setStatus("synced"); }
+      else if (!pushTimer) schedulePush();
     } catch (e) {
+      if (!isLoggedIn()) return;
       if (e.status === 409 && e.data && e.data.conflict && !opts.retried) {
         /* На сервере новее (другое устройство): сливаем и отправляем ещё раз */
         session.base = e.data.updatedAt || 0;
@@ -192,8 +219,7 @@
   }
 
   if (isLoggedIn()) {
-    let cached = null;
-    try { cached = JSON.parse(localStorage.getItem("forerkort-trener-v1:cloud:" + session.name) || "null"); } catch (e) { /* ignore */ }
+    const cached = readCloudCopy(session.name);
     window.Storage.useCloudProfile(session.name, cached || {});
     setStatus(dirty ? "saving" : "synced");
     pull().catch(e => setStatus(e.network ? "offline" : "error", e.message));

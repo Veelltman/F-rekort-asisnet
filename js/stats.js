@@ -151,7 +151,7 @@
 
       <div class="card stats-section">
         <h3>${t("Знаки по категориям")}</h3>
-        ${signsByCat.map(r => row(CATS[r.cat].no, `${CATS[r.cat].ru} · ${r.st.seen} ${t("из")} ${r.st.total}`, r.st, trainBtns("signs", { st: r.st, cat: r.cat }))).join("")}
+        ${signsByCat.map(r => row(CATS[r.cat].no, `${window.I18N.lang === "no" ? "" : t(CATS[r.cat].ru) + " · "}${r.st.seen} ${t("из")} ${r.st.total}`, r.st, trainBtns("signs", { st: r.st, cat: r.cat }))).join("")}
       </div>
 
       <div class="card stats-section">

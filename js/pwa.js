@@ -58,7 +58,10 @@
       /* проверять обновления при возврате во вкладку */
       document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
     }).catch(() => {});
+    /* при самом первом визите воркер тоже «берёт управление» — это не обновление, страницу не трогаем */
+    let hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController) { hadController = true; return; }
       if (reloading) return;
       reloading = true;
       location.reload();

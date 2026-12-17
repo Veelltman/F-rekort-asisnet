@@ -138,7 +138,12 @@
 
   /* Перерисовать текущий «спокойный» экран после прихода данных из облака (никогда — во время теста) */
   window.refreshView = () => {
-    if (["home", "stats", "mistakes", "topic"].includes(window.CURRENT_ROUTE)) go(window.CURRENT_ROUTE, window.CURRENT_PARAMS);
+    if (!["home", "stats", "mistakes", "topic"].includes(window.CURRENT_ROUTE)) return;
+    const form = document.querySelector(".pin-reset");
+    if (form && form.open) return;            /* не закрывать форму, которую заполняют */
+    const y = window.scrollY;
+    go(window.CURRENT_ROUTE, window.CURRENT_PARAMS);
+    window.scrollTo(0, y);                    /* не прыгать наверх */
   };
 
   function openProfileMenu() {
@@ -285,7 +290,7 @@
           else await C.register(name, pin, document.getElementById("auth-invite").value.trim());
           renderProfileSwitch();
           go("home");
-        } catch (err) { render(err.message); }
+        } catch (err) { render(tr(err.message)); }
       };
     }
     render();
@@ -340,7 +345,7 @@
         ${pinResetBlock(data)}`;
       bindPinReset();
     } catch (e) {
-      el.innerHTML = `<p class="muted">${tr("Не удалось загрузить круг:")} ${esc(e.message)}</p>`;
+      el.innerHTML = `<p class="muted">${tr("Не удалось загрузить круг:")} ${esc(tr(e.message))}</p>`;
     }
   }
 
@@ -384,7 +389,7 @@
         msg.textContent = `${tr("Готово. Теперь")} «${name}» ${tr("входит с новым PIN.")}`;
       } catch (e) {
         msg.className = "small danger-text";
-        msg.textContent = e.message;
+        msg.textContent = tr(e.message);
       } finally {
         btn.disabled = false;
       }
@@ -434,7 +439,8 @@
     view.innerHTML = "";
     window.QuizEngine.start(view, examSet(), {
       title: "Teoriprøve",
-      exitLabel: tr("Прервать"),
+      exitLabel: () => tr("Прервать"),
+      resultExitLabel: () => tr("Главная"),
       exam: true,
       timeLimit: 90 * 60,
       maxWrong: 7,
@@ -450,10 +456,11 @@
     const already = S.getDaily(key);
     view.innerHTML = "";
     window.QuizEngine.start(view, dailySet(key), {
-      title: tr("Задание дня"),
-      exitLabel: tr("Главная"),
+      title: () => tr("Задание дня"),
+      exitLabel: () => tr("Главная"),
       keepOrder: true,
       noRestart: true,
+      rngFor: q => seededRng(hashStr("forerkort-" + key + ":" + q.id)),
       onExit: () => go("home"),
       onFinish: res => { if (!already) S.recordDaily(key, res); }
     });
@@ -631,7 +638,7 @@
     /* p.cat — категория знака (fare, forbud, …): тренировать только её */
     const CATS = (window.SIGN_CATALOG || {}).CATS || {};
     const byCat = list => p.cat ? list.filter(q => q.entry && q.entry.cat === p.cat) : list;
-    const catLabel = p.cat && CATS[p.cat] ? ": " + CATS[p.cat].ru : "";
+    const catLabel = p.cat && CATS[p.cat] ? ": " + tr(CATS[p.cat].ru) : "";
     switch (p.mode) {
       case "weak": set = S.getWeakQuestions(byCat(all)); label = tr("Ошибки:") + " " + t.title_ru + catLabel; break;
       case "due": set = S.getDueQuestions(byCat(all)); label = tr("К повторению:") + " " + t.title_ru + catLabel; break;
@@ -650,7 +657,7 @@
     window.QuizEngine.start(view, set, {
       title: label,
       keepOrder: p.mode === "ordered",
-      exitLabel: tr("К теме"),
+      exitLabel: () => tr("К теме"),
       onExit: () => go("topic", { key: p.key })
     });
   };
@@ -662,7 +669,7 @@
     const total = rows.reduce((n, r) => n + r.weak.length, 0);
 
     view.innerHTML = `
-      ${pageHead({ title: tr("Мои ошибки"), sub: `${tr("Профиль:")} <strong>${esc(S.getCurrentProfile())}</strong>. ${tr("Здесь собраны задания, на которые ты отвечал неверно. Тренируй их, пока ответ не станет уверенным.")}` })}
+      ${pageHead({ title: tr("Мои ошибки"), sub: `${tr("Профиль:")} <strong>${esc(S.getCurrentProfile())}</strong>. ${tr("Здесь задания, где были ошибки, и те, что пора повторить. Тренируй их, пока ответ не станет уверенным.")}` })}
       ${total || weakVocab.length ? "" : `
         <div class="card empty-state">
           <div class="empty-ic">${icon("check")}</div>
@@ -679,14 +686,14 @@
               <div class="tile-icon">${r.t.icon}</div>
               <div class="grow">
                 <h3>${esc(r.t.title_ru)}</h3>
-                <p class="topic-sub">${cnt(r.weak.length, "заданий с ошибками")}${due ? ` · ${tr("к повторению сегодня:")} ${due}` : ""}</p>
+                <p class="topic-sub">${cnt(r.weak.length, "заданий на повторение")}${due ? ` · ${tr("к повторению сегодня:")} ${due}` : ""}</p>
               </div>
               <button class="btn btn-primary btn-small" onclick="go('quiz',{key:'${r.key}',mode:'weak'})">${tr("Тренировать")}</button>
             </div>
             <ul class="weak-list">
               ${r.weak.slice(0, 5).map(q => {
                 const a = S.getAnswerEntry(q.id);
-                const label = q.entry ? `${q.entry.no} (${q.entry.ru})` : (q.label || q.prompt_no);
+                const label = q.entry ? (window.I18N.lang === "no" ? q.entry.no : `${q.entry.no} (${q.entry.ru})`) : (q.label || q.prompt_no);
                 return `<li><span class="lang-no">${esc(label)}</span><span class="muted"> — ${tr("ошибок")} ${a.wrong}, ${tr("верно")} ${a.correct}</span></li>`;
               }).join("")}
               ${r.weak.length > 5 ? `<li class="muted">…${tr("и ещё")} ${r.weak.length - 5}</li>` : ""}
@@ -756,8 +763,9 @@
       return;
     }
 
+    if (p.mode === "resume" && !saved) { go("vocab", {}, { replace: true }); return; }
     let session;
-    if (p.mode === "resume" && saved) {
+    if (p.mode === "resume") {
       session = { cards: saved.ids.map(id => byId[id]).filter(Boolean), index: saved.index, known: saved.known || 0, unknown: (saved.unknown || []).map(id => byId[id]).filter(Boolean), flipped: false };
       if (session.index >= session.cards.length) { clearVocabSession(); go("vocab", {}, { replace: true }); return; }
     } else {
@@ -909,7 +917,12 @@
   });
 
   renderProfileSwitch();
-  const start = parseHash();
-  history.replaceState(null, "", hashFor(start.name, start.params));
-  render(start.name, start.params);
+  /* stats.js подключается позже: адрес разбираем и рисуем первый экран, когда загружены все скрипты */
+  const boot = () => {
+    const start = parseHash();
+    history.replaceState(null, "", hashFor(start.name, start.params));
+    render(start.name, start.params);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();

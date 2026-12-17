@@ -27,6 +27,8 @@
   }
 
   const icon = (name) => window.UI.icon(name);
+  /* подписи можно передать функцией — тогда они меняются вместе с языком */
+  const val = v => (typeof v === "function" ? v() : v);
 
   function fmtTime(sec) {
     const m = Math.floor(sec / 60), s = sec % 60;
@@ -36,7 +38,10 @@
   /* Остановка активной сессии при уходе с экрана (нижнее меню, «Назад»):
      иначе таймер экзамена продолжал идти и через 90 минут рисовал результат поверх другого экрана. */
   let activeStop = null;
-  function stopActive() { if (activeStop) { activeStop(); activeStop = null; } }
+  let activeRerender = null;
+  function stopActive() { if (activeStop) { activeStop(); activeStop = null; } activeRerender = null; }
+  /* перерисовать идущий тест (смена языка), не начиная его заново */
+  function rerender() { if (!activeRerender) return false; activeRerender(); return true; }
 
   /* 1 ошибка, 2 ошибки, 5 ошибок, 21 ошибка; в en/no — только ед./мн. число */
   function mistakesWord(n) {
@@ -75,8 +80,16 @@
     function item(i) {
       const it = session.items[i];
       if (!it.inst) {
-        it.inst = it.base.fresh ? it.base.fresh() : it.base;
-        it.options = shuffle(it.inst.options);
+        const make = () => {
+          it.inst = it.base.fresh ? it.base.fresh() : it.base;
+          it.options = shuffle(it.inst.options);
+        };
+        /* «Задание дня»: генераторы получают одинаковые случайные числа у всех */
+        if (cfg.rngFor) {
+          const orig = Math.random;
+          Math.random = cfg.rngFor(it.base);
+          try { make(); } finally { Math.random = orig; }
+        } else make();
       }
       return it;
     }
@@ -85,9 +98,11 @@
 
     function startTimer() {
       if (!session.secondsLeft || session.timer) return;
+      /* считаем по часам: на заблокированном телефоне интервалы замирают, а время идёт */
+      const deadline = Date.now() + session.secondsLeft * 1000;
       session.timer = setInterval(() => {
         if (session.finished) { stopTimer(); return; }
-        session.secondsLeft -= 1;
+        session.secondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
         const el = container.querySelector(".quiz-timer");
         if (el) {
           el.textContent = fmtTime(session.secondsLeft);
@@ -109,14 +124,14 @@
       const revealed = !exam && it.checked;
       const fresh = shownIndex !== session.index;
       shownIndex = session.index;
-      const exitLabel = cfg.exitLabel || t("Выйти");
+      const exitLabel = val(cfg.exitLabel) || t("Выйти");
 
       container.innerHTML = `
         <div class="quiz">
           <div class="quiz-head">
             <button class="quiz-exit" data-action="exit" aria-label="${esc(exitLabel)}">${icon("close")}<span>${esc(exitLabel)}</span></button>
             <div class="quiz-meta">
-              <span class="quiz-title">${esc(cfg.title || "")}</span>
+              <span class="quiz-title">${esc(val(cfg.title) || "")}</span>
               ${session.secondsLeft ? `<span class="quiz-timer ${session.secondsLeft < 300 ? "warn" : ""}">${fmtTime(session.secondsLeft)}</span>` : ""}
               <span class="quiz-counter">${session.index + 1} / ${total}</span>
             </div>
@@ -245,7 +260,8 @@
       startTimer();
 
       document.onkeydown = ev => {
-        if (ev.target && /INPUT|TEXTAREA/.test(ev.target.tagName)) return;
+        if (ev.ctrlKey || ev.metaKey || ev.altKey) return;   /* Ctrl+C и т.п. — не выбор ответа */
+        if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
         const k = ev.key;
         if (/^[1-4]$/.test(k) || /^[a-dA-D]$/.test(k)) {
           const idx = /^[1-4]$/.test(k) ? Number(k) - 1 : "abcd".indexOf(k.toLowerCase());
@@ -367,10 +383,10 @@
           window.Storage.recordAnswer(it.base, isOk(it));
         });
       }
-      renderResult();
+      renderResult(true);
     }
 
-    function renderResult() {
+    function renderResult(first) {
       const total = session.items.length;
       const results = session.items.map(it => {
         const chosenAll = chosenList(it);
@@ -391,7 +407,9 @@
         : t("Тема пока слабая. Пройди ошибки ниже и повтори.");
 
       document.onkeydown = null;
-      if (cfg.onFinish) cfg.onFinish({ correct, total, passed });
+      if (first && cfg.onFinish) cfg.onFinish({ correct, total, passed });
+      const no = window.I18N.lang === "no";
+      const ru = s => `<span class="lang-ru-always">(${esc(s)})</span>`;
 
       const mistakes = results.filter(r => !r.ok);
       container.innerHTML = `
@@ -406,7 +424,7 @@
             <div class="result-actions">
               ${mistakes.length ? `<button class="btn btn-primary" data-action="retry-mistakes">${t("Повторить ошибки (")}${mistakes.length})</button>` : ""}
               ${cfg.noRestart ? "" : `<button class="btn" data-action="restart">${exam ? t("Новый экзамен") : t("Пройти ещё раз")}</button>`}
-              <button class="btn btn-ghost" data-action="exit">${esc(cfg.exitLabel || t("Выйти"))}</button>
+              <button class="btn btn-ghost" data-action="exit">${esc(val(cfg.resultExitLabel || cfg.exitLabel) || t("Выйти"))}</button>
             </div>
           </div>
 
@@ -422,14 +440,15 @@
               <div class="mistake-body">
                 <p class="lang-no"><strong>${esc(r.it.inst.prompt_no)}</strong></p>
                 <p class="lang-ru-always muted">${esc(r.it.inst.prompt_ru)}</p>
+                ${no ? `<p class="muted">${esc(r.it.inst.explanation_no)}</p>` : ""}
                 ${r.it.inst.multi
-                  ? `<p class="mistake-line ${r.ok ? "right" : "wrong"}">${t("Твой ответ:")} ${r.chosenAll.length ? r.chosenAll.map(o => `${esc(o.text_no)} (${esc(o.text_ru)})`).join("; ") : t("без ответа")}</p>
-                     ${r.ok ? "" : `<p class="mistake-line right">${t("Правильно:")} ${r.rightAll.map(o => `${esc(o.text_no)} (${esc(o.text_ru)})`).join("; ")}</p>`}`
+                  ? `<p class="mistake-line ${r.ok ? "right" : "wrong"}">${t("Твой ответ:")} ${r.chosenAll.length ? r.chosenAll.map(o => `${esc(o.text_no)} ${ru(o.text_ru)}`).join("; ") : t("без ответа")}</p>
+                     ${r.ok ? "" : `<p class="mistake-line right">${t("Правильно:")} ${r.rightAll.map(o => `${esc(o.text_no)} ${ru(o.text_ru)}`).join("; ")}</p>`}`
                   : r.ok
-                  ? `<p class="mistake-line right">${t("Твой ответ:")} ${esc(r.right.text_no)} (${esc(r.right.text_ru)})</p>`
-                  : `<p class="mistake-line wrong">${t("Твой ответ:")} ${r.chosen ? `${esc(r.chosen.text_no)} (${esc(r.chosen.text_ru)})` : t("без ответа")}</p>
-                     ${r.chosen && r.chosen.why_ru ? `<p class="mistake-why">${esc(r.chosen.why_ru)}</p>` : ""}
-                     <p class="mistake-line right">${t("Правильно:")} ${esc(r.right.text_no)} (${esc(r.right.text_ru)})</p>`}
+                  ? `<p class="mistake-line right">${t("Твой ответ:")} ${esc(r.right.text_no)} ${ru(r.right.text_ru)}</p>`
+                  : `<p class="mistake-line wrong">${t("Твой ответ:")} ${r.chosen ? `${esc(r.chosen.text_no)} ${ru(r.chosen.text_ru)}` : t("без ответа")}</p>
+                     ${r.chosen && r.chosen.why_ru ? `<p class="mistake-why lang-ru-always">${esc(r.chosen.why_ru)}</p>` : ""}
+                     <p class="mistake-line right">${t("Правильно:")} ${esc(r.right.text_no)} ${ru(r.right.text_ru)}</p>`}
                 <p class="lang-ru-always">${esc(r.it.inst.explanation_ru)}</p>
                 ${!r.ok && r.it.inst.tip_ru ? `<div class="tip"><strong>${t("Как исправить:")}</strong> ${esc(r.it.inst.tip_ru)}</div>` : ""}
               </div>
@@ -442,7 +461,7 @@
         container.querySelectorAll(".review-card").forEach(c => c.classList.toggle("hidden", only.checked && c.dataset.ok === "true"));
       };
       const retry = container.querySelector("[data-action=retry-mistakes]");
-      if (retry) retry.onclick = () => start(container, mistakes.map(r => r.it.base), Object.assign({}, cfg, { exam: false, timeLimit: 0, maxWrong: null, onFinish: null, noRestart: false, title: t("Повторение ошибок") }));
+      if (retry) retry.onclick = () => start(container, mistakes.map(r => r.it.base), Object.assign({}, cfg, { exam: false, timeLimit: 0, maxWrong: null, onFinish: null, onRestart: null, noRestart: false, title: () => t("Повторение ошибок"), exitLabel: cfg.resultExitLabel || cfg.exitLabel }));
       const restart = container.querySelector("[data-action=restart]");
       if (restart) restart.onclick = () => (cfg.onRestart ? cfg.onRestart() : start(container, questions, cfg));
       container.querySelector("[data-action=exit]").onclick = () => cfg.onExit && cfg.onExit();
@@ -450,7 +469,8 @@
     }
 
     renderQuestion();
+    activeRerender = () => (session.finished ? renderResult(false) : renderQuestion());
   }
 
-  window.QuizEngine = { start, stopActive, shuffle, esc };
+  window.QuizEngine = { start, stopActive, rerender, shuffle, esc };
 })();

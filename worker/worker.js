@@ -36,9 +36,19 @@ async function auth(request, env) {
   const h = request.headers.get("authorization") || "";
   const tok = h.startsWith("Bearer ") ? h.slice(7) : "";
   if (!tok) return null;
-  const name = await env.USERS.get("token:" + tok);
-  return name ? getUser(env, name) : null;
+  const { value: name, metadata } = await env.USERS.getWithMetadata("token:" + tok);
+  if (!name) return null;
+  const user = await getUser(env, name);
+  /* после смены PIN все прежние входы этого пользователя перестают действовать */
+  if (user && user.pinChangedAt && ((metadata && metadata.at) || 0) <= user.pinChangedAt) return null;
+  return user;
 }
+function putToken(env, token, name) {
+  return env.USERS.put("token:" + token, name, { metadata: { at: Date.now() } });
+}
+/* Защита от подбора PIN: после 10 неверных попыток имя блокируется на 15 минут */
+const MAX_FAILS = 10, FAIL_TTL = 900;
+function failKey(name) { return "fail:" + name.toLowerCase(); }
 async function isTeacherAllowed(env, user) {
   const owner = await env.USERS.get("meta:owner");
   if (owner && owner.toLowerCase() === user.name.toLowerCase()) return true;
@@ -55,8 +65,8 @@ function summarize(user) {
   const st = user.state || {};
   const answers = st.answers || {};
   let correct = 0, wrong = 0;
-  Object.values(answers).forEach(a => { correct += a.correct || 0; wrong += a.wrong || 0; });
-  const exams = st.exams || [];
+  Object.values(answers).forEach(a => { if (a) { correct += Number(a.correct) || 0; wrong += Number(a.wrong) || 0; } });
+  const exams = Array.isArray(st.exams) ? st.exams.filter(Boolean) : [];
   const last = exams[exams.length - 1] || null;
   const daily = st.daily || {};
   const days = Object.keys(daily).sort();
@@ -107,7 +117,7 @@ export default {
         await putUser(env, user);
         if (!(await env.USERS.get("meta:owner"))) await env.USERS.put("meta:owner", name);
         const token = randomHex(24);
-        await env.USERS.put("token:" + token, name);
+        await putToken(env, token, name);
         return json({ token, name, teacher: await isTeacherAllowed(env, user) }, 200, cors);
       }
 
@@ -115,10 +125,16 @@ export default {
       if (path === "/api/login" && request.method === "POST") {
         const body = await request.json();
         const name = normName(body.name);
+        const fails = Number(await env.USERS.get(failKey(name))) || 0;
+        if (fails >= MAX_FAILS) return err("Слишком много попыток. Подожди 15 минут.", 429, cors);
         const user = await getUser(env, name);
-        if (!user || user.pinHash !== await sha256(user.salt + String(body.pin || ""))) return err("Неверное имя или PIN", 401, cors);
+        if (!user || user.pinHash !== await sha256(user.salt + String(body.pin || ""))) {
+          if (user) await env.USERS.put(failKey(name), String(fails + 1), { expirationTtl: FAIL_TTL });
+          return err("Неверное имя или PIN", 401, cors);
+        }
+        if (fails) await env.USERS.delete(failKey(name));
         const token = randomHex(24);
-        await env.USERS.put("token:" + token, user.name);
+        await putToken(env, token, user.name);
         return json({ token, name: user.name, teacher: await isTeacherAllowed(env, user) }, 200, cors);
       }
 
@@ -186,7 +202,10 @@ export default {
         if (!/^\d{4,6}$/.test(pin)) return err("PIN должен быть из 4–6 цифр", 400, cors);
         target.salt = randomHex(8);
         target.pinHash = await sha256(target.salt + pin);
+        /* себе владелец PIN меняет без выхода из текущего входа */
+        if (target.name.toLowerCase() !== user.name.toLowerCase()) target.pinChangedAt = Date.now();
         await putUser(env, target);
+        await env.USERS.delete(failKey(target.name));
         return json({ ok: true, name: target.name }, 200, cors);
       }
 

@@ -349,7 +349,7 @@ function textureFromImage(src) {
   if (texCache.has(src)) return texCache.get(src);
   const p = new Promise((res) => {
     const img = new Image(); img.decoding = "async";
-    img.onload = () => { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; t.anisotropy = 4; res(t); };
+    img.onload = () => { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; t.anisotropy = 4; t.userData.keep = true; res(t); };
     img.onerror = () => res(null);
     img.src = src;
   });
@@ -622,7 +622,14 @@ async function build(svgEl) {
 }
 
 function dispose(scene) {
-  scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && !Array.isArray(o.material) && o.material.map && !texCache.size) o.material.map.dispose(); });
+  /* текстуры знаков (userData.keep) лежат в кэше, остальное — своё у каждой схемы */
+  const drop = t => { if (t && t.isTexture && !t.userData.keep) t.dispose(); };
+  scene.traverse(o => {
+    if (o.geometry) o.geometry.dispose();
+    [].concat(o.material || []).forEach(m => { drop(m.map); if (m.emissiveMap !== m.map) drop(m.emissiveMap); });
+    if (o.isLight && o.shadow) o.dispose();
+  });
+  drop(scene.background);
 }
 
 /* Рендер одной схемы → новая <svg> с картинкой и чёткими подписями поверх */

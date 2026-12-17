@@ -165,6 +165,24 @@
     "Новые знаки": { uk: "Нові знаки", en: "New signs", no: "Nye skilt" },
     "вопросов, которые ты ещё не видел или давно не повторял.": { uk: "питань, які ти ще не бачив або давно не повторював.", en: "questions you haven't seen or haven't reviewed for a while.", no: "spørsmål du ikke har sett eller ikke har repetert på lenge." },
     "знаков, которые ты ещё не видел или давно не повторял.": { uk: "знаків, які ти ще не бачив або давно не повторював.", en: "signs you haven't seen or haven't reviewed for a while.", no: "skilt du ikke har sett eller ikke har repetert på lenge." },
+    "Предупреждающий знак": { uk: "Попереджувальний знак", en: "Warning sign", no: "Fareskilt" },
+    "Знак приоритета": { uk: "Знак пріоритету", en: "Priority sign", no: "Vikeplikt- og forkjørsskilt" },
+    "Запрещающий знак": { uk: "Заборонний знак", en: "Prohibition sign", no: "Forbudsskilt" },
+    "Предписывающий знак": { uk: "Наказовий знак", en: "Mandatory sign", no: "Påbudsskilt" },
+    "Информационный знак": { uk: "Інформаційний знак", en: "Information sign", no: "Opplysningsskilt" },
+    "Указатель направления": { uk: "Вказівник напрямку", en: "Direction sign", no: "Vegvisningsskilt" },
+    "Дополнительная табличка": { uk: "Додаткова табличка", en: "Supplementary plate", no: "Underskilt" },
+    "Войди заново: вход больше не действует.": { uk: "Увійди знову: вхід більше не діє.", en: "Please log in again: your session has ended.", no: "Logg inn på nytt: økten er utløpt." },
+    "Здесь задания, где были ошибки, и те, что пора повторить. Тренируй их, пока ответ не станет уверенным.": { uk: "Тут завдання, де були помилки, і ті, що час повторити. Тренуй їх, доки відповідь не стане впевненою.", en: "Tasks you got wrong and tasks due for review. Practise them until you're confident.", no: "Oppgaver du har svart feil på, og oppgaver som skal repeteres. Øv til du er sikker." },
+    "заданий на повторение": { uk: "завдань на повторення", en: "tasks to review", no: "oppgaver til repetisjon" },
+    "Имя слишком короткое": { uk: "Ім'я надто коротке", en: "The name is too short", no: "Navnet er for kort" },
+    "Неверный код приглашения": { uk: "Невірний код запрошення", en: "Wrong invitation code", no: "Feil invitasjonskode" },
+    "Это имя уже занято": { uk: "Це ім'я вже зайняте", en: "That name is already taken", no: "Navnet er allerede tatt" },
+    "Неверное имя или PIN": { uk: "Невірне ім'я або PIN", en: "Wrong name or PIN", no: "Feil navn eller PIN" },
+    "Слишком много попыток. Подожди 15 минут.": { uk: "Забагато спроб. Зачекай 15 хвилин.", en: "Too many attempts. Wait 15 minutes.", no: "For mange forsøk. Vent 15 minutter." },
+    "Нужно войти": { uk: "Потрібно увійти", en: "You need to log in", no: "Du må logge inn" },
+    "Только владелец": { uk: "Лише власник", en: "Owner only", no: "Bare eieren" },
+    "Нет такого пользователя": { uk: "Такого користувача немає", en: "No such user", no: "Ingen slik bruker" },
     "Что означает знак": { uk: "Що означає знак", en: "What the sign means", no: "Hva skiltet betyr" },
     "Картинка, четыре названия.": { uk: "Картинка, чотири назви.", en: "A picture, four names.", no: "Et bilde, fire navn." },
     "Найди знак": { uk: "Знайди знак", en: "Find the sign", no: "Finn skiltet" },
@@ -373,7 +391,10 @@
     applyStatic();
     renderSwitch();
     if (window.renderProfileSwitch) window.renderProfileSwitch();
-    if (window.go && window.CURRENT_ROUTE) window.go(window.CURRENT_ROUTE, window.CURRENT_PARAMS, { replace: true, force: true });
+    if (window.QuizEngine && window.QuizEngine.rerender()) return;   /* идёт тест — только перерисовать */
+    let params = window.CURRENT_PARAMS;
+    if (window.CURRENT_ROUTE === "vocab" && params && params.mode) params = { mode: "resume" };   /* карточки продолжаются */
+    if (window.go && window.CURRENT_ROUTE) window.go(window.CURRENT_ROUTE, params, { replace: true, force: true });
   }
 
   function renderSwitch() {

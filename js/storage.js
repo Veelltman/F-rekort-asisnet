@@ -49,6 +49,12 @@
     if (cloudName && window.Cloud) window.Cloud.schedulePush();
   }
 
+  /* Две открытые вкладки: подхватываем записи другой, чтобы не затереть их своими */
+  window.addEventListener("storage", ev => {
+    if (ev.key !== stateKey() || !ev.newValue) return;
+    try { state = window.StateMerge.merge(state, JSON.parse(ev.newValue)); } catch (e) { /* ignore */ }
+  });
+
   /* ---------- Облачный профиль ---------- */
   function exportState() { return state; }
   function useCloudProfile(name, remoteState) {
