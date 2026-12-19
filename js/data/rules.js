@@ -1933,8 +1933,84 @@
       ],
       "ESP (stabilitetskontroll) registrerer at bilen er i ferd med å skrense og bremser enkelthjul og/eller reduserer motorkraften slik at du beholder kontrollen. Den fritar ikke føreren fra å tilpasse farten.",
       "ESP (система стабилизации) замечает, что машину заносит, и притормаживает отдельные колёса и/или уменьшает мощность двигателя, чтобы сохранить управляемость. Она не освобождает водителя от выбора безопасной скорости.",
-      "ABS — не блокирует колёса. ESP — против заноса.")
+      "ABS — не блокирует колёса. ESP — против заноса."),
 
+    q("169", "Hva står bokstavene i førstehjelpsmetoden BLÅS for?",
+      "Что означают буквы в методе первой помощи BLÅS?", [
+      ["Bevissthet, luftveier, åndedrett og sirkulasjon", "Сознание, дыхательные пути, дыхание и кровообращение"],
+      ["Blødning, lammelse, åndenød og sjokk, i den rekkefølgen skadene skal behandles", "Кровотечение, паралич, одышка и шок — в порядке лечения травм", "BLÅS handler om å vurdere bevissthet, luftveier, åndedrett og sirkulasjon.", "BLÅS — это оценка сознания, дыхательных путей, дыхания и кровообращения."],
+      ["Beskytt, lyst, ambulanse, sikring, som hvert trinn for å sikre skadestedet først", "Защитить, свет, скорая, обеспечить безопасность — шаги по защите места происшествия", "Bokstavene står for å vurdere pasienten, ikke for å sikre skadestedet.", "Буквы означают оценку пациента, а не обеспечение безопасности места."],
+      ["Bandasje, legemiddel, ambulanse, støtte, en liste over det som bør være i førstehjelpsskrinet", "Бинт, лекарство, скорая, опора — список содержимого аптечки", "BLÅS er en huskeregel for vurdering av en skadet person, ikke en pakkeliste.", "BLÅS — подсказка для оценки состояния пострадавшего, а не список вещей."]
+      ],
+      "BLÅS er en huskeregel: B – bevissthet, L – luftveier, Å – åndedrett, S – sirkulasjon. Du vurderer i denne rekkefølgen.",
+      "BLÅS — подсказка: B — сознание, L — дыхательные пути, Å — дыхание, S — кровообращение. Оцениваешь в таком порядке.",
+      "БЛОС: сознание, пути, дыхание, кровообращение."),
+
+    q("170", "Hvor lenge skal du lytte, kjenne og se etter pusten når du vurderer en bevisstløs voksen?",
+      "Как долго нужно слушать, чувствовать и смотреть, дышит ли человек, когда оцениваешь взрослого без сознания?", [
+      ["I 10 sekunder", "10 секунд"],
+      ["I minst ett minutt, så du er helt sikker før du gjør noe annet", "Не меньше минуты, чтобы быть полностью уверенным, прежде чем что-то делать", "Det er for lenge. Du skal bruke omtrent 10 sekunder, så hjelpen kommer i gang raskt.", "Это слишком долго. Нужно около 10 секунд, чтобы быстро начать помощь."],
+      ["I 1–2 sekunder, siden du ser med en gang om brystet beveger seg", "1–2 секунды, потому что сразу видно, двигается ли грудная клетка", "Det er for kort til å se, lytte og kjenne ordentlig. Bruk omtrent 10 sekunder.", "Слишком мало, чтобы нормально увидеть, услышать и почувствовать. Нужно около 10 секунд."],
+      ["I 30 sekunder, like lenge som 30 kompresjoner tar å gi", "30 секунд, столько же, сколько занимают 30 надавливаний", "30 sekunder er for lenge. Sjekk pusten i omtrent 10 sekunder.", "30 секунд — слишком долго. Проверяй дыхание около 10 секунд."]
+      ],
+      "Åpne luftveiene og lytt, kjenn og se etter pusting i 10 sekunder. Puster personen ikke normalt, starter du hjerte-lungeredning.",
+      "Открой дыхательные пути и 10 секунд слушай, чувствуй и смотри, дышит ли человек. Если дыхания нет или оно ненормальное, начинай реанимацию.",
+      "Проверка дыхания — 10 секунд."),
+
+    q("171", "Hvordan åpner du luftveiene til en bevisstløs voksen?",
+      "Как открыть дыхательные пути взрослому без сознания?", [
+      ["Løfter haken og bøyer hodet litt bakover", "Приподнимаешь подбородок и слегка запрокидываешь голову"],
+      ["Bøyer hodet fremover så haken kommer ned mot brystet, slik at tungen faller fremover", "Наклоняешь голову вперёд, подбородок к груди, чтобы язык сместился вперёд", "Når hodet bøyes fremover, kan luftveiene lukkes. Du skal bøye hodet litt bakover.", "Если наклонить голову вперёд, дыхательные пути могут закрыться. Голову нужно слегка запрокинуть."],
+      ["Legger et sammenrullet klesplagg under nakken og trykker hodet ned mot underlaget", "Кладёшь свёрнутую одежду под шею и прижимаешь голову вниз", "En pute under nakken og et trykk nedover åpner ikke luftveiene.", "Подушка под шеей и нажим вниз не открывают дыхательные пути."],
+      ["Drar tungen frem med fingrene og holder den fast mens du venter på ambulansen", "Вытягиваешь язык пальцами и держишь его до приезда скорой", "Du skal ikke dra i tungen. Løft haken og bøy hodet litt bakover.", "Язык тянуть не нужно. Приподними подбородок и слегка запрокинь голову."]
+      ],
+      "Legg en hånd på pannen og løft haken med fingrene på den andre. Bøy hodet litt bakover slik at luftveiene åpnes.",
+      "Положи одну руку на лоб, другой приподними подбородок. Слегка запрокинь голову, чтобы открыть дыхательные пути.",
+      "Подбородок вверх, голову чуть назад."),
+
+    qm("m32", "Hva er riktig ved hjerte-lungeredning på en voksen? Velg alle riktige.",
+      "Что верно при сердечно-лёгочной реанимации взрослого? Выбери все верные.", [
+      ["Du trykker midt på brystet 5–6 cm ned", "Надавливаешь посередине груди на 5–6 см", true],
+      ["Du gir 30 kompresjoner og deretter 2 innblåsninger", "Делаешь 30 надавливаний и затем 2 вдоха", true],
+      ["Du setter telefonen på høyttaler og ringer 113", "Включаешь громкую связь и звонишь 113", true],
+      ["Du stopper hvert tiende sekund for å kjenne etter puls på halsen", "Каждые десять секунд останавливаешься, чтобы нащупать пульс на шее", false, "Pauser stopper blodsirkulasjonen. Fortsett jevnt til hjelpen kommer eller personen puster normalt.", "Паузы прерывают кровообращение. Продолжай ровно, пока не придёт помощь или человек не начнёт нормально дышать."]
+      ],
+      "Kompresjoner midt på brystet 5–6 cm dypt, 30:2, 100–120 i minuttet, ring 113 og sett på høyttaler. Fortsett uten unødige pauser.",
+      "Надавливания посередине груди на 5–6 см, 30:2, 100–120 в минуту, звони 113 с громкой связью. Продолжай без лишних пауз.",
+      "Не останавливайся, не ищи пульс."),
+
+    q("172", "Gjelder trafikkreglene for den som driver en saueflokk langs en landevei?",
+      "Распространяются ли правила движения на того, кто гонит отару овец по сельской дороге?", [
+      ["Ja, reglene gjelder så langt de passer også for den som fører eller driver husdyr", "Да, правила применяются, насколько подходят, и к тому, кто ведёт или перегоняет домашний скот"],
+      ["Nei, husdyr på veg er et jordbruksforhold, så den som driver dyrene er unntatt trafikkreglene", "Нет, скот на дороге — сельскохозяйственный вопрос, и погонщик освобождён от правил", "Trafikkreglene § 2 sier at reglene gjelder også for den som fører eller driver husdyr.", "Trafikkreglene § 2 говорит, что правила действуют и для того, кто ведёт или перегоняет скот."],
+      ["Nei, bare hvis flokken har mer enn femti dyr, ellers regnes det som vanlig ferdsel for gående", "Нет, только если в отаре больше пятидесяти животных, иначе это обычное движение пешеходов", "Antall dyr spiller ingen rolle. Reglene gjelder så langt de passer.", "Число животных не важно. Правила действуют, насколько подходят."],
+      ["Ja, men bare på riksveger, mens små veger og private veger er helt fritatt", "Да, но только на крупных дорогах, на малых и частных они не действуют", "Trafikkreglene gjelder for all trafikk på veg.", "Trafikkreglene действуют для всего движения на дороге."]
+      ],
+      "Trafikkreglene § 2 nr 2: reglene om trafikk med kjøretøy gjelder så langt de passer også for rytter og for den som fører ride-, laste- eller trekkdyr eller fører eller driver husdyr.",
+      "Trafikkreglene § 2 nr 2: правила для транспортных средств применяются, насколько подходят, также к всаднику и к тому, кто ведёт верховых, вьючных, упряжных животных или перегоняет домашний скот.",
+      "Пастух на дороге — тоже участник движения."),
+
+    q("173", "Hva omfatter «tjenestetiden» etter reglene om pliktmessig avhold for en yrkessjåfør?",
+      "Что входит в «рабочее время» по правилам обязательного воздержания для профессионального водителя?", [
+      ["Tiden fra han begynner arbeidet stillingen krever, og til arbeidet avsluttes", "Время от начала работы, которой требует должность, и до её окончания"],
+      ["Bare tiden han faktisk sitter bak rattet og kjører, ikke ventetid eller lasting", "Только время, когда он реально за рулём, без ожидания и погрузки", "Tjenestetiden omfatter hele tiden fra arbeidet begynner til det avsluttes, ikke bare selve kjøringen.", "Рабочее время — всё время от начала до конца работы, а не только вождение."],
+      ["Bare tiden mellom 06.00 og 22.00, siden natten regnes som fritid selv om han kjører", "Только время с 06:00 до 22:00, ночь считается свободной, даже если он ездит", "Tjenestetiden er definert av arbeidet, ikke av klokkeslett.", "Рабочее время определяется работой, а не часами."],
+      ["Bare de timene han får betalt for, målt etter lønnsslippen ved månedens slutt", "Только оплачиваемые часы по расчётному листку за месяц", "Det er arbeidets begynnelse og slutt som teller, ikke lønnsutbetalingen.", "Значение имеют начало и конец работы, а не выплата зарплаты."]
+      ],
+      "Vegtrafikkloven § 22 b: tjenestetiden omfatter tidsrommet fra vedkommende påbegynner arbeidet stillingen krever, og til arbeidet avsluttes. Forbudet mot alkohol gjelder også 8 timer før.",
+      "Vegtrafikkloven § 22 b: рабочее время — от начала работы, которой требует должность, до её окончания. Запрет алкоголя действует и за 8 часов до начала.",
+      "Рабочее время — вся смена, а не только поездка."),
+
+    q("174", "En bussjåfør er i tjenestetiden og drikker en liten øl, men holder seg langt under 0,2 promille. Hva gjelder?",
+      "Водитель автобуса в рабочее время выпил небольшое пиво, но остаётся далеко ниже 0,2 промилле. Что действует?", [
+      ["Det er forbudt, for yrkessjåfører må ikke nyte alkohol i det hele tatt i tjenestetiden", "Это запрещено, профессиональные водители не должны употреблять алкоголь вообще в рабочее время"],
+      ["Det er lov, siden grensen på 0,2 promille gjelder for alle førere uansett om de kjører i yrke", "Разрешено, ведь предел 0,2 промилле одинаков для всех водителей, и профессионалов тоже", "For yrkessjåfører gjelder pliktmessig avhold: ingen alkohol i tjenestetiden (§ 22 b).", "Для профессионалов действует обязательное воздержание: никакого алкоголя в рабочее время (§ 22 b)."],
+      ["Det er lov, hvis det er serveringssted på hvilestopp og han venter minst en time før han kjører", "Разрешено, если это кафе на остановке и он ждёт не меньше часа перед поездкой", "Forbudet gjelder hele tjenestetiden, også i pauser.", "Запрет действует всё рабочее время, в том числе в перерывах."],
+      ["Det er lov, hvis passasjerene ikke vet om det og ikke er i buss på dette tidspunktet", "Разрешено, если пассажиры не знают и в этот момент не едут", "Det er ikke avhengig av hva passasjerene vet, og forbudet gjelder hele tjenestetiden.", "Это не зависит от осведомлённости пассажиров, запрет действует всё рабочее время."]
+      ],
+      "Vegtrafikkloven § 22 b: den som fører motorvogn i stilling eller yrke som medfører befordring av personer eller gods, må i tjenestetiden ikke nyte alkohol eller ta annet berusende eller bedøvende middel.",
+      "Vegtrafikkloven § 22 b: тот, кто водит транспорт по профессии, связанной с перевозкой людей или грузов, не должен в рабочее время употреблять алкоголь или другие одурманивающие средства.",
+      "Профессионалу — ноль, а не 0,2.")
 
   ];
 

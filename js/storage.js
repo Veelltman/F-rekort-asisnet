@@ -33,7 +33,7 @@
 
   let cloudName = null;
   function stateKey() { return cloudName ? "forerkort-trener-v1:cloud:" + cloudName : "forerkort-trener-v1:" + profiles.current; }
-  function emptyState() { return { answers: {}, vocab: {}, daily: {}, exams: [], lastTopic: null, updatedAt: 0 }; }
+  function emptyState() { return { answers: {}, vocab: {}, daily: {}, exams: [], bookmarks: {}, lastTopic: null, updatedAt: 0 }; }
 
   let state = read(stateKey(), null);
   if (!state) {
@@ -251,6 +251,18 @@
     });
   }
 
+  /* Закладки: { id: { on: true/false, at: время } } — «at» нужен, чтобы при слиянии побеждало последнее действие */
+  function isBookmarked(id) { return !!(state.bookmarks && state.bookmarks[id] && state.bookmarks[id].on); }
+  function toggleBookmark(id) {
+    state.bookmarks = state.bookmarks || {};
+    const on = !isBookmarked(id);
+    state.bookmarks[id] = { on, at: Date.now() };
+    save();
+    return on;
+  }
+  function getBookmarked(allQuestions) { return allQuestions.filter(q => isBookmarked(q.id)); }
+  function countBookmarks(allQuestions) { return getBookmarked(allQuestions).length; }
+
   function getAnswerEntry(id) { return state.answers[id] || null; }
   function getVocabEntry(id) { return state.vocab[id] || null; }
   function getLastTopic() { return state.lastTopic; }
@@ -266,6 +278,7 @@
     dateKey, todayKey,
     recordAnswer, recordVocab, recordDaily, getDaily, getStreak, recordExam, getExams,
     getTopicStats, getMastery, getWeakQuestions, getUnseenFirst, getDueQuestions, getDueCount, getDailyAll, getAnswersSnapshot, isWeak, isDue,
+    isBookmarked, toggleBookmark, getBookmarked, countBookmarks,
     getVocabStats, getWeakVocab, getAnswerEntry, getVocabEntry, getLastTopic, reset,
     getProfiles, getCurrentProfile, switchProfile, addProfile, removeProfile,
     exportState, useCloudProfile, useLocalProfile, isCloud, mergeInto

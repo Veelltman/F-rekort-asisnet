@@ -52,9 +52,22 @@
       .slice(-50);
   }
 
+  /* Закладки: для каждого id побеждает последнее действие (поставил/снял) */
+  function mergeBookmarks(a, b, resetAt) {
+    const out = {};
+    const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+    keys.forEach(k => {
+      const x = a && a[k] && num(a[k].at) >= resetAt ? a[k] : null;
+      const y = b && b[k] && num(b[k].at) >= resetAt ? b[k] : null;
+      const w = x && y ? (num(y.at) > num(x.at) ? y : x) : (x || y);
+      if (w) out[k] = { on: !!w.on, at: num(w.at) };
+    });
+    return out;
+  }
+
   function isEmpty(s) {
     if (!s) return true;
-    return !Object.keys(s.answers || {}).length && !Object.keys(s.vocab || {}).length && !Object.keys(s.daily || {}).length && !(s.exams || []).length;
+    return !Object.keys(s.answers || {}).length && !Object.keys(s.vocab || {}).length && !Object.keys(s.daily || {}).length && !(s.exams || []).length && !Object.values(s.bookmarks || {}).some(x => x && x.on);
   }
 
   function merge(a, b) {
@@ -67,6 +80,7 @@
     out.vocab = mergeMap(a.vocab, b.vocab, ["known", "unknown"], resetAt);
     out.daily = mergeDaily(a.daily, b.daily, resetAt);
     out.exams = mergeExams(a.exams, b.exams, resetAt);
+    out.bookmarks = mergeBookmarks(a.bookmarks, b.bookmarks, resetAt);
     out.lastTopic = newer.lastTopic || older.lastTopic || null;
     out.updatedAt = Math.max(num(a.updatedAt), num(b.updatedAt));
     if (resetAt) out.resetAt = resetAt; else delete out.resetAt;

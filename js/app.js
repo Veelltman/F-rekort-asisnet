@@ -618,7 +618,7 @@
   }
 
   /* ---------- Экран темы ---------- */
-  const MODE_ICON = { quick: "play", new: "plus", all: "book", ordered: "check", weak: "repeat", meaning: "help", pick: "target", category: "topics", marking: "chart" };
+  const MODE_ICON = { quick: "play", new: "plus", all: "book", ordered: "check", weak: "repeat", meaning: "help", pick: "target", category: "topics", marking: "chart", bookmarks: "star", signbook: "book" };
   function modeCard(title, desc, key, mode, primary, disabled) {
     return listRow({
       icon: icon(MODE_ICON[mode] || "play"), title, sub: esc(desc), primary, disabled,
@@ -632,11 +632,14 @@
     const all = D[p.key];
     const st = S.getTopicStats(p.key, all);
     const weak = S.getWeakQuestions(all);
+    const bmCount = S.countBookmarks(all);
+    const bmCard = modeCard(tr("Мои закладки"), bmCount ? cnt(bmCount, "вопросов в закладках.") : tr("Нажми «В закладки» у вопроса, чтобы вернуться к нему позже."), p.key, "bookmarks", false, !bmCount);
     let modes;
     if (p.key === "signs") {
       const k = D.signsByKind;
       modes = [
         modeCard(tr("Быстрая тренировка"), "10 " + tr("случайных заданий всех типов."), p.key, "quick", true),
+        listRow({ icon: icon("book"), title: tr("Справочник знаков"), sub: esc(tr("Все знаки с поиском и объяснением.")), action: "go('signbook')" }),
         modeCard(tr("Новые знаки"), "10 " + tr("знаков, которые ты ещё не видел или давно не повторял."), p.key, "new"),
         modeCard(tr("Что означает знак"), `${tr("Картинка, четыре названия.")} ${k.meaning.length} ${tr("знаков.")}`, p.key, "meaning"),
         modeCard(tr("Найди знак"), `${tr("Название, четыре картинки.")} ${k.pick.length} ${tr("знаков.")}`, p.key, "pick"),
@@ -654,6 +657,7 @@
       /* Проверка машины: ещё и все пункты по порядку, как в листовке trafikkstasjonen */
       if (all.some(q => q.n)) modes.splice(3, 0, modeCard(tr("По порядку листовки"), cnt(all.length, "вопросов в том же порядке, что и в листовке с trafikkstasjonen."), p.key, "ordered"));
     }
+    modes.push(bmCard);
     view.innerHTML = `
       ${pageHead({ back: { label: tr("Главная"), action: "go('home')" }, icon: t.icon, title: t.title, sub: esc(t.title_ru) })}
       ${topicSummary(st.accuracy, st.seen, st.total, "заданий")}
@@ -672,6 +676,7 @@
     const byCat = list => p.cat ? list.filter(q => q.entry && q.entry.cat === p.cat) : list;
     const catLabel = p.cat && CATS[p.cat] ? ": " + tr(CATS[p.cat].ru) : "";
     switch (p.mode) {
+      case "bookmarks": set = S.getBookmarked(byCat(all)); label = tr("Закладки:") + " " + t.title_ru + catLabel; break;
       case "weak": set = S.getWeakQuestions(byCat(all)); label = tr("Ошибки:") + " " + t.title_ru + catLabel; break;
       case "due": set = S.getDueQuestions(byCat(all)); label = tr("К повторению:") + " " + t.title_ru + catLabel; break;
       case "new": set = S.getUnseenFirst(byCat(all)).slice(0, 10); label = tr("Новое:") + " " + t.title_ru + catLabel; break;

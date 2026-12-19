@@ -147,6 +147,7 @@
             <button class="btn btn-small btn-translate" data-action="toggle-ru">
               ${ruBtn(!session.showRu)}
             </button>
+            ${exam ? "" : `<button class="btn btn-small btn-bookmark ${window.Storage.isBookmarked(it.base.id) ? "is-on" : ""}" data-action="bookmark" aria-pressed="${window.Storage.isBookmarked(it.base.id) ? "true" : "false"}">${icon("star")}<span>${window.Storage.isBookmarked(it.base.id) ? t("В закладках") : t("В закладки")}</span></button>`}
             ${q.multi ? `<div class="multi-hint">Velg alle riktige svar <span class="lang-ru ${session.showRu ? "" : "hidden"}">· ${t("выбери все верные")}</span></div>` : ""}
 
             <div class="options ${q.imageOptions ? "options-images" : ""} ${revealed ? "revealed" : ""}">
@@ -198,6 +199,13 @@
         container.querySelectorAll("[data-action=toggle-ru], [data-action=toggle-ru-fb]").forEach(b => { b.textContent = ruBtn(!session.showRu); });
       };
       container.querySelector("[data-action=toggle-ru]").onclick = toggleRu;
+      const bm = container.querySelector("[data-action=bookmark]");
+      if (bm) bm.onclick = () => {
+        const on = window.Storage.toggleBookmark(it.base.id);
+        bm.classList.toggle("is-on", on);
+        bm.setAttribute("aria-pressed", on ? "true" : "false");
+        bm.querySelector("span").textContent = on ? t("В закладках") : t("В закладки");
+      };
       const fbT = container.querySelector("[data-action=toggle-ru-fb]");
       /* защита от «призрачного» тапа: сразу после Sjekk кнопка перевода может оказаться под пальцем */
       if (fbT) fbT.onclick = () => { if (Date.now() - checkedAt < 600) return; toggleRu(); };
