@@ -4,7 +4,7 @@
    - Картинки знаков и звук — отдельный долгоживущий кэш: отдаём из кэша, при промахе тянем из сети.
    - Новая версия не подменяет старую молча: ждёт сообщения SKIP_WAITING от страницы (тост «Обновить»). */
 
-const APP_VERSION = "mxubgyh9";
+const APP_VERSION = "mxubt8b9";
 const SHELL_CACHE = "forerkort-shell-" + APP_VERSION;
 const ASSET_CACHE = "forerkort-assets";
 
@@ -17,8 +17,8 @@ const SHELL_FILES = [
   "./js/onboarding.js", "./js/scene3d-lazy.js", "./js/scene3d.js"
 ];
 /* Шрифты и логотип не меняются от версии к версии — лежат в долгоживущем кэше */
-const STATIC_ASSETS = ["./js/vendor/three.module.min.js", "./fonts/inter-latin.woff2", "./fonts/inter-cyrillic.woff2", "./icons/logo.svg?i=2"];
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png?i=2"]
+const STATIC_ASSETS = ["./js/vendor/three.module.min.js", "./fonts/inter-latin.woff2", "./fonts/inter-cyrillic.woff2", "./icons/logo.svg?i=3"];
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png?i=3"]
   .concat(SHELL_FILES.map(f => f + "?v=" + APP_VERSION));
 
 self.addEventListener("install", e => {
