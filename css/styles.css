@@ -575,6 +575,14 @@ main {
 .result-score.bad .result-pct { color: var(--danger); }
 .result-sub { color: var(--ink-2); }
 .result-grade { max-width: 44ch; margin: 0 auto 20px; color: var(--ink-2); }
+.result-topics { max-width: 420px; margin: 0 auto 20px; text-align: left; }
+.result-topics-title { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.topic-row { display: grid; grid-template-columns: 1fr 90px 44px; align-items: center; gap: 10px; padding: 6px 0; font-size: 0.92rem; }
+.topic-row-bar { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.topic-row-bar i { display: block; height: 100%; border-radius: 4px; background: var(--ok); }
+.topic-row.mid .topic-row-bar i { background: var(--warn-strong); }
+.topic-row.bad .topic-row-bar i { background: var(--danger); }
+.topic-row-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
 .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .review-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 28px 0 12px; }
 .review-head .section-title { margin: 0; }

@@ -415,6 +415,29 @@
       const ru = s => `<span class="lang-ru-always">(${esc(s)})</span>`;
 
       const mistakes = results.filter(r => !r.ok);
+
+      /* Итог по темам (как в письменном результате настоящей teoriprøven): показываем, если вопросы из 2+ тем */
+      const TOPIC_NAMES = { signs: ["Skilt og oppmerking", "Знаки и разметка"], situational: ["Trafikksituasjoner", "Ситуационные задачи"], rules: ["Regler og sanksjoner", "Правила и штрафы"], sikkerhet: ["Sikkerhetskontroll", "Проверка машины"] };
+      const byTopic = {};
+      results.forEach(r => {
+        const k = (r.it.base && r.it.base.topic) || "";
+        if (!TOPIC_NAMES[k]) return;
+        const g = byTopic[k] || (byTopic[k] = { total: 0, ok: 0 });
+        g.total += 1; if (r.ok) g.ok += 1;
+      });
+      const topicKeys = Object.keys(byTopic);
+      const topicsHtml = topicKeys.length >= 2 ? `
+            <div class="result-topics" role="list">
+              <div class="result-topics-title">${t("По темам")}</div>
+              ${topicKeys.map(k => {
+                const g = byTopic[k], bad = g.total - g.ok, cls = bad === 0 ? "good" : (g.ok / g.total >= 0.7 ? "mid" : "bad");
+                return `<div class="topic-row ${cls}" role="listitem">
+                  <span class="topic-row-name">${esc(window.I18N.lang === "no" ? TOPIC_NAMES[k][0] : t(TOPIC_NAMES[k][1]))}</span>
+                  <span class="topic-row-bar"><i style="width:${Math.round(100 * g.ok / g.total)}%"></i></span>
+                  <span class="topic-row-num">${g.ok}/${g.total}</span>
+                </div>`;
+              }).join("")}
+            </div>` : "";
       container.innerHTML = `
         <div class="quiz">
           <div class="card result-card">
@@ -424,6 +447,7 @@
               <span class="result-sub">${correct} ${t("верно,")} ${wrong} ${mistakesWord(wrong)}</span>
             </div>
             <p class="result-grade">${grade}</p>
+            ${topicsHtml}
             <div class="result-actions">
               ${mistakes.length ? `<button class="btn btn-primary" data-action="retry-mistakes">${t("Повторить ошибки (")}${mistakes.length})</button>` : ""}
               ${cfg.noRestart ? "" : `<button class="btn" data-action="restart">${exam ? t("Новый экзамен") : t("Пройти ещё раз")}</button>`}

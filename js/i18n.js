@@ -338,6 +338,7 @@
     "Копия сохранена в файл": { uk: "Копію збережено у файл", en: "Backup saved to a file", no: "Sikkerhetskopi lagret i en fil" },
     "Прогресс загружен, вопросов:": { uk: "Прогрес завантажено, питань:", en: "Progress loaded, questions:", no: "Fremgang lastet inn, spørsmål:" },
     "Не удалось прочитать файл копии": { uk: "Не вдалося прочитати файл копії", en: "Could not read the backup file", no: "Kunne ikke lese sikkerhetskopien" },
+    "По темам": { uk: "За темами", en: "By topic", no: "Etter tema" },
     "Как пользоваться": { uk: "Як користуватися", en: "How it works", no: "Slik bruker du appen" },
     "Теория на права по-норвежски": { uk: "Теорія на права норвезькою", en: "Driving theory in Norwegian", no: "Teori til førerkortet på norsk" },
     "Готовность к экзамену": { uk: "Готовність до іспиту", en: "Exam readiness", no: "Klar for prøven" },
