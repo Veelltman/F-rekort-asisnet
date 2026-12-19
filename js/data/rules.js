@@ -1415,7 +1415,525 @@
     ],
     "Bruksforskriften § 3-4 nr 1 a: for transport med bredde inntil 2,55 meter, last medregnet, må lasten ikke stikke mer enn 15 cm utenfor kjøretøyets sider uten tillatelse fra Statens vegvesen (det finnes et eget unntak for båt). Nr 2: last som stikker 15 cm eller mer ut på sidene, skal merkes foran og bak med skrå røde og gule striper, minst 50 cm høyt og 25 cm bredt. I mørke eller usiktbart vær skal den også ha lykter ytterst: minst to med hvitt lys forover og to med rødt lys bakover på hver side.",
     "Bruksforskriften § 3-4 nr 1 a: при ширине транспорта до 2,55 м вместе с грузом груз не может выступать за борта больше чем на 15 см без разрешения Statens vegvesen (для лодки есть отдельное исключение). Nr 2: груз, выступающий по бокам на 15 см и больше, помечают спереди и сзади косыми красно-жёлтыми полосами, не меньше 50 см в высоту и 25 см в ширину. В темноте и при плохой видимости по краям груза ещё нужны фонари: с каждой стороны минимум два белых вперёд и два красных назад.",
-    "Сбоку: больше 15 см — уже нужно разрешение и полосатая метка. Сзади: больше 1 метра — красно-белая метка.")
+    "Сбоку: больше 15 см — уже нужно разрешение и полосатая метка. Сзади: больше 1 метра — красно-белая метка."),
+
+    /* ---------- Темы официального списка (temaliste): первая помощь, здоровье, регистрация, экология, тоннель и др. (19.12.2026) ---------- */
+    q("124", "Du kommer til en ulykke og finner en voksen person som ligger urørlig. Hva gjør du først for å vurdere tilstanden?",
+      "Ты подъехал к месту аварии и видишь неподвижно лежащего взрослого. Что делаешь сначала, чтобы оценить его состояние?", [
+      ["Rister i personen og roper høyt, åpner luftveiene og kjenner og ser etter pust", "Трясёшь человека и громко зовёшь, открываешь дыхательные пути и проверяешь дыхание"],
+      ["Løfter personen opp i sittende stilling og gir noe å drikke, slik at vedkommende våkner", "Усаживаешь человека и даёшь попить, чтобы он очнулся", "En bevisstløs person kan ikke drikke, og det kan gå galt for luftveiene. Du må først sjekke respons og pust.", "Человек без сознания не может пить, это опасно для дыхательных путей. Сначала проверь реакцию и дыхание."],
+      ["Kjenner etter puls på håndleddet i minst ett minutt før du gjør noe annet med personen", "Минуту ищешь пульс на запястье и только потом что-то делаешь", "Pulsen er vanskelig å finne for legfolk og tar for lang tid. Du skal i stedet se, lytte og kjenne etter pust i 10 sekunder.", "Неспециалисту трудно найти пульс, и это долго. Нужно проверять дыхание 10 секунд."],
+      ["Venter ved bilen til ambulansen kommer, for å unngå å gjøre skaden verre ved et uhell", "Ждёшь у машины скорую, чтобы случайно не навредить", "Å vente uten å gjøre noe kan koste liv. Du skal sjekke pusten og ringe 113.", "Ожидание без действий может стоить жизни. Нужно проверить дыхание и позвонить 113."]
+      ],
+      "Plan BLÅS: bevissthet, luftveier, åndedrett, sirkulasjon. Rist og rop «Hallo, kan du høre meg?», løft haken og bøy hodet litt bakover, og lytt, kjenn og se etter pust i 10 sekunder.",
+      "План «БЛОС»: сознание, дыхательные пути, дыхание, кровообращение. Потряси и позови, приподними подбородок и слегка запрокинь голову, 10 секунд слушай, чувствуй и смотри, дышит ли человек.",
+      "Сначала «тряхни и позови», потом «открой дыхательные пути», потом 10 секунд проверь дыхание. Пульс не ищи."),
+
+    q("125", "Hvordan er forholdet mellom brystkompresjoner og innblåsninger ved hjerte-lungeredning på en voksen?",
+      "Каково соотношение надавливаний на грудную клетку и вдохов при сердечно-лёгочной реанимации взрослого?", [
+      ["30 kompresjoner, deretter 2 innblåsninger, og så gjentas dette", "30 надавливаний, затем 2 вдоха, и так по кругу"],
+      ["2 kompresjoner, deretter 30 innblåsninger, så hjertet får tid til å hvile mellom hver serie", "2 надавливания, затем 30 вдохов, чтобы сердце отдыхало между сериями", "Det er omvendt. Hjertet må masseres jevnt, så kompresjonene er det som gjøres mest.", "Наоборот. Сердце нужно массировать непрерывно, поэтому надавливаний больше."],
+      ["5 kompresjoner, deretter 1 innblåsning, siden det er viktigst å få luft inn i lungene raskt", "5 надавливаний, затем 1 вдох, главное быстро подать воздух в лёгкие", "Det er for få kompresjoner. Blodsirkulasjonen stopper for ofte, og luften kommer ikke til hjernen.", "Слишком мало надавливаний. Кровообращение часто прерывается, и кислород не доходит до мозга."],
+      ["10 kompresjoner, deretter 10 innblåsninger, slik at du holder en rolig og jevn takt hele tiden", "10 надавливаний, затем 10 вдохов, чтобы держать ровный ритм", "Riktig forhold er 30:2. For mange innblåsninger gir for lite sirkulasjon.", "Правильное соотношение 30:2. Слишком много вдохов — слишком мало кровообращения."]
+      ],
+      "Ved hjerte-lungeredning på voksne gjør du 30 brystkompresjoner og deretter 2 innblåsninger (30:2). Dette gjentas til hjelpen kommer eller personen begynner å puste normalt.",
+      "При реанимации взрослого делают 30 надавливаний на грудную клетку и затем 2 вдоха (30:2). Это повторяют, пока не придёт помощь или человек не начнёт нормально дышать.",
+      "30:2 — тридцать надавливаний, два вдоха."),
+
+    q("126", "Hvor dypt og hvor raskt skal du trykke på brystkassen når du gir hjerte-lungeredning til en voksen?",
+      "Насколько глубоко и в каком темпе нужно надавливать на грудную клетку взрослого при реанимации?", [
+      ["5–6 cm dypt og 100–120 trykk i minuttet", "На 5–6 см и 100–120 надавливаний в минуту"],
+      ["1–2 cm dypt og 40–60 trykk i minuttet, for ellers kan du knekke ribbein", "На 1–2 см и 40–60 в минуту, иначе можно сломать рёбра", "Det er for svakt til å presse blod rundt i kroppen. Brudd på ribbein kan skje, men det er ikke grunn til å trykke svakt.", "Слишком слабо, кровь не пойдёт по телу. Рёбра могут пострадать, но это не повод давить слабо."],
+      ["10 cm dypt og over 200 trykk i minuttet, så hardt og fort du bare orker", "На 10 см и больше 200 в минуту, как можно сильнее и быстрее", "Det er for dypt og for raskt. Du blir fort sliten, og hjertet rekker ikke å fylle seg mellom trykkene.", "Слишком глубоко и быстро. Устанешь, а сердце не успеет наполняться между нажатиями."],
+      ["2–3 cm dypt og 60–80 trykk i minuttet, i takt med pulsen til personen som ligger der", "На 2–3 см и 60–80 в минуту, в такт пульсу лежащего", "Det er for svakt og for sakte. Takten skal være jevn og rask uansett hva pulsen er.", "Слишком слабо и медленно. Ритм должен быть быстрым и ровным независимо от пульса."]
+      ],
+      "Trykk midt på brystet 5–6 cm ned med et tempo på 100–120 trykk i minuttet og la brystet løftes helt opp mellom hvert trykk. 30 kompresjoner tar omtrent 18 sekunder.",
+      "Надавливай посередине груди на 5–6 см в темпе 100–120 раз в минуту и давай груди полностью подниматься между нажатиями. 30 надавливаний занимают около 18 секунд.",
+      "Глубина 5–6 см, темп 100–120 в минуту."),
+
+    q("127", "Hvor plasserer du hendene når du gir brystkompresjoner til en voksen?",
+      "Куда ставишь руки при надавливаниях на грудную клетку взрослого?", [
+      ["Midt på brystet, med håndbaken og strake albuer", "Посередине груди, основанием ладони, локти прямые"],
+      ["Øverst på brystet like under halsgropen, med fingertuppene og lett bøyde albuer", "Вверху груди под ямкой шеи, кончиками пальцев, локти чуть согнуты", "Det er for høyt oppe, og fingertuppene gir for lite kraft. Trykket skal ligge midt på brystet.", "Слишком высоко, а кончики пальцев дают мало силы. Давить нужно посередине груди."],
+      ["På venstre side av brystet rett over hjertet, med flat hånd og bøyde albuer for å spare kreftene", "С левой стороны груди над сердцем, плоской ладонью, локти согнуты", "Hjertet ligger under brystbenet midt på brystet, ikke på siden. Strake armer gir best kraft.", "Сердце под грудиной посередине груди, а не сбоку. Прямые руки дают больше силы."],
+      ["På magen like under brystbenet, så trykket kommer nedenfra og opp mot hjertet", "На животе под грудиной, чтобы давление шло снизу вверх к сердцу", "Trykk på magen hjelper ikke hjertet og kan skade organer. Trykket skal være midt på brystet.", "Давление на живот не помогает сердцу и может повредить органы. Давить нужно посередине груди."]
+      ],
+      "Legg håndbaken midt på brystet, legg den andre hånden oppå, hold albuene strake og trykk rett ned ved å bruke overkroppens tyngde.",
+      "Положи основание ладони посередине груди, вторую руку сверху, держи локти прямыми и дави строго вниз весом корпуса.",
+      "Центр груди, руки прямые, вес корпуса."),
+
+    q("128", "Mens du gir hjerte-lungeredning, henger det en hjertestarter på veggen i nærheten. Hva er riktig?",
+      "Пока ты делаешь реанимацию, неподалёку на стене висит дефибриллятор. Что правильно?", [
+      ["Be noen hente den mens du fortsetter, og følg stemmeveiledningen når den er festet", "Попросить кого-то принести его, пока ты продолжаешь, и следовать голосовым подсказкам после подключения"],
+      ["Slutte med kompresjonene og hente den selv, for hjertestarteren er viktigere enn massasjen", "Прекратить надавливания и принести самому, дефибриллятор важнее массажа", "Hver pause i kompresjonene skader. Er du alene, kan du starte HLR først og hente den hvis du har noen andre.", "Каждая пауза в надавливаниях вредна. Если помощник есть, пусть принесёт он, а ты продолжай."],
+      ["La den henge, for en hjertestarter kan bare brukes av helsepersonell med særskilt opplæring", "Оставить, ведь дефибриллятором может пользоваться только медик со спецподготовкой", "Hjertestartere er laget for vanlige folk. Apparatet gir tale- og skjermveiledning steg for steg.", "Дефибрилляторы рассчитаны на обычных людей. Прибор сам ведёт по шагам голосом и на экране."],
+      ["Vente med å bruke den til ambulansen er kommet, så du ikke gjør noe galt med apparatet", "Подождать скорую и только тогда использовать, чтобы не ошибиться", "Tidlig støt øker sjansen for å overleve. Apparatet vurderer selv om støt trengs.", "Ранний разряд повышает шанс выжить. Аппарат сам решает, нужен ли разряд."]
+      ],
+      "Hjertestarteren gir deg veiledning med tale og skjerm. Hent den raskt (la andre gjøre det hvis noen er der), fest elektrodene og følg instruksjonene. Etter et støt fortsetter du HLR straks.",
+      "Дефибриллятор ведёт тебя голосом и на экране. Принеси его быстро (пусть это сделает другой, если рядом кто-то есть), прикрепи электроды и следуй инструкциям. После разряда сразу продолжай реанимацию.",
+      "Дефибриллятор может использовать любой человек — он сам подскажет."),
+
+    q("129", "Hva er smart å gjøre når du ringer 113 for å få hjelp til en bevisstløs person?",
+      "Что разумно сделать, когда звонишь 113 из-за человека без сознания?", [
+      ["Sette telefonen på høyttaler, så du får veiledning mens begge hendene er frie", "Включить громкую связь, чтобы получать указания, когда обе руки свободны"],
+      ["Legge på så snart du har oppgitt stedet, slik at linjen holdes ledig for andre som ringer", "Положить трубку, как только назвал место, чтобы освободить линию", "Operatøren kan veilede deg og trenger flere opplysninger. Du skal bli på linjen til de sier noe annet.", "Оператор может подсказывать и ему нужны подробности. Оставайся на линии, пока не скажут иначе."],
+      ["Be om å bli oppringt litt senere, så du kan konsentrere deg om å hjelpe personen først", "Попросить перезвонить позже, чтобы сначала сосредоточиться на помощи", "Det er ingen grunn til å vente. Operatøren kan hjelpe deg samtidig med at du gir førstehjelp.", "Нет причин ждать. Оператор может помогать, пока ты оказываешь помощь."],
+      ["Ringe politiet 112 i stedet, for 113 tar bare imot meldinger om sykdom og ikke ulykker", "Позвонить в полицию 112, потому что 113 принимает только вызовы по болезни, но не по авариям", "113 er nødnummeret til ambulanse og medisinsk nødhjelp, også ved ulykker.", "113 — номер скорой и медицинской помощи, в том числе при авариях."]
+      ],
+      "Ring 113, sett telefonen på høyttaler og følg veiledningen fra operatøren mens du hjelper personen.",
+      "Звони 113, включи громкую связь и выполняй указания оператора, пока помогаешь человеку.",
+      "113 — скорая. Громкая связь, не клади трубку."),
+
+    q("130", "En bevisstløs person puster normalt. Hva er riktig førstehjelp?",
+      "Человек без сознания дышит нормально. Что правильно?", [
+      ["Ringe 113, følge med på pusten og legge personen i stabilt sideleie", "Позвонить 113, следить за дыханием и уложить в устойчивое боковое положение"],
+      ["Legge personen flatt på ryggen med et teppe under hodet og la vedkommende hvile uten tilsyn", "Положить плашмя на спину с одеялом под голову и оставить отдыхать без присмотра", "På ryggen kan tungen og oppkast stenge luftveiene. Du må holde tilsyn og bruke sideleie.", "На спине язык или рвота могут закрыть дыхательные пути. Нужно наблюдать и уложить на бок."],
+      ["Sette personen opp mot bilen så pusten blir lettere, og gi noe varmt å drikke", "Усадить у машины, чтобы легче дышалось, и дать горячее питьё", "En bevisstløs person kan ikke svelge trygt, og sittende stilling holder ikke luftveiene åpne.", "Человек без сознания не может безопасно глотать, а сидя дыхательные пути не остаются открытыми."],
+      ["Starte brystkompresjoner med en gang, siden alle som er bevisstløse trenger hjerte-lungeredning", "Сразу начать надавливания, ведь любой без сознания нуждается в реанимации", "Kompresjoner er for den som ikke puster normalt. Puster personen, er sideleie riktig.", "Надавливания нужны тому, кто не дышит нормально. Если дышит — боковое положение."]
+      ],
+      "Sideleie holder luftveiene åpne hos en person som er bevisstløs, men puster. Ring 113 og følg med på pusten helt til hjelpen kommer.",
+      "Боковое положение держит дыхательные пути открытыми у человека без сознания, который дышит. Позвони 113 и следи за дыханием до приезда помощи.",
+      "Дышит — на бок. Не дышит — реанимация."),
+
+    q("131", "En skadet person blør kraftig fra et sår på låret. Hva gjør du?",
+      "У пострадавшего сильно кровоточит рана на бедре. Что делаешь?", [
+      ["Trykker hardt direkte mot såret med et rent tøystykke og holder trykket", "Сильно давишь прямо на рану чистой тканью и удерживаешь давление"],
+      ["Skyller såret rent med vann i flere minutter uten å trykke, så det ikke blir infisert", "Несколько минут промываешь рану водой без давления, чтобы не было инфекции", "Skylling stopper ikke blødningen. Ved kraftig blødning er trykk det viktigste.", "Промывание не останавливает кровь. При сильном кровотечении главное — давление."],
+      ["Fjerner klær rundt såret og lar det blø fritt en stund, slik at skitt skylles ut", "Снимаешь одежду вокруг и даёшь крови течь, чтобы смыть грязь", "Blodtap er farlig. Du skal stoppe blødningen så raskt som mulig.", "Потеря крови опасна. Кровотечение нужно остановить как можно скорее."],
+      ["Venter på ambulansen uten å røre såret, for å unngå å gjøre skaden verre ved berøring", "Ждёшь скорую, не трогая рану, чтобы не усугубить травму", "Å vente uten å trykke kan gi dødelig blodtap. Trykk direkte mot såret.", "Ожидание без давления может привести к смертельной кровопотере. Дави прямо на рану."]
+      ],
+      "Ved alvorlig blødning trykker du hardt mot såret med en steril bandasje, rent tøy eller et klesplagg (om nødvendig med hånden) og holder trykket. Ring 113.",
+      "При сильном кровотечении надави на рану стерильной повязкой, чистой тканью или одеждой (при необходимости рукой) и держи давление. Позвони 113.",
+      "Кровь — давление прямо на рану, не отпускай."),
+
+    q("132", "Du kommer forbi en trafikkulykke, og du er ikke selv innblandet. Har du plikt til å hjelpe?",
+      "Ты проезжаешь мимо аварии, сам не участвовал. Обязан ли ты помогать?", [
+      ["Ja, om nødvendig har også de som er i nærheten eller kommer til stede, plikt til å hjelpe", "Да, при необходимости помогать обязаны и те, кто рядом или подъехал"],
+      ["Nei, bare de som er innblandet i uhellet har plikt til å hjelpe de skadde og delta i tiltakene", "Нет, помогать обязаны только участники аварии", "Loven pålegger også andre i nærheten hjelpeplikt hvis det er nødvendig (vegtrafikkloven § 12).", "Закон обязывает помогать и других, кто рядом, если это необходимо (vegtrafikkloven § 12)."],
+      ["Nei, hjelpeplikten gjelder bare politiet, brannvesenet og helsepersonell som kommer til stedet", "Нет, обязаны только полиция, пожарные и медики", "Hjelpeplikten gjelder alle trafikanter som er i nærheten, ikke bare yrkesgrupper.", "Обязанность относится ко всем участникам движения поблизости, а не только к профессионалам."],
+      ["Bare hvis du har tatt førstehjelpskurs, ellers kan du trygt kjøre videre uten å stoppe", "Только если проходил курс первой помощи, иначе можно ехать дальше", "Plikten krever ikke kurs. Du kan ringe 113, sikre stedet og hjelpe slik du kan.", "Курс не нужен. Можно позвонить 113, обезопасить место и помочь, чем можешь."]
+      ],
+      "Vegtrafikkloven § 12: de som er innblandet i uhellet skal stanse og hjelpe, og denne plikten har om nødvendig også andre som er i nærheten eller kommer til stede.",
+      "Vegtrafikkloven § 12: участники аварии обязаны остановиться и помочь, и при необходимости эта обязанность лежит также на тех, кто рядом или подъехал.",
+      "Помогать обязан не только виновник — любой, кто рядом."),
+
+    q("133", "To biler har kollidert, og en person er alvorlig skadet. Bilene blokkerer ikke vegen helt, og det er ingen umiddelbar fare. Kan du flytte dem før politiet kommer?",
+      "Две машины столкнулись, один человек тяжело ранен. Машины не перекрывают дорогу полностью, непосредственной опасности нет. Можно ли их сдвинуть до приезда полиции?", [
+      ["Nei, bare med politiets samtykke, eller hvis de er til vesentlig fare eller hindring", "Нет, при тяжёлых травмах машины сдвигают только с согласия полиции или если они создают серьёзную опасность или помеху"],
+      ["Ja, flytt dem straks til siden så trafikken kan gå, og rydd bort spor og vrakrester som ligger igjen", "Да, сразу сдвинь их в сторону, чтобы шло движение, и убери следы и обломки", "Spor og andre forhold av betydning for etterforskningen skal ikke fjernes uten at det er strengt nødvendig.", "Следы и другие обстоятельства, важные для расследования, нельзя убирать без крайней необходимости."],
+      ["Ja, men bare hvis alle innblandede er enige om det og skriver under på en skriftlig erklæring først", "Да, но только если все участники согласны и подписали письменное заявление", "Enighet mellom de innblandede er ikke avgjørende. Reglene bygger på politiets samtykke og faren for trafikken.", "Согласие участников не главное. Правила опираются на согласие полиции и опасность для движения."],
+      ["Nei, du må la bilene stå til hjelpen er kommet, selv om de stenger vegen helt og skaper fare", "Нет, оставь машины до приезда помощи, даже если они полностью перекрыли дорогу и создают опасность", "Kommer kjøretøyene til å være til vesentlig fare eller uforholdsmessig hindring, skal de flyttes og plasseringen merkes.", "Если машины создают серьёзную опасность или неоправданную помеху, их нужно сдвинуть и отметить положение."]
+      ],
+      "Vegtrafikkloven § 12: etter uhell med død eller alvorlig skade må kjøretøy bare flyttes med politiets samtykke eller hvis det er vesentlig fare eller uforholdsmessig hindring. Må de flyttes, skal plasseringen måles eller merkes så langt det er mulig.",
+      "Vegtrafikkloven § 12: после аварии с погибшими или тяжёлыми травмами машины сдвигают только с согласия полиции или при серьёзной опасности или неоправданной помехе. Если пришлось сдвинуть, положение нужно по возможности замерить или отметить.",
+      "Тяжёлая авария: ничего не двигай и не убирай, если нет явной опасности."),
+
+    q("134", "Du har vært innblandet i en trafikkulykke og kommer hjem. Du vil ta et glass vin for å roe ned nervene. Hva sier vegtrafikkloven?",
+      "Ты попал в аварию и вернулся домой. Хочешь выпить бокал вина, чтобы успокоиться. Что говорит закон?", [
+      ["Nei, ikke de første seks timene etter kjøringen, før politiet har tatt prøve eller avgjort at det ikke trengs", "Нельзя пить алкоголь первые шесть часов после поездки, пока не взята проба или полиция не решила, что она не нужна"],
+      ["Ja, du er ferdig med å kjøre, så alkoholgrensene i loven gjelder ikke lenger etter at du har parkert", "Можно: ты закончил ездить, пределы алкоголя после парковки уже не действуют", "Det er forbudt å drikke i de første seks timene hvis du forstår at det kan bli politietterforskning.", "Пить запрещено первые шесть часов, если ты понимаешь, что может начаться расследование."],
+      ["Ja, hvis du holder deg under 0,2 promille, så er det ikke noe problem for politiets undersøkelse", "Можно, если остаёшься ниже 0,2 промилле, это не помешает расследованию", "Forbudet gjelder all alkohol i perioden, uavhengig av promillegrensen på 0,2.", "Запрет касается любого алкоголя в этот период, независимо от предела 0,2 промилле."],
+      ["Ja, men du må vente minst én time, siden alkohol da ikke lenger påvirker en eventuell blodprøve", "Можно, но подожди хотя бы час, тогда алкоголь не повлияет на анализ", "Det er seks timer, ikke én, og forbudet finnes nettopp for at alkohol ikke skal forstyrre en senere prøve.", "Срок шесть часов, а не один, и запрет нужен именно для того, чтобы алкоголь не искажал последующую пробу."]
+      ],
+      "Vegtrafikkloven § 22: fører må ikke nyte alkohol eller ta annet berusende middel de første seks timene etter at han er ferdig med kjøringen, når han forstår at det kan bli politietterforskning. Forbudet gjelder ikke etter at prøve er tatt eller politiet har avgjort at prøve ikke skal tas.",
+      "Vegtrafikkloven § 22: после поездки нельзя пить алкоголь или принимать другие одурманивающие средства первые шесть часов, если понимаешь, что возможно расследование. Запрет не действует после взятия пробы или решения полиции, что проба не нужна.",
+      "После аварии шесть часов — ни капли, пока полиция не проверила."),
+
+    q("135", "En drosjesjåfør skal begynne på jobb klokken 18.00. Fra hvilket tidspunkt må han ha avholdt seg fra alkohol?",
+      "Водитель такси начинает работу в 18:00. С какого времени ему нельзя употреблять алкоголь?", [
+      ["Fra klokken 10.00, siden forbudet også gjelder de 8 timene før tjenestetiden begynner", "С 10:00, так как запрет действует и за 8 часов до начала рабочего времени"],
+      ["Bare i selve tjenestetiden, altså fra klokken 18.00 og til arbeidet er over for dagen", "Только в рабочее время, то есть с 18:00 до конца смены", "Forbudet gjelder også de 8 timene før tjenestetiden begynner (vegtrafikkloven § 22 b).", "Запрет действует и за 8 часов до начала рабочего времени (vegtrafikkloven § 22 b)."],
+      ["Fra klokken 17.00, én time før start, så alkoholen rekker å bli borte fra blodet", "С 17:00, за час до начала, чтобы алкоголь успел выветриться", "Tidsrommet er 8 timer, ikke én time.", "Срок 8 часов, а не один час."],
+      ["Fra klokken 12.00, seks timer før start, på samme måte som etter en trafikkulykke", "С 12:00, за шесть часов, как после аварии", "Seks timer gjelder etter kjøring ved mulig politietterforskning. For yrkessjåfører er det 8 timer før tjenestetiden.", "Шесть часов относятся к периоду после поездки при возможном расследовании. Для профессиональных водителей — 8 часов до начала смены."]
+      ],
+      "Vegtrafikkloven § 22 b (pliktmessig avhold): den som fører motorvogn i stilling eller yrke som medfører befordring av personer eller gods, må ikke nyte alkohol i tjenestetiden. Forbudet gjelder også i et tidsrom av 8 timer før tjenestetiden begynner.",
+      "Vegtrafikkloven § 22 b (обязательное воздержание): кто водит транспорт по профессии, связанной с перевозкой людей или грузов, не должен употреблять алкоголь в рабочее время. Запрет действует и за 8 часов до начала рабочего времени.",
+      "Профессиональный водитель: ни капли за 8 часов до смены и во время неё."),
+
+    q("136", "Hvem gjelder reglene om pliktmessig avhold (vegtrafikkloven § 22 b) for?",
+      "На кого распространяются правила об обязательном воздержании (vegtrafikkloven § 22 b)?", [
+      ["De som kjører motorvogn i stilling eller yrke som innebærer befordring av personer eller gods", "На тех, кто водит транспорт по профессии, связанной с перевозкой людей или грузов"],
+      ["Alle som har hatt førerkort i mindre enn tre år, uansett hva slags kjøretøy de bruker", "На всех, у кого права меньше трёх лет, независимо от транспорта", "Reglene gjelder yrkesførere og er ikke knyttet til hvor lenge man har hatt førerkort.", "Правила относятся к профессиональным водителям и не зависят от стажа."],
+      ["Bare de som kjører buss eller lastebil, ikke de som kjører drosje, varebil eller budbil", "Только на водителей автобусов и грузовиков, но не такси, фургонов и курьеров", "Loven gjelder alle som kjører motorvogn i yrke med befordring av personer eller gods, også drosje og varebil.", "Закон касается всех, кто водит транспорт по профессии, связанной с перевозкой людей или грузов, включая такси и фургоны."],
+      ["Alle som tidligere er tatt for promillekjøring, i hele perioden de har prøveløslatelse eller vilkår", "Всех, кого раньше ловили пьяным за рулём, весь период условий", "Pliktmessig avhold handler om yrket du kjører i, ikke om tidligere straffesaker.", "Обязательное воздержание связано с профессией, а не с прошлыми делами."]
+      ],
+      "Vegtrafikkloven § 22 b: forbudet mot alkohol og andre berusende midler i tjenestetiden gjelder den som fører motorvogn i stilling eller yrke som medfører befordring av personer eller gods.",
+      "Vegtrafikkloven § 22 b: запрет алкоголя и других одурманивающих средств в рабочее время касается тех, кто водит транспорт по профессии, связанной с перевозкой людей или грузов.",
+      "Такси, автобус, грузовик, курьер — «профессиональные» правила строже."),
+
+    q("137", "Hva er kravet til synsstyrke for å få førerkort klasse B (førerkortgruppe 1)?",
+      "Какое требование к остроте зрения для получения прав класса B (группа 1)?", [
+      ["Minst 0,5 på begge øyne samlet, eller 0,5 på ett øye", "Не меньше 0,5 на оба глаза вместе или 0,5 на один глаз"],
+      ["Minst 1,0 på hvert øye, og du må klare deg helt uten briller eller kontaktlinser", "Не меньше 1,0 на каждый глаз и без очков или линз", "Kravet er lavere, og briller eller linser er tillatt hvis de tåles godt og brukes under kjøring.", "Требование ниже, а очки и линзы разрешены, если хорошо переносятся и используются за рулём."],
+      ["Minst 0,8 på det ene øyet og 0,1 på det andre, slik som for førerkortgruppe 2 og 3", "Не меньше 0,8 на один глаз и 0,1 на другой, как для групп 2 и 3", "Det er kravet for tyngre klasser. For klasse B er kravet 0,5.", "Это требование для тяжёлых категорий. Для класса B нужно 0,5."],
+      ["Minst 0,3 på begge øyne, siden brillene uansett kan rette på synet i de fleste tilfeller", "Не меньше 0,3 на оба глаза, ведь очки обычно исправляют зрение", "0,3 er for lavt. Kravet er 0,5, eventuelt med korreksjon.", "0,3 слишком мало. Требование 0,5, при необходимости с коррекцией."]
+      ],
+      "For førerkortgruppe 1 (blant annet klasse B) er helsekravet oppfylt når synsstyrken er minst 0,5 for begge øyne samlet eller 0,5 for ett øye. Må du bruke briller eller linser for å oppfylle kravet, må de tåles godt og brukes under kjøring.",
+      "Для группы 1 (в том числе класс B) требование выполнено, если острота зрения не меньше 0,5 на оба глаза вместе или 0,5 на один глаз. Если для этого нужны очки или линзы, они должны хорошо переноситься и использоваться за рулём.",
+      "Класс B: зрение 0,5. Очки нужны — носи за рулём."),
+
+    q("138", "Du må bruke briller for å oppfylle synskravet til førerkort. Hva gjelder?",
+      "Чтобы выполнить требование к зрению, тебе нужны очки. Что действует?", [
+      ["Brillene må brukes hver gang du kjører, og de må tåles godt", "Очки нужно носить каждый раз за рулём, и они должны хорошо переноситься"],
+      ["Det holder at brillene ligger i hanskerommet, du trenger dem bare når det er mørkt eller regner", "Достаточно, чтобы очки лежали в бардачке, нужны только в темноте или в дождь", "Kravet er at synskorreksjon brukes under føring av motorvogn, ikke bare i dårlig sikt.", "Требование — пользоваться коррекцией зрения во время вождения, а не только при плохой видимости."],
+      ["Du kan kjøre uten på veger du kjenner godt, siden synet da ikke er like viktig", "Можно ездить без очков по знакомым дорогам, зрение там не так важно", "Kravet gjelder uansett hvor godt du kjenner vegen.", "Требование действует независимо от того, насколько хорошо ты знаешь дорогу."],
+      ["Du trenger dem bare på lange turer over en time, men ikke i vanlig bykjøring på korte strekninger", "Нужны только в поездках дольше часа, а в городе на коротких отрезках нет", "Kravet er knyttet til kjøring i seg selv, ikke til hvor lang turen er.", "Требование относится к самому вождению, а не к длине поездки."]
+      ],
+      "Når optisk korreksjon (briller, kontaktlinser) trengs for å oppfylle synskravet, er det en forutsetning at korreksjonen tåles godt og brukes under føring av motorvogn.",
+      "Если для выполнения требования нужна оптическая коррекция (очки, контактные линзы), условие — она хорошо переносится и используется во время вождения.",
+      "Нужны очки для прав — значит, носи всегда за рулём."),
+
+    q("139", "Du får en sykdom som gjør at du ikke lenger oppfyller helsekravene til førerkort. Hva må du gjøre?",
+      "У тебя появилась болезнь, из-за которой ты больше не отвечаешь требованиям к здоровью для прав. Что нужно сделать?", [
+      ["Melde fra til statsforvalteren (vegtrafikkloven § 24)", "Сообщить статсфорвалтеру (vegtrafikkloven § 24)"],
+      ["Ingenting, så lenge du selv føler deg trygg bak rattet og ikke har hatt noen ulykker", "Ничего, пока чувствуешь себя уверенно и не попадал в аварии", "Du har plikt til å melde fra når kravene til syn, helse eller førlighet ikke lenger er oppfylt.", "Ты обязан сообщить, когда требования к зрению, здоровью или подвижности перестали выполняться."],
+      ["Bare si fra til forsikringsselskapet, så er du dekket, og førerkortet kan du beholde som vanlig", "Просто сообщить страховой, тогда ты застрахован, а права остаются", "Meldeplikten går til statsforvalteren. Å si fra til forsikringsselskapet erstatter den ikke.", "Обязанность сообщать — перед статсфорвалтером. Уведомление страховой её не заменяет."],
+      ["Vente med å si fra til du skal fornye førerkortet, siden det først da blir kontrollert", "Подождать с сообщением до продления прав, тогда это проверят", "Plikten gjelder umiddelbart når du ikke lenger fyller kravene.", "Обязанность возникает сразу, как только ты перестал отвечать требованиям."]
+      ],
+      "Vegtrafikkloven § 24: innehaver av førerkort som ikke lenger fyller kravene til syn, helse og førlighet, plikter å gi melding om det til statsforvalteren.",
+      "Vegtrafikkloven § 24: владелец прав, который больше не отвечает требованиям к зрению, здоровью и подвижности, обязан сообщить об этом статсфорвалтеру.",
+      "Здоровье изменилось — сообщи статсфорвалтеру."),
+
+    q("140", "Legen har skrevet ut et legemiddel som gjør deg trøtt og uopplagt. Du er ikke over noen promillegrense. Kan du kjøre?",
+      "Врач выписал лекарство, от которого ты сонный и вялый. Никаких пределов промилле ты не превышаешь. Можно ехать?", [
+      ["Nei, ingen må kjøre når de ikke er skikket til å kjøre trygt, også på grunn av sykdom eller tretthet", "Нет, никто не должен ехать, если не способен ехать безопасно, в том числе из-за болезни или усталости"],
+      ["Ja, for legemidler som legen har skrevet ut, gjelder ingen begrensninger i bruk av bil", "Да, на выписанные врачом лекарства ограничения при вождении не распространяются", "Reseptbelagt medisin fritar ikke for plikten til å være skikket til å kjøre trygt (§ 21).", "Лекарство по рецепту не освобождает от обязанности быть в состоянии ехать безопасно (§ 21)."],
+      ["Ja, hvis du tar en lav dose og kjører rolig og i lav fart, slik at du kan stanse fort", "Да, при малой дозе и спокойной езде на малой скорости, чтобы быстро остановиться", "Å kjøre sakte gjør deg ikke skikket hvis du er trøtt og uopplagt.", "Медленная езда не делает тебя годным, если ты сонный и вялый."],
+      ["Ja, men bare i dagslys og på veger du kjenner godt, siden du da har bedre oversikt", "Да, но только днём и по знакомым дорогам, там лучше обзор", "Kravet om å være skikket gjelder alltid, ikke bare i mørke eller på ukjente veger.", "Требование быть годным действует всегда, а не только в темноте или на незнакомых дорогах."]
+      ],
+      "Vegtrafikkloven § 21: ingen må føre kjøretøy når han ikke kan anses skikket til å kjøre på trygg måte, enten det skyldes alkohol, sykdom, svekkelse, tretthet eller andre omstendigheter. Legemiddel på resept endrer ikke det.",
+      "Vegtrafikkloven § 21: нельзя управлять транспортом, если ты не способен ехать безопасно — из-за алкоголя, болезни, слабости, усталости или других причин. Лекарство по рецепту этого не меняет.",
+      "Сонный от таблеток — не едешь, даже если законно выписали."),
+
+    q("141", "Når må en ny personbil første gang til EU-kontroll (periodisk kjøretøykontroll)?",
+      "Когда новый легковой автомобиль должен впервые пройти EU-kontroll (технический осмотр)?", [
+      ["Innen fire år etter første registrering, og deretter senest hvert andre år", "Не позже чем через четыре года после первой регистрации, затем не реже чем раз в два года"],
+      ["Innen to år etter første registrering, og deretter hvert tredje år så lenge bilen er i bruk", "Через два года после первой регистрации и затем раз в три года", "For personbil er første kontroll etter fire år, og deretter hvert andre år.", "Для легковой машины первый осмотр через четыре года, затем каждые два года."],
+      ["Først etter seks år, og deretter hvert fjerde år, uansett hvor mye bilen er kjørt", "Только через шесть лет, затем раз в четыре года, независимо от пробега", "Fristen er fire år første gang og så hvert andre år, ikke seks og fire.", "Срок — четыре года, затем каждые два, а не шесть и четыре."],
+      ["Hvert år fra første dag, slik at bilen alltid er kontrollert og klar for salg", "Каждый год с первого дня, чтобы машина всегда была проверена и готова к продаже", "Nye biler trenger ikke kontroll det første året. Det kommer først etter fire år.", "Новым машинам осмотр в первые годы не нужен. Он наступает через четыре года."]
+      ],
+      "For personbiler gjelder at bilen må ha godkjent EU-kontroll innen fire år etter dato for førstegangsregistrering, og deretter senest hvert andre år (se vegvesen.no for din bils frist).",
+      "Для легковых машин осмотр должен быть пройден не позже чем через четыре года после даты первой регистрации и затем не реже раза в два года (срок своей машины смотри на vegvesen.no).",
+      "Легковая: 4 года до первого осмотра, дальше каждые 2."),
+
+    q("142", "Du selger bilen din. Hva sier vegtrafikkloven om melding til registreringsmyndigheten?",
+      "Ты продаёшь машину. Что говорит vegtrafikkloven о сообщении регистрирующему органу?", [
+      ["Både den tidligere og den nye eieren skal innen 3 dager melde fra om eierskiftet", "И прежний, и новый владелец должны в течение 3 дней сообщить о смене владельца"],
+      ["Bare kjøperen trenger å melde fra, og han har en måned på seg etter at han har fått bilen", "Сообщить нужно только покупателю, и у него есть месяц", "Loven krever melding fra både selger og kjøper, og fristen er 3 dager.", "Закон требует сообщения и от продавца, и от покупателя, срок — 3 дня."],
+      ["Ingen melding er nødvendig, siden nummerskiltene følger bilen og dermed viser hvem som eier den", "Сообщать не нужно, номера остаются на машине и показывают владельца", "Registrerte opplysninger må oppdateres. Eierskifte skal alltid meldes.", "Данные в регистре нужно обновлять. О смене владельца сообщают обязательно."],
+      ["Bare selgeren må melde fra, men først etter 14 dager, når kjøperen har fått tid til å prøve bilen", "Сообщает только продавец и лишь через 14 дней, когда покупатель опробует машину", "Både selger og kjøper har meldeplikt, og fristen er 3 dager.", "Обязанность у обоих, срок — 3 дня."]
+      ],
+      "Vegtrafikkloven § 15: når motorvogn skifter eier, skal både den tidligere og den nye eieren innen 3 dager gi melding til registreringsmyndigheten. Adresseendring skal også meldes innen 3 dager.",
+      "Vegtrafikkloven § 15: при смене владельца и прежний, и новый владелец должны в течение 3 дней сообщить регистрирующему органу. О смене адреса тоже нужно сообщить в течение 3 дней.",
+      "Продал, купил, переехал — 3 дня на сообщение."),
+
+    q("143", "Du flytter og får ny adresse. Hvor lang tid har du på deg til å melde adresseendring for bilen din til registreringsmyndigheten?",
+      "Ты переехал и сменил адрес. Сколько времени у тебя на то, чтобы сообщить об изменении адреса по машине?", [
+      ["3 dager", "3 дня"],
+      ["14 dager, på samme måte som for flytting til folkeregisteret", "14 дней, как при сообщении в народный регистр", "Fristen for bilen er 3 dager (vegtrafikkloven § 15).", "Срок для машины — 3 дня (vegtrafikkloven § 15)."],
+      ["Én måned, siden du først må ordne med nytt vognkort og nye skilt", "Один месяц, потому что сначала нужно оформить новый vognkort и номера", "Fristen er 3 dager, og du trenger ikke vente på nytt vognkort.", "Срок 3 дня, и ждать новый vognkort не нужно."],
+      ["Det er ingen frist, adressen oppdateres automatisk ved neste EU-kontroll av bilen", "Срока нет, адрес обновится сам при следующем техосмотре", "Eieren skal selv melde adresseendring innen 3 dager.", "Владелец сам обязан сообщить о смене адреса в течение 3 дней."]
+      ],
+      "Vegtrafikkloven § 15: eier av motorvogn plikter å melde adresseendring innen 3 dager til registreringsmyndigheten.",
+      "Vegtrafikkloven § 15: владелец транспортного средства обязан сообщить о смене адреса регистрирующему органу в течение 3 дней.",
+      "Адрес и смена владельца — 3 дня."),
+
+    q("144", "Hvilken del av vognkortet skal alltid følge med under kjøring?",
+      "Какая часть vognkort должна всегда находиться с тобой при вождении?", [
+      ["Del 1, den tekniske delen", "Часть 1, техническая"],
+      ["Del 2, eierdelen, så politiet kan se hvem som eier bilen under en kontroll", "Часть 2, для владельца, чтобы полиция видела, кто владеет машиной", "Del 2 er eierdelen og skal oppbevares av eieren atskilt fra bilen. Det er del 1 som skal følge med.", "Часть 2 — для владельца, её хранят отдельно от машины. С собой возят часть 1."],
+      ["Begge delene sammen, slik at dokumentet er helt og ikke kan misbrukes av andre", "Обе части вместе, чтобы документ был целым и им нельзя было злоупотребить", "Bare del 1 skal følge med. Del 2 skal ligge utenfor bilen.", "Возить нужно только часть 1. Часть 2 должна храниться вне машины."],
+      ["Ingen av delene, for vognkortet kan alltid slås opp digitalt hos Statens vegvesen", "Ни одной, ведь vognkort всегда можно найти онлайн в Statens vegvesen", "Reglene krever at del 1 følger med under kjøring (bruksforskriften § 2-8).", "Правила требуют возить часть 1 при вождении (bruksforskriften § 2-8)."]
+      ],
+      "Bruksforskriften § 2-8: vognkortet består av to deler. Del 1 er den tekniske delen og skal alltid følge med under kjøring. Del 2 er eierdelen og skal oppbevares av registrert eier atskilt fra kjøretøyet.",
+      "Bruksforskriften § 2-8: vognkort состоит из двух частей. Часть 1 техническая и должна всегда быть с собой при вождении. Часть 2 для владельца и хранится отдельно от машины.",
+      "Часть 1 — в машине. Часть 2 — дома."),
+
+    q("145", "Må en motorvogn som skal registreres, ha ansvarsforsikring (trafikkforsikring)?",
+      "Нужна ли транспортному средству, которое регистрируют, обязательная страховка ответственности (trafikkforsikring)?", [
+      ["Ja, bilen må være trygdet etter bilansvarsloven, ellers kan den ikke registreres", "Да, машина должна быть застрахована по bilansvarsloven, иначе её не зарегистрируют"],
+      ["Nei, forsikring er frivillig, men anbefalt hvis du kjører mye eller har en dyr bil", "Нет, страховка добровольна, но рекомендуется, если много ездишь или машина дорогая", "Ansvarsforsikring er obligatorisk, og registrering krever bevis for at bilen er trygdet.", "Страховка ответственности обязательна, и для регистрации нужно подтверждение."],
+      ["Bare for biler som er eldre enn fire år, siden nye biler har garanti som dekker skade", "Только для машин старше четырёх лет, у новых гарантия покрывает ущерб", "Garanti dekker ikke skader du volder andre. Kravet gjelder alle registrerte motorvogner.", "Гарантия не покрывает ущерб другим. Требование относится ко всем зарегистрированным ТС."],
+      ["Bare kaskoforsikring er påkrevd, mens ansvarsforsikringen kan du velge bort for å spare penger", "Нужна только каско, а страховку ответственности можно не брать ради экономии", "Det er ansvarsforsikringen som er påbudt. Kasko er frivillig.", "Обязательна именно страховка ответственности. Каско добровольное."]
+      ],
+      "Vegtrafikkloven § 15: registrering kan ikke skje uten dokumentasjon på at motorvognen er trygdet etter bilansvarsloven (ansvarsforsikring). Kasko er frivillig.",
+      "Vegtrafikkloven § 15: регистрация невозможна без подтверждения, что ТС застраховано по bilansvarsloven (страховка ответственности). Каско добровольное.",
+      "Ответственность (ansvar) — обязательно, каско — по желанию."),
+
+    q("146", "Politiet krever at du stiller bilen din til kontroll. Hva gjelder?",
+      "Полиция требует предоставить машину на проверку. Что действует?", [
+      ["Eieren eller den som har rådighet over bilen, plikter å stille den til kontroll og gi opplysninger om den", "Владелец или тот, кто распоряжается машиной, обязан предоставить её на проверку и дать сведения о ней"],
+      ["Du kan nekte hvis du allerede har gyldig EU-kontroll fra før, for da er bilen godkjent", "Можешь отказаться, если уже есть действующий EU-kontroll, значит, машина одобрена", "Gyldig EU-kontroll fritar ikke for plikten til å stille til kontroll når politiet eller Statens vegvesen krever det.", "Действующий осмотр не освобождает от обязанности явиться на проверку по требованию полиции или Statens vegvesen."],
+      ["Politiet må ha rettskjennelse først, ellers kan du kjøre videre uten å stoppe for kontrollen", "Полиции нужно решение суда, иначе можно ехать дальше", "Loven gir politiet og Statens vegvesen rett til å kreve kontroll av kjøretøy.", "Закон даёт полиции и Statens vegvesen право требовать проверку транспорта."],
+      ["Bare Statens vegvesen kan kreve kontroll av en privat personbil, ikke politiet", "Проверку частной машины может требовать только Statens vegvesen, но не полиция", "Både politiet og Statens vegvesen kan kreve at kjøretøy stilles til kontroll (§ 19).", "И полиция, и Statens vegvesen могут требовать проверку (§ 19)."]
+      ],
+      "Vegtrafikkloven § 19: eier av kjøretøy eller den som på eierens vegne har rådighet over det, skal framstille kjøretøyet til kontroll når politiet eller Statens vegvesen krever det, og gi opplysninger om kjøretøyet.",
+      "Vegtrafikkloven § 19: владелец или тот, кто распоряжается машиной по его поручению, обязан предоставить её на проверку по требованию полиции или Statens vegvesen и дать сведения о ней.",
+      "Просят полиция или Statens vegvesen — предъявляй машину."),
+
+    q("147", "Du har en tom takboks på bilen gjennom hele sommeren. Hva er riktig for økonomi og miljø?",
+      "Пустой бокс на крыше стоит на машине всё лето. Что правильно с точки зрения экономии и экологии?", [
+      ["Ta den av når den ikke brukes, siden den øker luftmotstanden og drivstofforbruket", "Снять, когда не используется: он увеличивает сопротивление воздуха и расход топлива"],
+      ["La den stå på, siden en tom boks ikke påvirker forbruket og det er bortkastet tid å ta den av", "Оставить, пустой бокс не влияет на расход, а снимать — трата времени", "Boksen øker luftmotstanden selv om den er tom, og forbruket går opp.", "Бокс увеличивает сопротивление воздуха даже пустой, расход растёт."],
+      ["La den stå på, for den gir bedre vindavvisning og får bilen til å bruke mindre drivstoff", "Оставить, он улучшает обтекание и снижает расход", "Takboksen gir mer luftmotstand, ikke mindre. Den bør tas av når den ikke brukes.", "Бокс даёт больше сопротивления, а не меньше. Его нужно снимать, когда он не нужен."],
+      ["Ta den bare av om vinteren, siden luften er tyngre og gir mer motstand når det er kaldt", "Снимать только зимой, потому что в холод воздух плотнее", "Boksen øker forbruket hele året. Det lønner seg å ta den av når den ikke er i bruk.", "Бокс увеличивает расход круглый год. Снимай, когда он не нужен."]
+      ],
+      "Takboks, tak- og lastholdere som ikke er i bruk øker luftmotstanden og dermed drivstofforbruket og utslippene. Ta dem av når du ikke trenger dem.",
+      "Бокс на крыше и багажные дуги, которые не используются, увеличивают сопротивление воздуха, а значит расход топлива и выбросы. Снимай их, когда они не нужны.",
+      "Не нужен бокс — сними, меньше расход."),
+
+    q("148", "Hvordan påvirker for lavt lufttrykk i dekkene bilen din?",
+      "Как влияет слишком низкое давление в шинах на машину?", [
+      ["Drivstofforbruket øker, dekkene slites raskere, og bilen oppfører seg dårligere i svinger og ved bremsing", "Расход топлива растёт, шины быстрее изнашиваются, машина хуже ведёт себя в поворотах и при торможении"],
+      ["Forbruket synker, fordi dekkene får større kontaktflate mot underlaget og dermed mer grep", "Расход падает, потому что у шин больше пятно контакта и сцепление", "Lavt lufttrykk gir økt rullemotstand og høyere forbruk, ikke lavere.", "Низкое давление увеличивает сопротивление качению и расход, а не снижает."],
+      ["Det har ingen betydning for økonomi og sikkerhet, bare for hvor komfortabel kjøringen er", "Ни на экономику, ни на безопасность не влияет, только на комфорт", "Riktig lufttrykk er viktig både for forbruket og for trafikksikkerheten.", "Правильное давление важно и для расхода, и для безопасности."],
+      ["Bilen bruker mindre drivstoff, men bremselengden blir lengre og dekkene varer like lenge", "Расход меньше, но тормозной путь длиннее, а шины служат столько же", "Forbruket øker ved lavt lufttrykk, og dekkene slites raskere.", "При низком давлении расход растёт, а шины изнашиваются быстрее."]
+      ],
+      "For lavt lufttrykk øker rullemotstanden og dermed forbruket, gir raskere slitasje og dårligere kjøreegenskaper. Sjekk lufttrykket regelmessig med en trykkmåler.",
+      "Слишком низкое давление увеличивает сопротивление качению и расход, ускоряет износ и ухудшает управляемость. Регулярно проверяй давление манометром.",
+      "Давление в шинах — и экономия, и безопасность."),
+
+    q("149", "Du kjører nedover en lang bakke i en bil og kan holde fartsgrensen uten å bruke bremsene. Hva er mest økonomisk?",
+      "Ты едешь по длинному спуску и можешь держать разрешённую скорость, не тормозя. Что экономичнее всего?", [
+      ["Slippe gasspedalen helt og la motorbremsen holde farten, så lenge du ikke kjører for fort", "Полностью отпустить газ и использовать торможение двигателем, пока скорость не выше допустимой"],
+      ["Sette bilen i fri og la den rulle, slik at motoren bare går på tomgang hele veien ned", "Выключить передачу и катиться, двигатель при этом работает на холостом ходу", "I fri bruker motoren drivstoff på tomgang og du mister motorbremsen. Med gir inne og gasspedalen sluppet stenges drivstofftilførselen.", "В нейтрали двигатель расходует топливо на холостом ходу, а торможение двигателем пропадает. С включённой передачей и отпущенным газом подача топлива отключается."],
+      ["Slå av motoren og la bilen rulle, for da brukes det ikke drivstoff i det hele tatt", "Заглушить двигатель и катиться, тогда топливо вообще не расходуется", "Det er farlig, for bremser og styring blir tyngre uten motor. Det er heller ikke nødvendig.", "Это опасно: без двигателя тормоза и руль тяжелеют. К тому же это не нужно."],
+      ["Holde gasspedalen lett nede hele veien ned, slik at farten holdes helt jevn uten motorbrems", "Держать лёгкое давление на газ всю дорогу, чтобы скорость была абсолютно ровной", "Å gi gass i nedoverbakke bruker drivstoff som ikke trengs. Slipp gassen og la motorbremsen jobbe.", "Газ на спуске тратит ненужное топливо. Отпусти газ и используй торможение двигателем."]
+      ],
+      "I en nedoverbakke kan du slippe gasspedalen og la motorbremsen holde farten, så lenge du ikke kjører over fartsgrensen. Da kutter motoren drivstofftilførselen, og du sparer drivstoff.",
+      "На спуске можно отпустить педаль газа и держать скорость торможением двигателя, пока не превышаешь ограничение. Тогда двигатель отключает подачу топлива, и ты экономишь.",
+      "Спуск: отпусти газ, передача включена."),
+
+    q("150", "Er det trygt å slå av motoren mens bilen ruller, for å spare drivstoff?",
+      "Безопасно ли глушить двигатель на ходу, чтобы сэкономить топливо?", [
+      ["Nei, servostyringen og bremseforsterkeren virker bare når motoren går, så bilen blir tung å styre og bremse", "Нет, усилитель руля и тормозов работает только при работающем двигателе, и машина становится тяжёлой в управлении и торможении"],
+      ["Ja, både styring og bremser virker som vanlig uten motor, så det er bare en fordel", "Да, руль и тормоза работают как обычно без двигателя, так что это только плюс", "Uten motor mister du servostyring og bremsehjelp, og bilen blir tung å kontrollere.", "Без двигателя пропадают усилитель руля и помощь тормозов, и машина тяжело управляется."],
+      ["Ja, så lenge du ikke bruker bremsene, siden bare gasspedalen avhenger av at motoren går", "Да, пока не тормозишь, ведь от двигателя зависит только газ", "Både styring og bremser får hjelp av motoren. Uten motor blir begge tyngre.", "И руль, и тормоза получают помощь от двигателя. Без него оба тяжелее."],
+      ["Ja, hvis nøkkelen står i og tenningen er på, så virker alle hjelpesystemene som vanlig", "Да, если ключ в замке и зажигание включено, все помощники работают как обычно", "Tenningen alene gir ikke servohjelp. Det er motoren som driver servosystemene.", "Одно зажигание не даёт усиления. Системы усиления приводит в действие двигатель."]
+      ],
+      "Slå aldri av motoren under kjøring: uten motor virker ikke servostyring og bremseforsterker, og bilen blir vanskelig å styre og bremse. Bruk i stedet motorbrems og se langt fram.",
+      "Никогда не глуши двигатель на ходу: без двигателя не работают усилитель руля и тормозов, и машину трудно рулить и тормозить. Вместо этого используй торможение двигателем и смотри далеко вперёд.",
+      "Глушить на ходу нельзя: руль и тормоза станут тяжёлыми."),
+
+    q("151", "Hvilken kjørestil gir normalt lavest forbruk og minst utslipp?",
+      "Какой стиль вождения обычно даёт наименьший расход и выбросы?", [
+      ["Jevn fart, god avstand og å se langt fram, så du unngår hard bremsing og gassing", "Ровная скорость, хорошая дистанция и взгляд вдаль, чтобы избегать резкого торможения и газа"],
+      ["Å akselerere hardt og bremse sent, slik at du raskt kommer opp i riktig fart og holder den", "Резко разгоняться и поздно тормозить, чтобы быстро набрать нужную скорость и держать её", "Hard akselerasjon og hard bremsing bruker mye energi og øker forbruket.", "Резкий разгон и резкое торможение расходуют много энергии и увеличивают расход."],
+      ["Å holde så kort avstand at du følger bilen foran tett, for da blir du dratt med i lesningen", "Ехать вплотную за машиной впереди, чтобы идти в её потоке воздуха", "Kort avstand gir stadig bremsing og gassing og er farlig. Det gir ikke lavere forbruk.", "Малая дистанция вызывает постоянное торможение и газ и опасна. Расход от этого не падает."],
+      ["Å kjøre i lavt gir med høyt turtall, siden motoren da er mest effektiv og har best kontroll", "Ехать на низкой передаче с высокими оборотами: двигатель так эффективнее и лучше контролируется", "Høyt turtall betyr høyere forbruk. Bruk et gir som gir rolig motorgang.", "Высокие обороты — больший расход. Выбирай передачу, при которой двигатель работает спокойно."]
+      ],
+      "Økonomisk kjøring er rolig og forutseende kjøring: jevn fart, god avstand, se langt fram og tilpass farten i god tid. Det sparer drivstoff og penger, og er også tryggere.",
+      "Экономичная езда — спокойная и предусмотрительная: ровная скорость, хорошая дистанция, взгляд вдаль и своевременная корректировка скорости. Это экономит топливо и деньги и безопаснее.",
+      "Плавно и далеко смотреть — и дешевле, и безопаснее."),
+
+    q("152", "Hva skjer i en elbil når du slipper gasspedalen i en nedoverbakke (regenerering)?",
+      "Что происходит в электромобиле, когда ты отпускаешь газ на спуске (рекуперация)?", [
+      ["Motoren virker som generator, lader batteriet litt og bremser samtidig bilen", "Мотор работает как генератор, немного заряжает батарею и одновременно тормозит машину"],
+      ["Batteriet tømmes raskere, fordi bilen må holde igjen mot tyngdekraften hele veien ned", "Батарея разряжается быстрее, потому что машине нужно удерживаться против силы тяжести", "Tvert imot: i nedoverbakke kan energi gjenvinnes og batteriet lades noe.", "Наоборот: на спуске энергия возвращается, и батарея немного заряжается."],
+      ["Ingenting, elbiler har ingen motorbrems og bruker bare vanlige bremser i nedoverbakke", "Ничего, у электромобилей нет торможения мотором, на спуске только обычные тормоза", "Elbiler har ofte regenerativ bremsing som både bremser og lader batteriet.", "У электромобилей часто есть рекуперативное торможение, которое и тормозит, и заряжает батарею."],
+      ["Bilen bruker like mye strøm som på flat veg, men bremser kraftigere av hensyn til sikkerheten", "Машина расходует столько же энергии, как на ровной дороге, но тормозит сильнее ради безопасности", "I nedoverbakke kan bilen gjenvinne energi i stedet for å bruke den.", "На спуске машина может возвращать энергию, а не расходовать её."]
+      ],
+      "Ved regenerering virker elmotoren som en generator når du slipper gasspedalen. Den bremser bilen og gir strøm tilbake til batteriet, særlig nyttig i nedoverbakke.",
+      "При рекуперации электромотор работает как генератор, когда ты отпускаешь педаль газа. Он тормозит машину и возвращает ток в батарею, особенно полезно на спуске.",
+      "Рекуперация: отпустил газ — машина тормозит и подзаряжается."),
+
+    q("153", "Du kjører med mye unødvendig last i bagasjerommet. Hva er virkningen på forbruk og utslipp?",
+      "Ты возишь в багажнике много лишних вещей. Как это влияет на расход и выбросы?", [
+      ["Forbruk og utslipp øker, så det lønner seg å ta ut det du ikke trenger", "Расход и выбросы растут, поэтому лучше выгрузить ненужное"],
+      ["Ingen virkning, for vekten av last i bagasjerommet har ikke noe å si for motoren", "Влияния нет, вес в багажнике не имеет значения для двигателя", "Mer vekt krever mer energi, særlig ved oppstart og i bakker.", "Больший вес требует больше энергии, особенно при разгоне и в подъёмах."],
+      ["Forbruket synker, fordi bilen ligger stabilere på vegen og trenger mindre gass for å holde farten", "Расход падает, так как машина стабильнее на дороге и нужно меньше газа", "Tung last gir høyere energibruk, ikke lavere.", "Тяжёлый груз увеличивает расход энергии, а не снижает."],
+      ["Bare på motorveg i høy fart, men ikke i byen eller på mindre veger med lavere fart", "Только на автомагистрали на высокой скорости, а в городе и на малых дорогах нет", "Ekstra vekt gir mer forbruk i alle slags kjøring, mest ved akselerasjon og i stigninger.", "Лишний вес увеличивает расход при любой езде, больше всего при разгоне и подъёмах."]
+      ],
+      "Unødvendig vekt øker energibehovet og dermed forbruk og utslipp. Ta ut det du ikke trenger, og fjern tak- og lastholdere når de ikke er i bruk.",
+      "Лишний вес увеличивает потребность в энергии, а значит расход топлива и выбросы. Выгрузи ненужное и сними багажные дуги и бокс, когда они не используются.",
+      "Лишний груз — лишний расход."),
+
+    qm("m30", "Hva bidrar normalt til lavere drivstofforbruk? Velg alle riktige.",
+      "Что обычно снижает расход топлива? Выбери все верные.", [
+      ["Riktig lufttrykk i dekkene", "Правильное давление в шинах", true],
+      ["Å ta av takboksen når den ikke er i bruk", "Снять бокс с крыши, когда он не используется", true],
+      ["Jevn fart og å se langt fram, så du unngår hard bremsing", "Ровная скорость и взгляд вдаль, чтобы избегать резкого торможения", true],
+      ["Å la motoren gå på tomgang i ti minutter for å varme den opp før du kjører", "Прогревать двигатель на холостом ходу десять минут перед поездкой", false, "Tomgang bruker drivstoff for ingenting, og trafikkreglene forbyr unødig tomgang ved bebyggelse. Kjør rolig av gårde i stedet.", "Холостой ход тратит топливо впустую, а правила запрещают лишний холостой ход у жилой застройки. Лучше спокойно поехать."]
+      ],
+      "Riktig lufttrykk, fjerning av takboks som ikke brukes og rolig, forutseende kjøring gir lavere forbruk. Unødig tomgang i eller ved bebyggelse er forbudt (trafikkreglene § 16).",
+      "Правильное давление, снятый ненужный бокс и спокойная предусмотрительная езда снижают расход. Лишний холостой ход у жилой застройки запрещён (trafikkreglene § 16).",
+      "Шины, бокс, плавность. Прогрев на холостом — нет."),
+
+    q("154", "Bilen din får motorstopp inne i en lang tunnel. Hva gjør du?",
+      "Двигатель машины заглох внутри длинного тоннеля. Что делаешь?", [
+      ["Stanser i havarilommen hvis mulig, slår på nødblink og bruker nødtelefonen", "Останавливаешься в havarilomme, если возможно, включаешь аварийку и пользуешься аварийным телефоном"],
+      ["Blir sittende i bilen med nødblinken på og venter på at noen skal komme og stanse", "Остаёшься в машине с аварийкой и ждёшь, пока кто-нибудь остановится", "Du bør bruke nødtelefonen slik at Veitrafikksentralen får vite hvor du er, og stanse i havarilommen hvis du kan.", "Лучше воспользоваться аварийным телефоном, чтобы Veitrafikksentralen знал, где ты, и остановиться в havarilomme, если можешь."],
+      ["Stiger ut og går til fots mot tunnelåpningen uten å varsle noen, for å få hjelp så raskt som mulig", "Выходишь и идёшь пешком к выходу, никого не предупредив, чтобы быстрее найти помощь", "Å gå ut i kjørebanen uten varsling er farlig. Slå på nødblink og bruk nødtelefonen først.", "Идти по проезжей части без предупреждения опасно. Сначала включи аварийку и воспользуйся аварийным телефоном."],
+      ["Skrur av alle lysene for å spare batteriet og venter utenfor bilen i selve kjørebanen", "Выключаешь все огни, чтобы сберечь батарею, и ждёшь снаружи на проезжей части", "Uten lys og nødblink blir du usynlig i mørket. Du skal gjøre deg synlig og varsle.", "Без света и аварийки тебя не видно в темноте. Нужно быть заметным и сообщить о проблеме."]
+      ],
+      "Tunnelvettreglene: nødblink – havarilomme – nødtelefon. Stans i havarilommen hvis mulig (ellers så langt inn til siden du kommer), bruk nødblink for å varsle andre, og bruk nødtelefonen slik at Veitrafikksentralen ser hvor du er.",
+      "Правила тоннеля: аварийка — havarilomme — аварийный телефон. Остановись в havarilomme, если возможно (иначе как можно дальше к краю), включи аварийку и позвони с аварийного телефона, чтобы Veitrafikksentralen видел, где ты.",
+      "Тоннель: аварийка, карман, аварийный телефон."),
+
+    q("155", "Hvorfor bør du bruke nødtelefonen i tunnelen i stedet for mobilen når det har skjedd noe?",
+      "Почему при происшествии в тоннеле лучше пользоваться аварийным телефоном, а не мобильным?", [
+      ["Fordi Veitrafikksentralen da får vite hvilken tunnel du er i og hvor i tunnelen du er", "Потому что Veitrafikksentralen тогда узнаёт, в каком тоннеле и где именно ты находишься"],
+      ["Fordi mobiltelefoner ikke virker i norske tunneler i det hele tatt, uansett operatør og dekning", "Потому что мобильные телефоны в норвежских тоннелях вообще не работают", "Mobil kan ofte brukes i tunneler, men en nødtelefon gir presis posisjon til Veitrafikksentralen.", "Мобильный часто работает, но аварийный телефон сообщает Veitrafikksentralen точное место."],
+      ["Fordi samtaler fra mobil til nødnummer må betales, mens nødtelefonen i tunnelen er gratis", "Потому что звонок с мобильного на экстренный номер платный, а аварийный телефон бесплатный", "Dette handler ikke om pris, men om at sentralen får vite hvor du er.", "Дело не в цене, а в том, что центр узнаёт твоё местоположение."],
+      ["Fordi trafikkreglene forbyr alle samtaler på mobil mens bilen står stille inne i en tunnel", "Потому что правила запрещают любые звонки с мобильного, пока машина стоит в тоннеле", "Det finnes ikke et slikt forbud. Nødtelefonen er bare mer presis og enklere for sentralen.", "Такого запрета нет. Аварийный телефон просто точнее и удобнее для центра."]
+      ],
+      "Nødtelefonen i tunnelen forteller Veitrafikksentralen hvilken tunnel du er i og hvor du er. Bruk den i stedet for mobilen når det er mulig.",
+      "Аварийный телефон в тоннеле сообщает Veitrafikksentralen, в каком ты тоннеле и где. По возможности пользуйся им вместо мобильного.",
+      "Аварийный телефон сам передаёт место."),
+
+    q("156", "Du kommer til en tunnel med bom nede eller blinkende rødt lys utenfor. Hva betyr det?",
+      "Ты подъехал к тоннелю: опущен шлагбаум или снаружи мигает красный свет. Что это значит?", [
+      ["Tunnelen er stengt, og du må ikke kjøre inn", "Тоннель закрыт, въезжать нельзя"],
+      ["Det er bare en advarsel om dårlig sikt, så du kan kjøre inn i lav fart og med nærlys", "Это просто предупреждение о плохой видимости, можно въехать на малой скорости с ближним", "Bom og rødt blinkende lys betyr at tunnelen er stengt.", "Шлагбаум и мигающий красный означают, что тоннель закрыт."],
+      ["Tunnelen er åpen, men du må stanse og vente på grønt lys før du kjører videre inn", "Тоннель открыт, но нужно остановиться и ждать зелёного, прежде чем въезжать", "Dette er ikke en vanlig lysregulering. Når tunnelen er stengt, skal du ikke kjøre inn.", "Это не обычная светофорная регулировка. Когда тоннель закрыт, въезжать нельзя."],
+      ["Det varsler bare kø i tunnelen, men du kan kjøre inn og stå i kø på vanlig måte", "Это лишь предупреждает о пробке, можно ехать и стоять в ней", "Det varsler stengt tunnel, og du skal aldri kjøre inn.", "Это означает закрытый тоннель, и въезжать нельзя ни при каких условиях."]
+      ],
+      "Kjør aldri inn i en stengt tunnel. Er bommen nede eller blinker rødt lys utenfor, er tunnelen stengt.",
+      "Никогда не въезжай в закрытый тоннель. Если шлагбаум опущен или снаружи мигает красный свет — тоннель закрыт.",
+      "Шлагбаум или красный мигающий — стоп."),
+
+    q("157", "Du bruker et brannslokkingsapparat i tunnelen. Hva skjer da?",
+      "Ты воспользовался огнетушителем в тоннеле. Что происходит?", [
+      ["Det utløser automatisk en brannalarm hos Veitrafikksentralen", "Автоматически срабатывает пожарная тревога в Veitrafikksentralen"],
+      ["Ingenting skjer automatisk, så du må selv ringe brannvesenet etter at du har slokket", "Автоматически ничего не происходит, поэтому после тушения нужно самому звонить пожарным", "Når du bruker apparatet, går det automatisk en brannalarm til Veitrafikksentralen.", "Когда ты берёшь огнетушитель, в Veitrafikksentralen автоматически идёт пожарная тревога."],
+      ["Tunnelens lys slås av, slik at røyken blir mindre synlig og kan trekke ut gjennom ventilasjonen", "Свет в тоннеле выключается, чтобы дым был менее заметен и выходил через вентиляцию", "Det er ikke slik det fungerer. Det som skjer, er at en alarm går til sentralen.", "Так это не работает. Происходит лишь передача тревоги в центр."],
+      ["Apparatet kan bare brukes av tunnelens driftspersonell, og trafikanter må ikke røre det", "Огнетушитель могут использовать только сотрудники тоннеля, участникам движения нельзя трогать", "Trafikanter kan bruke slokkeutstyret i tunnelen, og bruken varsler sentralen.", "Участники движения могут пользоваться средствами тушения, и это оповещает центр."]
+      ],
+      "Bruker du et brannslokkingsapparat i tunnelen, utløses automatisk en brannalarm hos Veitrafikksentralen, så sentralen vet at det er noe galt.",
+      "Если взять огнетушитель в тоннеле, в Veitrafikksentralen автоматически срабатывает пожарная тревога, и центр знает о проблеме.",
+      "Огнетушитель в тоннеле сам подаёт сигнал тревоги."),
+
+    q("158", "Hva bør du huske på når du kjører inne i en lang tunnel?",
+      "О чём следует помнить, когда едешь по длинному тоннелю?", [
+      ["Holde god avstand til bilen foran, følge trafikkreglene og legge merke til rømningsveier og sikkerhetsutstyr", "Держать хорошую дистанцию, соблюдать правила и замечать пути эвакуации и оборудование безопасности"],
+      ["Holde kortere avstand enn ellers, siden det ikke er sidevind eller glatt føre inne i tunnelen", "Держать дистанцию меньше обычной, ведь в тоннеле нет бокового ветра и гололёда", "Avstanden bør være god i tunnel. Skjer det noe, trenger du tid og plass til å stanse.", "Дистанция в тоннеле должна быть хорошей. Если что-то случится, нужны время и место, чтобы остановиться."],
+      ["Kjøre noen km/t fortere enn skiltet, fordi tunnelen er opplyst og har bedre oversikt enn vanlig veg", "Ехать на несколько км/ч быстрее, чем указано, так как тоннель освещён и обзор лучше", "Fartsgrensen i tunnelen gjelder som ellers. Du må ikke kjøre fortere enn skiltet.", "Ограничение скорости в тоннеле действует как обычно. Превышать нельзя."],
+      ["Bruke nødblink hele tiden mens du kjører, slik at de bak deg ser at du er i tunnel", "Ехать всё время с аварийкой, чтобы задние видели, что ты в тоннеле", "Nødblink brukes ved fare og stans, ikke under vanlig kjøring i tunnel.", "Аварийка включается при опасности и остановке, а не при обычной езде в тоннеле."]
+      ],
+      "Vegvesenets råd: legg merke til sikkerhetsutstyr og rømningsveier, følg trafikkreglene og hold god avstand til kjøretøyet foran. Tunge kjøretøy kan gi høyt lufttrykk når de passerer.",
+      "Совет Vegvesen: замечай оборудование безопасности и пути эвакуации, соблюдай правила и держи хорошую дистанцию до машины впереди. Тяжёлые машины при проезде могут создавать сильное давление воздуха.",
+      "В тоннеле: дистанция, правила, запомни выходы."),
+
+    q("159", "Du ser tett røyk foran deg i tunnelen, og trafikken står stille. Hva er viktigst å gjøre?",
+      "Ты видишь впереди густой дым в тоннеле, движение стоит. Что важнее всего?", [
+      ["Å evakuere og ikke vente på hjelp, om nødvendig til fots, og varsle fra en nødtelefon", "Эвакуироваться и не ждать помощи, при необходимости пешком, и сообщить с аварийного телефона"],
+      ["Å bli i bilen med vinduene lukket og vente på at brannvesenet skal komme og hente deg ut", "Остаться в машине с закрытыми окнами и ждать пожарных", "Røyk er farlig. Det viktigste er å evakuere raskt.", "Дым опасен. Самое важное — быстро эвакуироваться."],
+      ["Å snu bilen og kjøre tilbake mot trafikken så fort som mulig for å komme seg ut", "Развернуться и ехать назад против движения как можно скорее", "Å snu og kjøre mot trafikken er farlig. Forlat bilen og gå til nærmeste rømningsvei.", "Разворот и движение против потока опасны. Выйди из машины и иди к ближайшему эвакуационному выходу."],
+      ["Å rygge ut av tunnelen med nødblink på, selv om det står kjøretøy bak deg", "Давать задний ход к выходу с аварийкой, даже если сзади стоят машины", "Det er ikke trygt å rygge i en tunnel med trafikk. Evakuer heller.", "Ехать задним ходом в тоннеле с движением небезопасно. Лучше эвакуироваться."]
+      ],
+      "Ved brann og røyk i tunnel er det viktigste å evakuere. Kom deg raskt ut og ikke vent på hjelp. Kan du ikke kjøre ut, la bilen stå til siden med nødblink og gå ut til fots.",
+      "При пожаре и дыме в тоннеле главное — эвакуироваться. Выбирайся быстро и не жди помощи. Если не можешь выехать, оставь машину сбоку с аварийкой и иди пешком.",
+      "Дым в тоннеле — выходи, не жди."),
+
+    qm("m31", "Hvilke tre ting inngår i Vegvesenets tunnelvettregler? Velg alle riktige.",
+      "Какие три действия входят в правила тоннеля от Vegvesen? Выбери все верные.", [
+      ["Nødblink", "Аварийная сигнализация", true],
+      ["Havarilomme", "Havarilomme (аварийный карман)", true],
+      ["Nødtelefon", "Аварийный телефон", true],
+      ["Å øke farten for å komme fortere ut av tunnelen", "Увеличить скорость, чтобы быстрее выехать из тоннеля", false, "Å kjøre fortere gjør det farligere. Reglene handler om å varsle og stanse trygt.", "Ехать быстрее опаснее. Правила — о том, чтобы предупредить и безопасно остановиться."]
+      ],
+      "Tunnelvettreglene: nødblink, havarilomme og nødtelefon. Varsle med nødblink, stans i havarilommen hvis mulig og bruk nødtelefonen i stedet for mobilen.",
+      "Правила тоннеля: аварийка, havarilomme, аварийный телефон. Предупреди аварийкой, остановись в havarilomme, если возможно, и пользуйся аварийным телефоном вместо мобильного.",
+      "Три слова: блинк, карман, телефон."),
+
+    q("160", "Gjelder trafikkreglene for en rytter på vegen?",
+      "Распространяются ли правила дорожного движения на всадника на дороге?", [
+      ["Ja, reglene om trafikk med kjøretøy gjelder så langt de passer også for rytteren", "Да, правила для транспортных средств применяются, насколько подходят, и к всаднику"],
+      ["Nei, ryttere er unntatt fra trafikkreglene og kan ri der de vil, fordi hesten er et dyr", "Нет, всадники освобождены от правил и могут ехать где хотят, ведь лошадь — животное", "Rytteren er trafikant og må følge reglene så langt de passer (trafikkreglene § 2).", "Всадник — участник движения и должен соблюдать правила, насколько они подходят (trafikkreglene § 2)."],
+      ["Bare på riksveger og store veger, mens ryttere er fritatt på små veger og landeveger", "Только на крупных дорогах, а на малых и сельских всадники свободны", "Trafikkreglene gjelder på veg uavhengig av størrelse.", "Правила действуют на дороге независимо от её размера."],
+      ["Bare hvis rytteren er under 18 år, mens voksne ryttere selv avgjør hvordan de ferdes", "Только если всаднику меньше 18, а взрослые сами решают, как ехать", "Alder spiller ingen rolle. Alle ryttere må følge reglene så langt de passer.", "Возраст не важен. Все всадники должны соблюдать правила, насколько они подходят."]
+      ],
+      "Trafikkreglene § 2 nr 2: reglene om trafikk med kjøretøy gjelder så langt de passer også for rytter og for den som fører ride-, laste- eller trekkdyr eller fører eller driver husdyr.",
+      "Trafikkreglene § 2 nr 2: правила для транспортных средств применяются, насколько подходят, также к всаднику и к тому, кто ведёт верховых, вьючных, упряжных животных или перегоняет домашний скот.",
+      "Всадник — тоже участник движения."),
+
+    q("161", "Du møter en rytter på hest på en smal veg. Hva er lurest?",
+      "Ты встречаешь всадника на узкой дороге. Что разумнее всего?", [
+      ["Redusere farten, gi god plass og unngå horn og høy gass", "Снизить скорость, оставить много места и не сигналить и не газовать"],
+      ["Tute én gang slik at hesten og rytteren vet at du kommer, og så kjøre forbi i vanlig fart", "Один раз посигналить, чтобы лошадь и всадник знали, что ты едешь, и проехать с обычной скоростью", "Horn og høy fart kan skremme hesten. Unødig lydsignal er også forbudt (trafikkreglene § 14).", "Сигнал и высокая скорость могут испугать лошадь. Лишний звуковой сигнал также запрещён (trafikkreglene § 14)."],
+      ["Stanse rett foran hesten, slik at rytteren er nødt til å stanse og du kan passere i ro og mak", "Остановиться прямо перед лошадью, чтобы всадник встал, и спокойно проехать", "Det kan skape fare. Senk farten og pass forsiktig, la rytteren og hesten få rom.", "Это может создать опасность. Снизь скорость, проезжай осторожно, дай всаднику и лошади пространство."],
+      ["Kjøre forbi så fort som mulig for å bli ferdig raskt, siden hester er vant til trafikk", "Проехать как можно быстрее, ведь лошади привыкли к движению", "Hester kan bli urolige selv om de er vant til trafikk. Rolig fart gir minst fare.", "Лошади могут занервничать, даже если привыкли к движению. Спокойная скорость безопаснее всего."]
+      ],
+      "Hester kan bli skremt av høy fart, lyd og motorbråk. Senk farten, gi god plass og unngå horn og høy gass. Unødig bruk av lydsignal er forbudt.",
+      "Лошадей могут испугать высокая скорость, звук и рёв мотора. Снизь скорость, оставь много места, не сигналь и не газуй. Лишний звуковой сигнал запрещён.",
+      "Лошадь: тихо, медленно, много места."),
+
+    q("162", "Du kjører 80 km/t og ser to sekunder ned på mobilen. Omtrent hvor langt kjører du da uten å se vegen?",
+      "Ты едешь 80 км/ч и две секунды смотришь в телефон. Примерно какое расстояние проезжаешь, не глядя на дорогу?", [
+      ["Rundt 45 meter", "Около 45 метров"],
+      ["Rundt 10 meter", "Около 10 метров", "80 km/t er over 22 meter i sekundet, så to sekunder blir omtrent 45 meter.", "80 км/ч — это больше 22 метров в секунду, значит за две секунды около 45 метров."],
+      ["Rundt 25 meter", "Около 25 метров", "Det er avstanden på ett sekund, ikke to. To sekunder er omtrent 45 meter.", "Это расстояние за одну секунду, а не за две. За две секунды около 45 метров."],
+      ["Rundt 90 meter", "Около 90 метров", "Det blir for mye. 80 km/t er omtrent 22 meter i sekundet, så to sekunder er rundt 45 meter.", "Это слишком много. 80 км/ч — около 22 метров в секунду, значит за две секунды около 45 метров."]
+      ],
+      "80 km/t tilsvarer omtrent 22 meter i sekundet. På to sekunder kjører du rundt 45 meter uten å se vegen. Uoppmerksomhet og mobilbruk er blant de farligste distraksjonene.",
+      "80 км/ч — это примерно 22 метра в секунду. За две секунды ты проезжаешь около 45 метров, не глядя на дорогу. Невнимательность и телефон — одни из самых опасных отвлекающих факторов.",
+      "Скорость км/ч ÷ 3,6 = метры в секунду."),
+
+    q("163", "Hva skjer med synsfeltet ditt når farten øker?",
+      "Что происходит с полем зрения, когда скорость растёт?", [
+      ["Det blir smalere (tunnelsyn), så du ser mindre til sidene", "Оно сужается («туннельное зрение»), и ты меньше видишь по сторонам"],
+      ["Det blir bredere, fordi øynene tar inn mer lys og informasjon når alt skjer raskere", "Оно расширяется, потому что глаза принимают больше света и информации, когда всё происходит быстрее", "Tvert imot: jo fortere du kjører, desto smalere blir synsfeltet.", "Наоборот: чем быстрее едешь, тем уже поле зрения."],
+      ["Det endrer seg ikke, men reaksjonstiden blir kortere når du kjører fort og er mer våken", "Не меняется, но время реакции становится короче, потому что ты более собран", "Synsfeltet blir smalere, og reaksjonslengden blir lengre med økende fart.", "Поле зрения сужается, а путь реакции увеличивается с ростом скорости."],
+      ["Det påvirkes bare i mørket, aldri i dagslys, siden øynene trenger lys for å se bredt", "Меняется только в темноте, но не днём, так как глазам нужен свет", "Synsfeltet krymper med farten både dag og natt.", "Поле зрения сужается со скоростью и днём, и ночью."]
+      ],
+      "Når farten øker, blir synsfeltet smalere. Du ser mindre til sidene (tunnelsyn), og det blir vanskeligere å oppdage fotgjengere og kjøretøy som kommer fra siden.",
+      "С ростом скорости поле зрения сужается. Ты хуже видишь по сторонам («туннельное зрение»), и труднее заметить пешеходов и машины сбоку.",
+      "Быстрее едешь — уже видишь по сторонам."),
+
+    q("164", "Reaksjonstiden din er omtrent ett sekund. Hvor langt kjører du i løpet av dette sekundet i 90 km/t?",
+      "Твоё время реакции около одной секунды. Сколько метров ты проезжаешь за эту секунду при 90 км/ч?", [
+      ["25 meter", "25 метров"],
+      ["9 meter", "9 метров", "90 km/t er 25 meter i sekundet. Reaksjonslengden er derfor 25 meter.", "90 км/ч — это 25 метров в секунду. Значит, путь реакции 25 метров."],
+      ["50 meter", "50 метров", "50 meter er for mye for ett sekund. 90 km/t gir 25 meter.", "50 метров слишком много для одной секунды. 90 км/ч дают 25 метров."],
+      ["90 meter", "90 метров", "Tallet 90 er km/t, ikke meter. Del på 3,6 for å få meter per sekund, det blir 25.", "90 — это км/ч, а не метры. Раздели на 3,6, чтобы получить метры в секунду: получится 25."]
+      ],
+      "Del farten i km/t på 3,6 for å få meter per sekund. 90 : 3,6 = 25, så med ett sekunds reaksjonstid kjører du 25 meter før du begynner å bremse.",
+      "Раздели скорость в км/ч на 3,6, чтобы получить метры в секунду. 90 : 3,6 = 25, значит за секунду реакции ты проезжаешь 25 метров до начала торможения.",
+      "км/ч ÷ 3,6 = м/с."),
+
+    q("165", "Bilen din har kjørefeltassistent som styrer litt inn i feltet. Hvem har ansvaret for kjøringen?",
+      "В твоей машине есть ассистент полосы, который слегка подруливает. Кто отвечает за вождение?", [
+      ["Du som fører, systemet er bare en hjelp og kan svikte", "Ты как водитель, система лишь помощник и может не сработать"],
+      ["Bilen, så lenge systemet er slått på, siden den da styrer og holder deg i feltet", "Машина, пока система включена, ведь она рулит и удерживает в полосе", "Førerstøtte fritar ikke føreren fra ansvaret. Du skal fortsatt ferdes aktpågivende.", "Системы помощи не снимают ответственность с водителя. Ты по-прежнему обязан быть внимательным."],
+      ["Produsenten av bilen, fordi det er deres programvare som styrer og tar avgjørelsene", "Производитель машины, потому что решения принимает его программа", "Det er føreren som er ansvarlig for trafikksikker kjøring, uansett hvilke systemer bilen har.", "За безопасное вождение отвечает водитель, какие бы системы ни были в машине."],
+      ["Ingen, for ansvaret overføres til systemet så fort du aktiverer det og slipper rattet", "Никто, ответственность переходит к системе, как только ты включил её и отпустил руль", "Du kan aldri overføre ansvaret til et hjelpesystem.", "Передать ответственность системе помощи нельзя."]
+      ],
+      "Førerstøttesystemer som kjørefeltassistent er hjelpemidler. Føreren har hele tiden ansvaret og skal ferdes hensynsfullt og aktpågivende (vegtrafikkloven § 3). Systemene kan svikte.",
+      "Системы помощи, например ассистент полосы, — лишь подспорье. Ответственность всегда на водителе, он должен ехать внимательно и с учётом других (vegtrafikkloven § 3). Системы могут отказать.",
+      "Помощник не заменяет водителя."),
+
+    q("166", "Bilen har adaptiv cruisekontroll, som holder avstand til bilen foran. Hva er riktig?",
+      "У машины адаптивный круиз-контроль, который держит дистанцию до машины впереди. Что верно?", [
+      ["Du må følge med og være klar til å bremse selv, for systemet har begrensninger", "Нужно следить и быть готовым тормозить самому, так как у системы есть ограничения"],
+      ["Du kan slippe oppmerksomheten, siden systemet alltid bremser i tide uansett føre og sikt", "Можно расслабиться, система всегда вовремя затормозит при любых условиях", "Systemet kan svikte i for eksempel snø, tåke eller ved plutselige hindringer. Du har ansvaret.", "Система может отказать, например, в снег, туман или при внезапных препятствиях. Ответственность на тебе."],
+      ["Du kan se på mobilen en liten stund, så lenge bilen ligger i samme fil og holder avstanden", "Можно ненадолго смотреть в телефон, пока машина держит полосу и дистанцию", "Mobilbruk under kjøring er forbudt, og du må følge med på trafikken hele tiden.", "Пользоваться телефоном за рулём запрещено, и ты должен постоянно следить за движением."],
+      ["Du trenger ikke lenger holde avstand selv, for loven gjelder bare bilen og ikke føreren", "Тебе больше не нужно самому держать дистанцию: закон относится к машине, а не водителю", "Kravet om å holde forsvarlig avstand gjelder deg som fører, også med cruisekontroll.", "Требование держать безопасную дистанцию относится к тебе как водителю, и с круиз-контролем тоже."]
+      ],
+      "Adaptiv cruisekontroll er en hjelp, ikke en erstatning for føreren. Du må følge med på trafikken og være klar til å gripe inn, for systemet har begrensninger.",
+      "Адаптивный круиз-контроль — помощь, а не замена водителя. Ты должен следить за движением и быть готов вмешаться, так как у системы есть ограничения.",
+      "Круиз-контроль не отменяет внимание."),
+
+    q("167", "Hvorfor kan automatisk nødbrems og kjørefeltassistent svikte om vinteren?",
+      "Почему автоматическое экстренное торможение и ассистент полосы могут отказать зимой?", [
+      ["Sensorer og kameraer kan bli dekket av snø, is eller skitt", "Датчики и камеры могут быть закрыты снегом, льдом или грязью"],
+      ["Systemene er bare laget for sommerføre, og slås av automatisk når det er kaldere enn null grader", "Системы рассчитаны только на лето и автоматически отключаются при температуре ниже нуля", "Systemene er ikke bare for sommer, men sensorene kan bli blokkert av snø, is og skitt.", "Системы не только летние, но датчики могут блокироваться снегом, льдом и грязью."],
+      ["Fordi vinterdekk forstyrrer sensorene, slik at systemene aldri kan virke på vinterdekk", "Потому что зимние шины мешают датчикам, и системы не могут работать на них", "Vinterdekk påvirker ikke sensorene. Det er snø, is og skitt på sensorene som skaper problemer.", "Зимние шины на датчики не влияют. Проблему создают снег, лёд и грязь на датчиках."],
+      ["Fordi veilys og dagslys er kortere om vinteren, så systemene bare virker om dagen", "Потому что зимой меньше света, а системы работают только днём", "Systemene virker også i mørket, men rene sensorer og kameraer er viktig.", "Системы работают и в темноте, но важно, чтобы датчики и камеры были чистыми."]
+      ],
+      "Førerstøttesystemer bruker sensorer og kameraer som kan bli dekket av snø, is eller skitt. Hold dem rene, og ikke stol blindt på systemene.",
+      "Системы помощи используют датчики и камеры, которые могут закрыться снегом, льдом или грязью. Содержи их в чистоте и не полагайся на системы слепо.",
+      "Зимой чисти датчики и камеры."),
+
+    q("168", "Hva gjør antiskrenssystemet (ESP, stabilitetskontroll) i en bil?",
+      "Что делает система стабилизации (ESP) в автомобиле?", [
+      ["Bremser enkelthjul og reduserer motorkraften for å hindre at bilen skrenser", "Притормаживает отдельные колёса и уменьшает мощность двигателя, чтобы машину не занесло"],
+      ["Hindrer at hjulene låser seg ved hard bremsing, slik at du kan styre mens du bremser", "Не даёт колёсам блокироваться при резком торможении, чтобы можно было рулить", "Det er ABS. Stabilitetskontrollen hjelper derimot mot skrens.", "Это ABS. Система стабилизации помогает против заноса."],
+      ["Holder automatisk avstanden til bilen foran og bremser hvis den foran bremser", "Автоматически держит дистанцию до машины впереди и тормозит, если та тормозит", "Det er adaptiv cruisekontroll. Stabilitetskontroll handler om å holde bilen på kurs i skrens.", "Это адаптивный круиз-контроль. Система стабилизации помогает удерживать курс при заносе."],
+      ["Varsler når du forlater kjørefeltet uten å bruke blinklys, så du får tid til å rette opp", "Предупреждает, когда ты покидаешь полосу без поворотника, чтобы успеть исправиться", "Det er kjørefeltvarsler. Stabilitetskontroll griper inn mot skrens.", "Это предупреждение о выходе из полосы. Система стабилизации вмешивается при заносе."]
+      ],
+      "ESP (stabilitetskontroll) registrerer at bilen er i ferd med å skrense og bremser enkelthjul og/eller reduserer motorkraften slik at du beholder kontrollen. Den fritar ikke føreren fra å tilpasse farten.",
+      "ESP (система стабилизации) замечает, что машину заносит, и притормаживает отдельные колёса и/или уменьшает мощность двигателя, чтобы сохранить управляемость. Она не освобождает водителя от выбора безопасной скорости.",
+      "ABS — не блокирует колёса. ESP — против заноса.")
 
 
   ];
