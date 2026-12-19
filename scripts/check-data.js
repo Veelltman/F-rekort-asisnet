@@ -13,6 +13,7 @@ vm.createContext(ctx);
 const files = [
   "js/icons/signs-svg.js",
   "js/scene-kit.js",
+  "js/data/signs-i18n.js",
   "js/data/signs-catalog.js",
   "js/data/signs.js",
   "js/data/situational.js",

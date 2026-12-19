@@ -15,8 +15,21 @@
     underskilt: { no: "Underskilt", ru: "Дополнительная табличка", tip_no: "Underskilt er små rektangulære tavler under hovedskiltet og gjelder aldri alene.", tip: "Табличка снизу уточняет основной знак: для кого, когда, на каком расстоянии. Без основного знака она ничего не значит." }
   };
 
+  /* Тексты на русском хранятся как есть, а читаются через переводчик (украинский/английский — js/data/signs-i18n.js) */
+  const TR = s => (window.SIGN_TR ? window.SIGN_TR.t(s) : s);
+  Object.keys(CATS).forEach(k => {
+    const c = CATS[k], ru = c.ru, tip = c.tip;
+    Object.defineProperty(c, "ru", { get: () => TR(ru), enumerable: true });
+    Object.defineProperty(c, "tip", { get: () => TR(tip), enumerable: true });
+  });
+
   function e(file, cat, no, ru, expl_no, expl_ru, tip_ru, group) {
-    return { file, cat, no, ru, expl_no, expl_ru, tip_ru: tip_ru || CATS[cat].tip, group: group || no };
+    return {
+      file, cat, no, expl_no, group: group || no,
+      get ru() { return TR(ru); },
+      get expl_ru() { return TR(expl_ru); },
+      get tip_ru() { return tip_ru ? TR(tip_ru) : CATS[cat].tip; }
+    };
   }
 
   const LIST = [

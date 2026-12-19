@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   const { CATS, LIST } = window.SIGN_CATALOG;
+  const SIGN_TR = window.SIGN_TR;
 
   function img(entry) {
     return `<img class="sign-img" src="img/signs/${entry.file}" alt="${entry.no}" loading="lazy">`;
@@ -84,11 +85,11 @@
       return {
         id: base.id, topic: "signs",
         prompt_no: "Hva betyr dette skiltet?",
-        prompt_ru: "Что означает этот знак?",
+        prompt_ru: SIGN_TR.f("m_prompt"),
         image: img(entry),
         options: [entry, ...d].map((x, i) => ({ text_no: x.no, text_ru: x.ru, correct: i === 0,
           why_no: i === 0 ? null : `«${x.no}» er et annet skilt (${CATS[x.cat].no.toLowerCase()}): ${x.expl_no}`,
-          why_ru: i === 0 ? null : `«${x.ru}» — это другой знак (${CATS[x.cat].ru.toLowerCase()}): ${x.expl_ru}` })),
+          why_ru: i === 0 ? null : SIGN_TR.f("m_why", { n: x.ru, c: CATS[x.cat].ru.toLowerCase(), e: x.expl_ru }) })),
         explanation_no: entry.expl_no,
         explanation_ru: entry.expl_ru,
         tip_ru: entry.tip_ru
@@ -109,12 +110,12 @@
       return {
         id: base.id, topic: "signs",
         prompt_no: `Hvilket skilt betyr «${entry.no}»?`,
-        prompt_ru: `Какой знак означает «${entry.ru}»?`,
+        prompt_ru: SIGN_TR.f("p_prompt", { n: entry.ru }),
         image: null,
         imageOptions: true,
         options: [entry, ...d].map((x, i) => ({ text_no: x.no, text_ru: x.ru, image: img(x), correct: i === 0,
           why_no: i === 0 ? null : `Skiltet du valgte betyr «${x.no}»: ${x.expl_no}`,
-          why_ru: i === 0 ? null : `Выбранный знак означает «${x.ru}»: ${x.expl_ru}` })),
+          why_ru: i === 0 ? null : SIGN_TR.f("p_why", { n: x.ru, e: x.expl_ru }) })),
         explanation_no: entry.expl_no,
         explanation_ru: entry.expl_ru,
         tip_ru: entry.tip_ru
@@ -134,31 +135,28 @@
        это серия 300 = forbudsskilt. На экзамене спрашивают именно официальную категорию. */
     const opphev = entry.cat === "forbud" && /^Slutt på|sone/i.test(entry.no);
     const noteNo = opphev ? " Merk: soneskilt og «slutt på»-skilt er rektangulære og ligner opplysningsskilt, men i skiltforskriften hører de til forbudsskiltene (300-serien)." : "";
-    const noteRu = opphev ? " Важно: зональные знаки и знаки «slutt på …» прямоугольные и похожи на информационные, но по Skiltforskriften относятся к запрещающим (серия 300)." : "";
     /* Forkjørskryss (210) — треугольный, но серия 200 */
     const forkj = entry.no === "Forkjørskryss";
     const fNo = forkj ? " Merk: skilt 210 er trekantet som et fareskilt, men hører til vikeplikt- og forkjørsskiltene (200-serien)." : "";
-    const fRu = forkj ? " Важно: знак 210 треугольный, как предупреждающий, но относится к знакам приоритета (серия 200)." : "";
     base.fresh = () => {
       const keys = shuffle(Object.keys(CATS).filter(k => k !== entry.cat)).slice(0, 3);
       const opts = [entry.cat, ...keys];
       return {
         id: base.id, topic: "signs",
         prompt_no: "Hva slags skilt er dette?",
-        prompt_ru: "К какому типу относится этот знак?",
+        prompt_ru: SIGN_TR.f("c_prompt"),
         image: img(entry),
         options: opts.map((k, i) => ({ text_no: CATS[k].no, text_ru: CATS[k].ru, correct: i === 0,
           why_no: i === 0 ? null : (opphev && k === "opplysning"
             ? "Skiltet er rektangulært og ligner et opplysningsskilt, men soneskilt og «slutt på»-skilt er formelt forbudsskilt (300-serien i skiltforskriften)."
             : forkj && k === "fare" ? "Skiltet er trekantet som et fareskilt, men 210 «Forkjørskryss» står i skiltforskriftens kapittel om vikeplikt- og forkjørsskilt (200-serien)."
             : `${CATS[k].no} ser annerledes ut. ${CATS[k].tip_no || ""}`.trim()),
-          why_ru: i === 0 ? null : (opphev && k === "opplysning"
-            ? "Знак прямоугольный и похож на информационный, но зональные знаки и «slutt på …» формально относятся к запрещающим (серия 300 в Skiltforskriften). На экзамене отвечай «Forbudsskilt»."
-            : forkj && k === "fare" ? "Знак треугольный, как предупреждающий, но 210 «Forkjørskryss» стоит в главе Skiltforskriften о знаках приоритета (серия 200)."
-            : `${CATS[k].ru} выглядит иначе. ${CATS[k].tip}`) })),
+          why_ru: i === 0 ? null : (opphev && k === "opplysning" ? SIGN_TR.f("c_opphev_why")
+            : forkj && k === "fare" ? SIGN_TR.f("c_forkj_why")
+            : SIGN_TR.f("c_why", { c: CATS[k].ru, cl: CATS[k].ru.toLowerCase(), t: CATS[k].tip })) })),
         explanation_no: `${entry.no} er et ${CATS[entry.cat].no.toLowerCase()}. ${entry.expl_no}${noteNo}${fNo}`,
-        explanation_ru: `«${entry.ru}» — ${CATS[entry.cat].ru.toLowerCase()}. ${entry.expl_ru}${noteRu}${fRu}`,
-        tip_ru: opphev ? "Правило простое: серия 300 (запреты, зоны запретов и их отмена) = Forbudsskilt. Синий прямоугольник с реальной информацией о дороге = Opplysningsskilt." : CATS[entry.cat].tip
+        explanation_ru: SIGN_TR.f("c_expl", { n: entry.ru, c: CATS[entry.cat].ru.toLowerCase(), e: entry.expl_ru, x: (opphev ? SIGN_TR.f("c_opphev_note") : "") + (forkj ? SIGN_TR.f("c_forkj_note") : "") }),
+        tip_ru: opphev ? SIGN_TR.f("c_opphev_tip") : CATS[entry.cat].tip
       };
     };
     return base;
@@ -173,12 +171,19 @@
 
   /* Разметка: статические вопросы без картинок */
   function q(id, prompt_no, prompt_ru, opts, explanation_no, explanation_ru, tip_ru) {
-    return {
+    const raw = {
       id: "signs-" + id, topic: "signs", kind: "marking",
       prompt_no, prompt_ru, image: null,
       options: opts.map((o, i) => ({ text_no: o[0], text_ru: o[1], correct: i === 0, why_no: o[2] || null, why_ru: o[3] || null })),
       explanation_no, explanation_ru, tip_ru
     };
+    /* русские тексты переводятся при показе (украинский/английский) */
+    const T = s => (s ? SIGN_TR.t(s) : s);
+    raw.fresh = () => Object.assign({}, raw, {
+      prompt_ru: T(raw.prompt_ru), explanation_ru: T(raw.explanation_ru), tip_ru: T(raw.tip_ru),
+      options: raw.options.map(o => Object.assign({}, o, { text_ru: T(o.text_ru), why_ru: T(o.why_ru) }))
+    });
+    return raw;
   }
 
   const marking = [

@@ -3,7 +3,7 @@
    - Таблица круга друзей.
    - Прокси к Claude API для «Учителя», доступный только владельцу (первому зарегистрированному)
      и именам из списка разрешённых.
-   Секреты: INVITE_CODE, ANTHROPIC_API_KEY. Переменная: ALLOWED_ORIGIN (необязательно). KV: USERS. */
+   Секреты: INVITE_CODE. Переменная: ALLOWED_ORIGIN (необязательно). KV: USERS. */
 
 const enc = new TextEncoder();
 
@@ -64,12 +64,6 @@ async function clearFails(env, name) {
 /* Защита кода приглашения: 10 неверных кодов с одного адреса за 15 минут, потом 429 */
 const MAX_INVITE_FAILS = 10;
 function inviteFailKey(ip) { return "invfail:" + ip; }
-async function isTeacherAllowed(env, user) {
-  const owner = await env.USERS.get("meta:owner");
-  if (owner && owner.toLowerCase() === user.name.toLowerCase()) return true;
-  const list = (await env.USERS.get("meta:teacher_allowed")) || "";
-  return list.split(",").map(s => s.trim().toLowerCase()).filter(Boolean).includes(user.name.toLowerCase());
-}
 
 /* Дата по норвежскому времени (пользователи в Норвегии): YYYY-MM-DD */
 const OSLO_FMT = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo", year: "numeric", month: "2-digit", day: "2-digit" });
@@ -112,7 +106,7 @@ export default {
       "access-control-allow-origin": env.ALLOWED_ORIGIN || "*",
       "vary": "Origin",
       "access-control-allow-methods": "GET, POST, PUT, OPTIONS",
-      "access-control-allow-headers": "content-type, authorization, anthropic-version, anthropic-beta"
+      "access-control-allow-headers": "content-type, authorization"
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(request.url);
@@ -142,7 +136,7 @@ export default {
         if (!(await env.USERS.get("meta:owner"))) await env.USERS.put("meta:owner", name);
         const token = randomHex(24);
         await putToken(env, token, name);
-        return json({ token, name, teacher: await isTeacherAllowed(env, user) }, 200, cors);
+        return json({ token, name }, 200, cors);
       }
 
       /* ---------- Вход ---------- */
@@ -163,7 +157,7 @@ export default {
         if (failsIp) await env.USERS.delete(failKeyIp(name, ip));
         const token = randomHex(24);
         await putToken(env, token, user.name);
-        return json({ token, name: user.name, teacher: await isTeacherAllowed(env, user) }, 200, cors);
+        return json({ token, name: user.name }, 200, cors);
       }
 
       const user = await auth(request, env);
@@ -178,7 +172,7 @@ export default {
 
       /* ---------- Прогресс ---------- */
       if (path === "/api/state" && request.method === "GET") {
-        return json({ name: user.name, state: user.state || {}, updatedAt: user.updatedAt, teacher: await isTeacherAllowed(env, user) }, 200, cors);
+        return json({ name: user.name, state: user.state || {}, updatedAt: user.updatedAt }, 200, cors);
       }
       if (path === "/api/state" && request.method === "PUT") {
         const text = await request.text();
@@ -205,25 +199,6 @@ export default {
         return json({ me: user.name, owner: await env.USERS.get("meta:owner"), rows }, 200, cors);
       }
 
-      /* ---------- Учитель (только владелец и разрешённые) ---------- */
-      if (path === "/api/teacher" && request.method === "POST") {
-        if (!(await isTeacherAllowed(env, user))) return err("Учитель доступен только владельцу сайта", 403, cors);
-        if (!env.ANTHROPIC_API_KEY) return err("На сервере не задан ключ API", 500, cors);
-        const upstream = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-            "x-api-key": env.ANTHROPIC_API_KEY,
-            "anthropic-version": request.headers.get("anthropic-version") || "2023-06-01",
-            "anthropic-beta": request.headers.get("anthropic-beta") || ""
-          },
-          body: await request.text()
-        });
-        const headers = new Headers(cors);
-        headers.set("content-type", upstream.headers.get("content-type") || "application/json");
-        return new Response(upstream.body, { status: upstream.status, headers });
-      }
-
       /* ---------- Владелец: новый PIN для друга, который забыл свой ----------
          Старый PIN не восстановить (хранится только хэш), поэтому владелец задаёт новый.
          Прогресс и updatedAt не трогаем — синхронизация не сбивается. */
@@ -242,15 +217,6 @@ export default {
         await putUser(env, target);
         await clearFails(env, target.name);
         return json({ ok: true, name: target.name }, 200, cors);
-      }
-
-      /* ---------- Владелец: список допущенных к учителю ---------- */
-      if (path === "/api/teacher-allowed" && request.method === "PUT") {
-        const owner = await env.USERS.get("meta:owner");
-        if (!owner || owner.toLowerCase() !== user.name.toLowerCase()) return err("Только владелец", 403, cors);
-        const body = await request.json();
-        await env.USERS.put("meta:teacher_allowed", (body.names || []).map(normName).join(","));
-        return json({ ok: true }, 200, cors);
       }
 
       return err("Not found", 404, cors);

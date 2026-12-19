@@ -686,28 +686,6 @@ main {
 .settings summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; }
 .settings[open] summary { margin-bottom: 8px; }
 
-/* Учитель (выключен, но разметка остаётся) */
-.situation .big { font-size: 1.1rem; font-weight: 500; }
-.situation .question { margin-top: 10px; }
-.hints { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
-.hint { font-size: 0.82rem; background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
-.grade { border-left: 4px solid; margin-top: 14px; }
-.grade-ok { border-color: var(--ok); }
-.grade-mid { border-color: var(--warn); }
-.grade-fail { border-color: var(--danger); }
-.grade-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-.grade-verdict { font-weight: 700; font-size: 1.1rem; }
-.grade-score { color: var(--ink-2); }
-.grade h4 { margin: 14px 0 4px; font-size: 0.85rem; color: var(--ink-3); font-weight: 600; }
-.corrections { padding-left: 18px; margin: 4px 0; }
-.bank-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
-.chat-log { max-height: 60vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-.msg { padding: 10px 14px; border-radius: var(--r-md); max-width: 92%; }
-.msg-user { align-self: flex-end; background: var(--brand); color: #fff; }
-.msg-assistant { align-self: flex-start; background: var(--surface-2); }
-.chat-input { display: flex; gap: 10px; align-items: flex-end; }
-.chat-input textarea { flex: 1; padding: 10px 12px; resize: vertical; }
-
 /* ---------- Ошибки ---------- */
 .mistake-topic { padding: 0; overflow: hidden; }
 .mistake-topic-head { display: flex; align-items: center; gap: 14px; padding: 16px; }

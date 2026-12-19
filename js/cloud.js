@@ -1,4 +1,4 @@
-/* Облако: вход по имени и PIN, синхронизация прогресса, круг друзей, доступ к учителю.
+/* Облако: вход по имени и PIN, синхронизация прогресса, круг друзей, круг друзей.
    Если CLOUD_URL пустой, сайт работает как раньше, только с локальными профилями.
 
    Синхронизация без потерь:
@@ -81,12 +81,11 @@
   const enabled = !!CLOUD_URL;
   function isLoggedIn() { return enabled && !!(session && session.token); }
   function me() { return session ? session.name : null; }
-  function teacherAllowed() { return !!(session && session.teacher); }
 
   async function register(name, pin, invite) {
     const local = window.Storage.exportState();
     const data = await api("/api/register", { method: "POST", body: JSON.stringify({ name, pin, invite, state: local }) });
-    session = { token: data.token, name: data.name, teacher: !!data.teacher, base: 0 };
+    session = { token: data.token, name: data.name, base: 0 };
     writeSession(session);
     window.Storage.useCloudProfile(data.name, local);
     setDirty(true);
@@ -98,7 +97,7 @@
   async function login(name, pin) {
     const local = window.Storage.exportState();
     const data = await api("/api/login", { method: "POST", body: JSON.stringify({ name, pin }) });
-    session = { token: data.token, name: data.name, teacher: !!data.teacher, base: 0 };
+    session = { token: data.token, name: data.name, base: 0 };
     writeSession(session);
     let remote;
     try { remote = await api("/api/state"); }
@@ -146,7 +145,6 @@
     if (!isLoggedIn()) return;
     const remote = await api("/api/state");
     if (!isLoggedIn()) return;
-    session.teacher = !!remote.teacher;
     session.base = remote.updatedAt || 0;
     writeSession(session);
     lastPulledAt = Date.now();
@@ -212,15 +210,6 @@
     return api("/api/circle");
   }
 
-  async function teacherFetch(body, headers) {
-    const res = await api("/api/teacher", { method: "POST", body, headers, raw: true });
-    return res;
-  }
-
-  async function setTeacherAllowed(names) {
-    return api("/api/teacher-allowed", { method: "PUT", body: JSON.stringify({ names }) });
-  }
-
   /* только владелец: задать новый PIN другу, который забыл свой */
   async function resetPin(name, pin) {
     return api("/api/reset-pin", { method: "POST", body: JSON.stringify({ name, pin }) });
@@ -242,7 +231,7 @@
   window.addEventListener("pagehide", flush);
 
   window.Cloud = {
-    enabled, isLoggedIn, me, teacherAllowed, register, login, logout, pull, schedulePush, pushNow, circle, teacherFetch, setTeacherAllowed, resetPin,
+    enabled, isLoggedIn, me, register, login, logout, pull, schedulePush, pushNow, circle, resetPin,
     get status() { return isLoggedIn() ? status : "local"; },
     get statusMsg() { return statusMsg; },
     get dirty() { return dirty; },
