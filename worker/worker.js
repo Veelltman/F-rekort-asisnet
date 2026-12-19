@@ -43,12 +43,27 @@ async function auth(request, env) {
   if (user && user.pinChangedAt && ((metadata && metadata.at) || 0) <= user.pinChangedAt) return null;
   return user;
 }
+/* Вход действует 90 дней (потом нужно войти заново); «Выйти» удаляет его и на сервере */
+const TOKEN_TTL = 90 * 86400;
 function putToken(env, token, name) {
-  return env.USERS.put("token:" + token, name, { metadata: { at: Date.now() } });
+  return env.USERS.put("token:" + token, name, { metadata: { at: Date.now() }, expirationTtl: TOKEN_TTL });
 }
-/* Защита от подбора PIN: после 10 неверных попыток имя блокируется на 15 минут */
-const MAX_FAILS = 10, FAIL_TTL = 900;
+/* Защита от подбора PIN. Неверные попытки считаются отдельно для пары «имя + адрес» (10 штук)
+   и для имени в целом (60 штук): чужой человек не может заблокировать вход друга со своего адреса,
+   а подбор с множества адресов всё равно упирается в общий счётчик. Блокировка на 15 минут. */
+const MAX_FAILS = 10, MAX_FAILS_ALL = 60, FAIL_TTL = 900;
 function failKey(name) { return "fail:" + name.toLowerCase(); }
+function failKeyIp(name, ip) { return failKey(name) + "|" + ip; }
+function clientIp(request) { return request.headers.get("cf-connecting-ip") || "?"; }
+/* Сбросить все блокировки имени (после новой PIN от владельца) */
+async function clearFails(env, name) {
+  await env.USERS.delete(failKey(name));
+  const list = await env.USERS.list({ prefix: failKey(name) + "|", limit: 100 });
+  await Promise.all(list.keys.map(k => env.USERS.delete(k.name)));
+}
+/* Защита кода приглашения: 10 неверных кодов с одного адреса за 15 минут, потом 429 */
+const MAX_INVITE_FAILS = 10;
+function inviteFailKey(ip) { return "invfail:" + ip; }
 async function isTeacherAllowed(env, user) {
   const owner = await env.USERS.get("meta:owner");
   if (owner && owner.toLowerCase() === user.name.toLowerCase()) return true;
@@ -95,6 +110,7 @@ export default {
   async fetch(request, env) {
     const cors = {
       "access-control-allow-origin": env.ALLOWED_ORIGIN || "*",
+      "vary": "Origin",
       "access-control-allow-methods": "GET, POST, PUT, OPTIONS",
       "access-control-allow-headers": "content-type, authorization, anthropic-version, anthropic-beta"
     };
@@ -105,12 +121,20 @@ export default {
     try {
       /* ---------- Регистрация ---------- */
       if (path === "/api/register" && request.method === "POST") {
-        const body = await request.json();
+        const text = await request.text();
+        if (text.length > 800000) return err("Слишком большой прогресс", 413, cors);
+        const body = JSON.parse(text);
         const name = normName(body.name);
         const pin = String(body.pin || "");
         if (name.length < 2) return err("Имя слишком короткое", 400, cors);
         if (!/^\d{4,6}$/.test(pin)) return err("PIN должен быть из 4–6 цифр", 400, cors);
-        if (!env.INVITE_CODE || String(body.invite || "").trim().toLowerCase() !== env.INVITE_CODE.toLowerCase()) return err("Неверный код приглашения", 403, cors);
+        const ip = clientIp(request);
+        const invFails = Number(await env.USERS.get(inviteFailKey(ip))) || 0;
+        if (invFails >= MAX_INVITE_FAILS) return err("Слишком много попыток. Подожди 15 минут.", 429, cors);
+        if (!env.INVITE_CODE || String(body.invite || "").trim().toLowerCase() !== env.INVITE_CODE.toLowerCase()) {
+          await env.USERS.put(inviteFailKey(ip), String(invFails + 1), { expirationTtl: FAIL_TTL });
+          return err("Неверный код приглашения", 403, cors);
+        }
         if (await getUser(env, name)) return err("Это имя уже занято", 409, cors);
         const salt = randomHex(8);
         const user = { name, salt, pinHash: await sha256(salt + pin), createdAt: Date.now(), updatedAt: Date.now(), state: body.state || {} };
@@ -125,14 +149,18 @@ export default {
       if (path === "/api/login" && request.method === "POST") {
         const body = await request.json();
         const name = normName(body.name);
-        const fails = Number(await env.USERS.get(failKey(name))) || 0;
-        if (fails >= MAX_FAILS) return err("Слишком много попыток. Подожди 15 минут.", 429, cors);
+        const ip = clientIp(request);
+        const [failsIp, failsAll] = (await Promise.all([env.USERS.get(failKeyIp(name, ip)), env.USERS.get(failKey(name))])).map(v => Number(v) || 0);
+        if (failsIp >= MAX_FAILS || failsAll >= MAX_FAILS_ALL) return err("Слишком много попыток. Подожди 15 минут.", 429, cors);
         const user = await getUser(env, name);
         if (!user || user.pinHash !== await sha256(user.salt + String(body.pin || ""))) {
-          if (user) await env.USERS.put(failKey(name), String(fails + 1), { expirationTtl: FAIL_TTL });
+          if (user) await Promise.all([
+            env.USERS.put(failKeyIp(name, ip), String(failsIp + 1), { expirationTtl: FAIL_TTL }),
+            env.USERS.put(failKey(name), String(failsAll + 1), { expirationTtl: FAIL_TTL })
+          ]);
           return err("Неверное имя или PIN", 401, cors);
         }
-        if (fails) await env.USERS.delete(failKey(name));
+        if (failsIp) await env.USERS.delete(failKeyIp(name, ip));
         const token = randomHex(24);
         await putToken(env, token, user.name);
         return json({ token, name: user.name, teacher: await isTeacherAllowed(env, user) }, 200, cors);
@@ -140,6 +168,13 @@ export default {
 
       const user = await auth(request, env);
       if (!user) return err("Нужно войти", 401, cors);
+
+      /* ---------- Выход: этот вход перестаёт действовать и на сервере ---------- */
+      if (path === "/api/logout" && request.method === "POST") {
+        const h = request.headers.get("authorization") || "";
+        await env.USERS.delete("token:" + h.slice(7));
+        return json({ ok: true }, 200, cors);
+      }
 
       /* ---------- Прогресс ---------- */
       if (path === "/api/state" && request.method === "GET") {
@@ -205,7 +240,7 @@ export default {
         /* себе владелец PIN меняет без выхода из текущего входа */
         if (target.name.toLowerCase() !== user.name.toLowerCase()) target.pinChangedAt = Date.now();
         await putUser(env, target);
-        await env.USERS.delete(failKey(target.name));
+        await clearFails(env, target.name);
         return json({ ok: true, name: target.name }, 200, cors);
       }
 
@@ -220,7 +255,8 @@ export default {
 
       return err("Not found", 404, cors);
     } catch (e) {
-      return err("Ошибка сервера: " + (e.message || e), 500, cors);
+      console.error(e);
+      return err(e instanceof SyntaxError ? "Неверный запрос" : "Ошибка сервера. Попробуй ещё раз позже.", e instanceof SyntaxError ? 400 : 500, cors);
     }
   }
 };

@@ -35,6 +35,10 @@
   let lastPushError = null;
   let lastPulledAt = 0;
   let rev = 0;                   /* растёт с каждым изменением: что изменилось, пока шла отправка */
+  /* На бесплатном тарифе сервера всего 1000 записей в день, поэтому ответы копим и шлём
+     не чаще раза в минуту. Сразу шлём только важное: конец теста, вход, сворачивание вкладки. */
+  const MIN_PUSH_GAP = 60000;
+  let lastPushAt = 0;
 
   function setDirty(v) {
     dirty = v;
@@ -86,7 +90,7 @@
     writeSession(session);
     window.Storage.useCloudProfile(data.name, local);
     setDirty(true);
-    schedulePush();
+    schedulePush(true);
     return session;
   }
 
@@ -115,12 +119,14 @@
     }
     window.Storage.useCloudProfile(data.name, merged);
     setDirty(true);
-    schedulePush();
+    schedulePush(true);
     return session;
   }
 
   async function logout() {
     if (dirty && isLoggedIn()) { try { await pushNow(); } catch (e) { /* уходим всё равно */ } }
+    /* вход перестаёт действовать и на сервере (без сети — просто выходим здесь) */
+    if (isLoggedIn()) { try { await api("/api/logout", { method: "POST", raw: true }); } catch (e) { /* ignore */ } }
     dropSession();
   }
   function dropSession() {
@@ -150,13 +156,14 @@
     if (window.refreshView) window.refreshView();
   }
 
-  function schedulePush() {
+  function schedulePush(urgent) {
     if (!isLoggedIn()) return;
     rev += 1;
     setDirty(true);
     setStatus("saving");
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => pushNow(), 1500);
+    const wait = urgent ? 1500 : Math.max(1500, lastPushAt + MIN_PUSH_GAP - Date.now());
+    pushTimer = setTimeout(() => pushNow(), wait);
   }
 
   async function pushNow(opts) {
@@ -167,6 +174,7 @@
     if (navigator.onLine === false) { setStatus("offline"); return; }
     const body = JSON.stringify(window.Storage.exportState());
     const sentRev = rev;
+    lastPushAt = Date.now();
     const q = "?base=" + (session.base || 0) + (opts.replace ? "&replace=1" : "");
     try {
       const res = await api("/api/state" + q, { method: "PUT", body, keepalive: !!opts.keepalive });

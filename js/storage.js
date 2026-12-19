@@ -43,10 +43,10 @@
     write(stateKey(), state);
   }
 
-  function save() {
+  function save(urgent) {
     state.updatedAt = Date.now();
     write(stateKey(), state);
-    if (cloudName && window.Cloud) window.Cloud.schedulePush();
+    if (cloudName && window.Cloud) window.Cloud.schedulePush(!!urgent);
   }
 
   /* Две открытые вкладки: подхватываем записи другой, чтобы не затереть их своими */
@@ -142,7 +142,7 @@
 
   function recordDaily(dateKey, result) {
     state.daily[dateKey] = { correct: result.correct, total: result.total, at: Date.now() };
-    save();
+    save(true);
   }
   function getDaily(dateKey, profileName) {
     const s = profileName ? readProfileState(profileName) : state;
@@ -152,7 +152,7 @@
     state.exams = state.exams || [];
     state.exams.push({ correct: result.correct, total: result.total, passed: !!result.passed, at: Date.now() });
     if (state.exams.length > 50) state.exams = state.exams.slice(-50);
-    save();
+    save(true);
   }
   function getExams(profileName) {
     const s = profileName ? readProfileState(profileName) : state;

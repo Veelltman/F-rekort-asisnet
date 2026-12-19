@@ -4,7 +4,7 @@
    - Картинки знаков и звук — отдельный долгоживущий кэш: отдаём из кэша, при промахе тянем из сети.
    - Новая версия не подменяет старую молча: ждёт сообщения SKIP_WAITING от страницы (тост «Обновить»). */
 
-const APP_VERSION = "mxrzugja";
+const APP_VERSION = "mxu9utz4";
 const SHELL_CACHE = "forerkort-shell-" + APP_VERSION;
 const ASSET_CACHE = "forerkort-assets";
 
@@ -45,18 +45,55 @@ function isAsset(url) {
   return /\/(img|audio|icons|fonts|vendor)\//.test(url.pathname);
 }
 
+/* Звук и картинки: кэш, потом сеть.
+   Safari (iPhone) просит звук кусками (заголовок Range) и не принимает в ответ целый файл с кодом 200:
+   на запрос с Range из кэша отдаём нужный кусок с кодом 206. */
+async function assetResponse(req) {
+  const c = await caches.open(ASSET_CACHE);
+  const range = req.headers.get("range");
+  const hit = await c.match(req.url);
+  if (hit) return range ? rangeFrom(hit, range) : hit;
+  if (range) {
+    /* в кэше нет: берём файл целиком, кладём в кэш и отдаём нужный кусок */
+    try {
+      const full = await fetch(req.url);
+      if (full.status === 200) { c.put(req.url, full.clone()); return rangeFrom(full, range); }
+      return full;
+    } catch (e) { return fetch(req); }
+  }
+  const res = await fetch(req);
+  if (res.status === 200) c.put(req, res.clone());
+  return res;
+}
+async function rangeFrom(res, header) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!m || (m[1] === "" && m[2] === "")) return res;
+  const buf = await res.clone().arrayBuffer();
+  const size = buf.byteLength;
+  let start, end;
+  if (m[1] === "") { start = Math.max(0, size - Number(m[2])); end = size - 1; }
+  else { start = Number(m[1]); end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1); }
+  if (start >= size || start > end) {
+    return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + size } });
+  }
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      "Content-Type": res.headers.get("Content-Type") || "application/octet-stream",
+      "Content-Range": "bytes " + start + "-" + end + "/" + size,
+      "Content-Length": String(end - start + 1),
+      "Accept-Ranges": "bytes"
+    }
+  });
+}
+
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (isAsset(url)) {
     /* картинки и звук: сначала кэш, потом сеть */
-    e.respondWith(
-      caches.open(ASSET_CACHE).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-        if (res.ok) c.put(e.request, res.clone());
-        return res;
-      })))
-    );
+    e.respondWith(assetResponse(e.request));
     return;
   }
 

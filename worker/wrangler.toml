@@ -7,4 +7,4 @@ binding = "USERS"
 id = "0351fcdd45044e5e9db7a5029c6f5634"
 
 [vars]
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://veelltman.github.io"
