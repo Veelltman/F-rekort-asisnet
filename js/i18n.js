@@ -322,7 +322,6 @@
     "Закладки:": { uk: "Закладки:", en: "Bookmarks:", no: "Bokmerker:" },
     "вопросов в закладках.": { uk: "питань у закладках.", en: "questions bookmarked.", no: "spørsmål i bokmerker." },
     "Нажми «В закладки» у вопроса, чтобы вернуться к нему позже.": { uk: "Натисни «У закладки» біля питання, щоб повернутися до нього пізніше.", en: "Tap “Bookmark” on a question to come back to it later.", no: "Trykk «Bokmerke» på et spørsmål for å komme tilbake til det senere." },
-    "По темам": { uk: "За темами", en: "By topic", no: "Etter emne" },
     "Карточки": { uk: "Картки", en: "Flashcards", no: "Kort" },
     "Знаки по категориям": { uk: "Знаки за категоріями", en: "Signs by category", no: "Skilt etter kategori" },
     "Знаки по типу задания": { uk: "Знаки за типом завдання", en: "Signs by task type", no: "Skilt etter oppgavetype" },

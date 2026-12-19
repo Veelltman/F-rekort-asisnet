@@ -8,6 +8,15 @@
   const { esc, icon } = window.UI;
   const { CATS, LIST } = window.SIGN_CATALOG;
 
+  /* Одинаковые таблички с разными картинками (822, 817…) показываем одной карточкой, остальные картинки — внутри */
+  const GROUPS = [];
+  const byName = {};
+  LIST.forEach(e => {
+    const k = e.no + "|" + e.ru;
+    if (byName[k]) byName[k].variants.push(e);
+    else { byName[k] = { main: e, variants: [e] }; GROUPS.push(byName[k]); }
+  });
+
   function norm(s) { return String(s || "").toLowerCase().replace(/ё/g, "е"); }
 
   window.ROUTES.signbook = function () {
@@ -37,7 +46,8 @@
     const trainEl = document.getElementById("sb-train");
     const no = window.I18N.lang === "no";
 
-    function matches(e) {
+    function matches(g) {
+      const e = g.main;
       if (cat && e.cat !== cat) return false;
       if (!query) return true;
       const hay = norm(e.no + " " + e.ru + " " + e.expl_no + " " + e.expl_ru);
@@ -45,11 +55,11 @@
     }
 
     function render() {
-      let items = LIST.filter(matches);
+      let items = GROUPS.filter(matches);
       /* совпадения в названии — выше, чем совпадения только в тексте объяснения */
-      if (query) { const inName = e => query.split(/\s+/).every(w => norm(e.no + " " + e.ru).includes(w)) ? 0 : 1; items = items.slice().sort((x, y) => inName(x) - inName(y)); }
+      if (query) { const inName = g => query.split(/\s+/).every(w => norm(g.main.no + " " + g.main.ru).includes(w)) ? 0 : 1; items = items.slice().sort((x, y) => inName(x) - inName(y)); }
       countEl.textContent = items.length ? `${t("Найдено знаков:")} ${items.length}` : t("Ничего не найдено. Попробуй другое слово.");
-      listEl.innerHTML = items.map((e, i) => `
+      listEl.innerHTML = items.map((g, i) => { const e = g.main; return `
         <div class="sb-item" data-i="${i}">
           <button type="button" class="sb-head" aria-expanded="false">
             <img class="sb-img" src="img/signs/${esc(e.file)}" alt="" loading="lazy" width="56" height="56">
@@ -64,8 +74,9 @@
             <p class="lang-no">${esc(e.expl_no)}</p>
             <p class="lang-ru-always muted">${esc(e.expl_ru)}</p>
             ${e.tip_ru ? `<div class="tip lang-ru-always">${esc(e.tip_ru)}</div>` : ""}
+            ${g.variants.length > 1 ? `<div class="sb-variants">${g.variants.map(v => `<img src="img/signs/${esc(v.file)}" alt="" loading="lazy" width="64" height="64">`).join("")}</div>` : ""}
           </div>
-        </div>`).join("");
+        </div>`; }).join("");
       listEl.querySelectorAll(".sb-head").forEach(b => {
         b.onclick = () => {
           const more = b.parentNode.querySelector(".sb-more");

@@ -760,6 +760,8 @@ main {
 .sb-item.is-open .sb-chev { transform: rotate(90deg); }
 .sb-more { padding: 0 14px 12px 80px; font-size: 0.93rem; }
 .sb-more p { margin: 6px 0; }
+.sb-variants { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sb-variants img { width: 64px; height: 64px; object-fit: contain; }
 .sb-train { text-align: center; margin: 18px 0 0; }
 @media (max-width: 520px) { .sb-more { padding-left: 14px; } }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
