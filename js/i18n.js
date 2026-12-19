@@ -332,6 +332,12 @@
     "Не удалось загрузить:": { uk: "Не вдалося завантажити:", en: "Could not download:", no: "Kunne ikke laste ned:" },
 
     /* ---------- главная-панель, приветствие ---------- */
+    "Копия прогресса в файле защитит его, если браузер сотрёт данные сайта.": { uk: "Копія прогресу у файлі збереже його, якщо браузер зітре дані сайту.", en: "A backup file protects your progress if the browser erases the site data.", no: "En sikkerhetskopi i en fil beskytter fremgangen hvis nettleseren sletter nettstedets data." },
+    "Сохранить копию прогресса": { uk: "Зберегти копію прогресу", en: "Save a backup of progress", no: "Lagre sikkerhetskopi av fremgang" },
+    "Загрузить копию из файла": { uk: "Завантажити копію з файлу", en: "Load a backup from file", no: "Last inn sikkerhetskopi fra fil" },
+    "Копия сохранена в файл": { uk: "Копію збережено у файл", en: "Backup saved to a file", no: "Sikkerhetskopi lagret i en fil" },
+    "Прогресс загружен, вопросов:": { uk: "Прогрес завантажено, питань:", en: "Progress loaded, questions:", no: "Fremgang lastet inn, spørsmål:" },
+    "Не удалось прочитать файл копии": { uk: "Не вдалося прочитати файл копії", en: "Could not read the backup file", no: "Kunne ikke lese sikkerhetskopien" },
     "Как пользоваться": { uk: "Як користуватися", en: "How it works", no: "Slik bruker du appen" },
     "Теория на права по-норвежски": { uk: "Теорія на права норвезькою", en: "Driving theory in Norwegian", no: "Teori til førerkortet på norsk" },
     "Готовность к экзамену": { uk: "Готовність до іспиту", en: "Exam readiness", no: "Klar for prøven" },

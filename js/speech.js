@@ -76,6 +76,8 @@
       if (f) { b.classList.add("speaking"); playFile(f, t).then(() => b.classList.remove("speaking")); return; }
       if (!hasNorwegian()) {
         b.classList.add("no-voice");
+        /* на телефоне подсказка-title не видна, поэтому показываем её и всплывающим сообщением (один раз за визит) */
+        if (!hasNorwegian.warned && window.PWA && window.PWA.toast) { hasNorwegian.warned = true; window.PWA.toast(tr("В системе нет норвежского голоса. iPhone: Настройки → Универсальный доступ → Устный контент → Голоса → Norsk. Android: настройки Google TTS → установить норвежский.")); }
         b.title = tr("В системе нет норвежского голоса. iPhone: Настройки → Универсальный доступ → Устный контент → Голоса → Norsk. Android: настройки Google TTS → установить норвежский.");
         speak(t);
         return;

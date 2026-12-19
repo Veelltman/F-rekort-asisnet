@@ -99,6 +99,22 @@ const imgDir = path.join(root, "img/signs");
 const imgs = new Set(fs.readdirSync(imgDir));
 ctx.window.SIGN_CATALOG.LIST.forEach(e => { if (!imgs.has(e.file)) errors.push(`signs-catalog: нет файла img/signs/${e.file}`); });
 
+/* Верный ответ не должен выдавать себя длиной: если он самый длинный (единственный) в большей части вопросов,
+   тренажёр учит угадывать, а не знать. При случайном угадывании так бывает в 25–35 % вопросов. */
+["rules", "situational", "sikkerhet"].forEach(t => {
+  let single = 0, longest = 0;
+  D[t].forEach(q => {
+    if (!q.options || q.multi) return;
+    const c = q.options.filter(o => o.correct);
+    if (c.length !== 1) return;
+    single += 1;
+    const L = q.options.map(o => o.text_no.length), mx = Math.max(...L);
+    if (c[0].text_no.length === mx && L.filter(x => x === mx).length === 1) longest += 1;
+  });
+  const pct = single ? Math.round(100 * longest / single) : 0;
+  if (pct > 45) errors.push(`${t}: верный ответ самый длинный в ${pct}% вопросов (допустимо до 45%) — удлини неверные варианты или сократи верный`);
+});
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);

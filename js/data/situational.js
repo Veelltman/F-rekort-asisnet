@@ -126,7 +126,7 @@
       "Ты (A) на главной дороге. Машина B выезжает справа с второстепенной. Кто уступает?",
       [
         ["B må vike — jeg er på forkjørsvei", "B уступает — я на главной дороге"],
-        ["Jeg må vike — B kommer fra høyre", "Я уступаю — B справа", "På forkjørsvei gjelder ikke høyreregelen, det er B som må vike for deg.", "На главной дороге правило правой руки не действует — уступить должен B, а не ты."],
+        ["Jeg må vike — B kommer fra høyre og høyreregelen gjelder", "Я уступаю — B справа, и действует правило правой руки", "På forkjørsvei gjelder ikke høyreregelen, det er B som må vike for deg.", "На главной дороге правило правой руки не действует — уступить должен B, а не ты."],
         ["Den som er størst kjører først", "Кто больше, тот и едет", "Kjøretøyets størrelse har ingen betydning, forkjørsretten avgjøres av skiltingen.", "Размер машины тут ни при чём — приоритет определяется знаком."],
         ["Begge må stoppe", "Оба должны остановиться", "Bare den som kommer fra sideveien har vikeplikt, du på forkjørsveien trenger ikke stoppe.", "Уступить обязан только тот, кто со второстепенной, тебе на главной останавливаться не нужно."]
       ],
@@ -141,7 +141,7 @@
         ["Jeg viker — møtende trafikk rett fram har forrang", "Я уступаю — встречный, едущий прямо, имеет преимущество"],
         ["B viker — jeg var først i krysset", "B уступает — я первый на перекрёстке", "Rekkefølgen inn i krysset er ikke avgjørende, den som svinger til venstre, skal vike for møtende som kjører rett fram.", "Порядок въезда на перекрёсток тут не важен — поворачивающий налево уступает встречному, едущему прямо."],
         ["Jeg svinger raskt før B kommer", "Быстро поворачиваю до приезда B", "Å prøve å rekke unna før møtende trafikk er farlig og bryter med vikeplikten ved venstresving.", "Пытаться проскочить перед встречным опасно и нарушает обязанность уступить при повороте налево."],
-        ["B viker, fordi jeg har blinket i god tid", "B уступает, ведь я заранее включил поворотник", "Blinklyset viser bare hva du skal gjøre (§ 14 nr 2). Det gir ingen forrang: den som svinger til venstre, viker for møtende som kjører rett fram (§ 7 nr 2).", "Поворотник только показывает твой манёвр (§ 14 nr 2) и преимущества не даёт: поворачивающий налево уступает встречному, едущему прямо (§ 7 nr 2)."]
+        ["B viker, fordi jeg har blinket i god tid og dermed meldt fra først", "B уступает, ведь я заранее включил поворотник и первым дал знать о манёвре", "Blinklyset viser bare hva du skal gjøre (§ 14 nr 2). Det gir ingen forrang: den som svinger til venstre, viker for møtende som kjører rett fram (§ 7 nr 2).", "Поворотник только показывает твой манёвр (§ 14 nr 2) и преимущества не даёт: поворачивающий налево уступает встречному, едущему прямо (§ 7 nr 2)."]
       ],
       "Når du svinger til venstre, må du vike for møtende trafikk som kjører rett fram eller svinger til høyre (trafikkreglene § 7 nr 2: møtende kommer da på din høyre side).",
       "При повороте налево ты уступаешь встречному транспорту, который едет прямо или поворачивает направо (trafikkreglene § 7 nr 2: встречный тогда оказывается справа от тебя).",
@@ -165,7 +165,7 @@
       "Ты (A) въезжаешь на круг. Машина B уже на кругу. Что делаешь?",
       [
         ["Viker for B — trafikk i rundkjøringen har forrang", "Уступаю B — те, кто на кругу, имеют преимущество"],
-        ["Kjører inn — B kommer fra venstre", "Въезжаю — B едет слева", "I rundkjøring gjelder ikke høyreregelen, trafikk som allerede er inne har alltid forrang.", "На круге правило правой руки не действует — приоритет всегда у тех, кто уже на кругу."],
+        ["Kjører inn — B kommer fra venstre, så jeg har høyre og dermed forrang", "Въезжаю — B слева, значит у меня преимущество справа", "I rundkjøring gjelder ikke høyreregelen, trafikk som allerede er inne har alltid forrang.", "На круге правило правой руки не действует — приоритет всегда у тех, кто уже на кругу."],
         ["Stopper alltid før rundkjøringen", "Всегда останавливаюсь перед кругом", "Det er ikke krav om full stopp, det holder å vike hvis noen er i rundkjøringen.", "Полная остановка не обязательна — достаточно уступить, если на кругу кто-то есть."],
         ["Kjører inn og tuter", "Въезжаю и сигналю", "Signalhorn erstatter ikke vikeplikten for trafikk som allerede er i rundkjøringen.", "Гудок не заменяет обязанность уступить тем, кто уже на кругу."]
       ],
@@ -191,7 +191,7 @@
       "У тебя (A) знак STOP. Дорога кажется пустой, но B приближается слева. Что делаешь?",
       [
         ["Stopper helt ved stopplinjen, ser, og viker for B", "Полностью останавливаюсь у стоп-линии, смотрю и уступаю B"],
-        ["Senker farten og kjører — veien er nesten tom", "Снижаю скорость и еду — дорога почти пустая", "Stoppskilt krever full stopp, det holder ikke å bare senke farten selv om veien virker tom.", "Знак STOP требует полной остановки — снизить скорость недостаточно, даже если дорога кажется пустой."],
+        ["Senker farten og kjører — veien er nesten tom og B er langt unna", "Снижаю скорость и еду — дорога почти пустая, а B далеко", "Stoppskilt krever full stopp, det holder ikke å bare senke farten selv om veien virker tom.", "Знак STOP требует полной остановки — снизить скорость недостаточно, даже если дорога кажется пустой."],
         ["Kjører fordi B kommer fra venstre", "Еду, потому что B слева", "Ved stoppskilt spiller det ingen rolle om trafikken kommer fra venstre eller høyre, du skal uansett stoppe og vike.", "У знака STOP не важно, справа или слева едет машина — в любом случае нужно остановиться и уступить."],
         ["Stopper midt i krysset", "Останавливаюсь посреди перекрёстка", "Du skal stoppe ved stopplinjen før krysset, ikke midt i krysset.", "Останавливаться нужно у стоп-линии перед перекрёстком, а не посреди него."]
       ],
@@ -219,7 +219,7 @@
         ["Senker farten og stopper for å slippe fotgjengeren over", "Снижаю скорость и останавливаюсь, чтобы пропустить"],
         ["Kjører — fotgjengeren er ikke i veien ennå", "Еду — пешеход ещё не на дороге", "Vikeplikten gjelder også for fotgjengere som er på vei ut i gangfeltet, ikke bare de som allerede står der.", "Обязанность уступить действует и для пешеходов, которые только собираются ступить на переход, а не только для тех, кто уже там."],
         ["Tuter så fotgjengeren venter", "Сигналю, чтобы пешеход подождал", "Signalhorn skal ikke brukes for å presse fotgjengeren til å vente, du skal selv stoppe.", "Гудок нельзя использовать, чтобы заставить пешехода подождать — останавливаться должен ты сам."],
-        ["Kjører raskere for å passere før fotgjengeren går", "Ускоряюсь, чтобы проехать до него", "Å øke farten nær et gangfelt er farlig og bryter direkte med vikeplikten for fotgjengere.", "Ускоряться рядом с переходом опасно и прямо нарушает обязанность уступить пешеходу."]
+        ["Kjører raskere for å passere før fotgjengeren går ut i gangfeltet", "Ускоряюсь, чтобы проехать до того, как пешеход выйдет на переход", "Å øke farten nær et gangfelt er farlig og bryter direkte med vikeplikten for fotgjengere.", "Ускоряться рядом с переходом опасно и прямо нарушает обязанность уступить пешеходу."]
       ],
       "Du har vikeplikt for fotgjengere som er i gangfeltet ELLER på vei ut i det. Vis tydelig at du stopper.",
       "Ты уступаешь пешеходу, который на переходе ИЛИ собирается ступить на него. Покажи явно, что останавливаешься.",
@@ -231,7 +231,7 @@
       [
         ["Jeg — møteplassen er på min side", "Я — карман на моей стороне"],
         ["B — jeg kom først", "B — я приехал первым", "Rekkefølgen er ikke avgjørende, det er hvem møteplassen befinner seg hos som bestemmer hvem som venter.", "Очерёдность прибытия тут не важна — решает, у кого из двоих находится карман."],
-        ["Den som har størst bil", "У кого машина больше", "Bilens størrelse avgjør ikke, det er plasseringen av møteplassen som bestemmer hvem som venter.", "Размер машины ни при чём — решает расположение кармана."],
+        ["Den som har størst og tyngst bil, siden den er vanskeligst å rygge", "Тот, у кого машина больше и тяжелее, ведь ей труднее сдавать назад", "Bilens størrelse avgjør ikke, det er plasseringen av møteplassen som bestemmer hvem som venter.", "Размер машины ни при чём — решает расположение кармана."],
         ["Ingen — vi klemmer oss forbi", "Никто — протискиваемся", "Å presse seg forbi på en smal vei er farlig, den med møteplass på sin side skal bruke den.", "Протискиваться на узкой дороге опасно — тот, у кого карман на своей стороне, должен им воспользоваться."]
       ],
       "Trafikkreglene § 7 nr. 6: kjørende som møtes, skal i god tid vike tilstrekkelig til høyre og om nødvendig stanse. Møteplassen (skilt 524) brukes av den som har den på sin høyre side. Du rygger ikke inn i møteplass på motsatt side.",
@@ -269,7 +269,7 @@
       "Автобус с поворотником показывает, что выезжает с остановки в зоне 50 км/ч. Что делаешь?",
       [
         ["Slipper bussen ut — den har forrang i 60-sone eller lavere", "Пропускаю автобус — он имеет преимущество в зоне до 60 км/ч"],
-        ["Kjører forbi — bussen må vente", "Проезжаю мимо — автобус ждёт", "I 60-sone eller lavere er det du som skal slippe bussen fram, ikke omvendt.", "В зоне 60 и ниже именно ты обязан пропустить автобус, а не наоборот."],
+        ["Kjører forbi — bussen må vente, jeg var først og har forrang i 50-sone", "Проезжаю мимо — автобус ждёт: я был первым и в зоне 50 у меня преимущество", "I 60-sone eller lavere er det du som skal slippe bussen fram, ikke omvendt.", "В зоне 60 и ниже именно ты обязан пропустить автобус, а не наоборот."],
         ["Tuter for å vise at jeg kommer", "Сигналю, что еду", "Signalhorn erstatter ikke plikten til å slippe bussen fram, du skal senke farten og vente.", "Гудок не заменяет обязанность пропустить автобус — нужно снизить скорость и подождать."],
         ["Stopper helt bak bussen", "Полностью останавливаюсь за автобусом", "Full stopp er ikke nødvendig, det holder å senke farten og la bussen kjøre ut.", "Полная остановка не обязательна, достаточно снизить скорость и дать автобусу выехать."]
       ],
@@ -282,7 +282,7 @@
       "Слышишь сирену и видишь машину с мигалками справа. Что делаешь?",
       [
         ["Gir fri vei — stopper eller kjører til siden trygt", "Освобождаю дорогу — безопасно останавливаюсь или сдвигаюсь в сторону"],
-        ["Kjører videre — jeg hadde grønt lys", "Еду дальше — у меня был зелёный", "Utrykningskjøretøy med blålys har forrang foran vanlig lyssignal, grønt lys fritar deg ikke fra å gi fri vei.", "У спецтранспорта с мигалками приоритет выше обычного светофора — зелёный не освобождает от обязанности уступить."],
+        ["Kjører videre — jeg hadde grønt lys, og da gjelder ikke utrykningen", "Еду дальше — у меня был зелёный, и тогда спецмашина не имеет преимущества", "Utrykningskjøretøy med blålys har forrang foran vanlig lyssignal, grønt lys fritar deg ikke fra å gi fri vei.", "У спецтранспорта с мигалками приоритет выше обычного светофора — зелёный не освобождает от обязанности уступить."],
         ["Kjører fortere for å komme unna", "Ускоряюсь, чтобы уехать", "Å øke farten gjør situasjonen farligere i stedet for å gi utrykningskjøretøyet fri vei på en trygg måte.", "Ускорение делает ситуацию опаснее вместо того, чтобы безопасно освободить дорогу спецтранспорту."],
         ["Bremser hardt midt i krysset", "Резко торможу посреди перекрёстка", "Brå bremsing midt i krysset skaper fare, du bør heller finne et trygt sted å stanse eller flytte deg til siden.", "Резкое торможение посреди перекрёстка опасно — лучше найти безопасное место, чтобы остановиться или сместиться в сторону."]
       ],
@@ -295,7 +295,7 @@
       "Т-образный перекрёсток без знаков. Ты едешь по сквозной дороге. Машина B выезжает с боковой справа. Кто уступает?",
       [
         ["Jeg viker: høyreregelen gjelder også i T-kryss", "Я уступаю: правило правой руки действует и на Т-перекрёстке"],
-        ["B viker: den gjennomgående vegen har forrang", "B уступает: у сквозной дороги приоритет", "En gjennomgående veg gir ikke automatisk forrang i Norge, uten skilt gjelder høyreregelen selv i T-kryss.", "Сквозная дорога в Норвегии автоматически приоритета не даёт — без знаков и на Т-перекрёстке действует правило правой руки."],
+        ["B viker: den gjennomgående vegen har forrang, selv uten skilt som sier det", "B уступает: у сквозной дороги приоритет, даже если нет знака", "En gjennomgående veg gir ikke automatisk forrang i Norge, uten skilt gjelder høyreregelen selv i T-kryss.", "Сквозная дорога в Норвегии автоматически приоритета не даёт — без знаков и на Т-перекрёстке действует правило правой руки."],
         ["Den som kommer først", "Кто первый приехал", "Ankomsttidspunktet avgjør ikke, høyreregelen bestemmer hvem som viker.", "Время прибытия роли не играет — кто уступает, решает правило правой руки."],
         ["Ingen har vikeplikt", "Никто не уступает", "I ethvert kryss uten skilt gjelder høyreregelen, noen har alltid vikeplikt, også i T-kryss.", "На любом перекрёстке без знаков действует правило правой руки — кто-то всегда обязан уступить, в том числе на Т-образном."]
       ],
@@ -321,7 +321,7 @@
       "Зелёный. Ты поворачиваешь налево, встречная B едет прямо, тоже на зелёный. Кто едет первым?",
       [
         ["B: jeg må vike for møtende trafikk selv om jeg har grønt", "B: я уступаю встречному, даже если у меня зелёный"],
-        ["Jeg: grønt lys gir meg forrang", "Я: зелёный даёт мне преимущество", "Grønt lys lar deg kjøre inn i krysset, men fritar deg ikke fra vikeplikten for møtende ved venstresving.", "Зелёный разрешает въехать на перекрёсток, но не снимает обязанность уступить встречному при повороте налево."],
+        ["Jeg: grønt lys gir meg forrang, også foran møtende bil som skal rett fram", "Я: зелёный даёт мне преимущество, в том числе перед встречной машиной, едущей прямо", "Grønt lys lar deg kjøre inn i krysset, men fritar deg ikke fra vikeplikten for møtende ved venstresving.", "Зелёный разрешает въехать на перекрёсток, но не снимает обязанность уступить встречному при повороте налево."],
         ["Den som er raskest", "Кто быстрее", "Farten avgjør ikke rekkefølgen, regelen om venstresving mot møtende gjør det.", "Скорость не определяет очерёдность — её определяет правило про поворот налево навстречу транспорту."],
         ["Vi stopper begge", "Оба останавливаемся", "Det er ikke nødvendig at begge stopper, B kan kjøre rett fram mens du venter.", "Останавливаться обоим не нужно — B может ехать прямо, пока ты ждёшь."]
       ],
@@ -335,7 +335,7 @@
       [
         ["Stopper og slipper fotgjengerne over", "Останавливаюсь и пропускаю пешеходов"],
         ["Kjører: jeg har grønt", "Еду: у меня зелёный", "Grønt lys for deg fritar deg ikke fra vikeplikten for gående som krysser vegen du svinger inn i.", "Твой зелёный не снимает обязанность уступить пешеходам, переходящим дорогу, на которую ты сворачиваешь."],
-        ["Tuter så de skynder seg", "Сигналю, чтобы поторопились", "Signalhorn skal ikke brukes for å presse fotgjengere, du skal selv vente.", "Гудок нельзя использовать, чтобы поторопить пешеходов — ждать должен ты сам."],
+        ["Tuter så de skynder seg over, for jeg har jo grønt lys", "Сигналю, чтобы быстрее прошли, ведь у меня зелёный", "Signalhorn skal ikke brukes for å presse fotgjengere, du skal selv vente.", "Гудок нельзя использовать, чтобы поторопить пешеходов — ждать должен ты сам."],
         ["Kjører sakte mellom dem", "Медленно еду между ними", "Å kjøre mellom fotgjengerne er farlig, du skal stoppe helt til gangfeltet er fritt.", "Ехать между пешеходами опасно — нужно полностью остановиться, пока переход не освободится."]
       ],
       "Når du svinger, har du vikeplikt for gående og syklende som krysser den vegen du svinger inn i.",
@@ -347,7 +347,7 @@
       "Круг с двумя полосами. Тебе нужен третий съезд (налево). Какую полосу выбрать при въезде?",
       [
         ["Venstre felt, med venstre blinklys på vei inn", "Левую, с левым поворотником при въезде"],
-        ["Høyre felt, det er alltid tryggest", "Правую, так всегда безопаснее", "Høyre felt er for første og andre avkjøring, til tredje avkjøring eller lenger skal du bruke venstre felt.", "Правая полоса — для первого и второго съезда, для третьего и дальше нужна левая."],
+        ["Høyre felt, det er alltid tryggest og lettest å komme ut av igjen", "Правую: она всегда безопаснее и из неё проще выехать", "Høyre felt er for første og andre avkjøring, til tredje avkjøring eller lenger skal du bruke venstre felt.", "Правая полоса — для первого и второго съезда, для третьего и дальше нужна левая."],
         ["Spiller ingen rolle", "Не имеет значения", "Feltvalget har betydning for hvordan du skal svinge og gi tegn, det er ikke likegyldig.", "Выбор полосы важен для манёвра и сигналов поворота — это не всё равно."],
         ["Midt mellom feltene", "Посередине между полосами", "Å kjøre midt mellom feltene er ikke lovlig, du skal velge ett av de to feltene tydelig.", "Ехать посередине между полосами нельзя — нужно чётко выбрать одну из двух."]
       ],
@@ -360,7 +360,7 @@
       "Ты въезжаешь на автомагистраль по полосе разгона. Кто уступает?",
       [
         ["Jeg: trafikken på motorvegen har forrang, men de bør legge til rette", "Я: у потока на магистрали приоритет, но они должны помогать"],
-        ["Trafikken på motorvegen må slippe meg inn", "Поток на магистрали обязан меня пропустить", "Det er omvendt, det er du som kjører inn fra påkjøringsfeltet som har vikeplikt.", "Наоборот: именно ты, въезжающий с полосы разгона, обязан уступить."],
+        ["Trafikken på motorvegen må slippe meg inn, siden jeg kommer fra påkjøringsfeltet", "Поток на магистрали обязан меня пропустить, ведь я выезжаю с полосы разгона", "Det er omvendt, det er du som kjører inn fra påkjøringsfeltet som har vikeplikt.", "Наоборот: именно ты, въезжающий с полосы разгона, обязан уступить."],
         ["Fletteregelen: annenhver bil", "Правило молнии: через одного", "Fletteregelen gjelder der to felt går sammen til ett, ikke ved påkjøring til motorveg, der du har vikeplikt.", "Правило молнии действует при слиянии двух полос в одну, а не при въезде на автомагистраль, где у тебя есть обязанность уступить."],
         ["Ingen, jeg kjører bare inn", "Никто, просто въезжаю", "Du kan ikke bare kjøre inn uten å ta hensyn, du har vikeplikt for trafikken på motorvegen.", "Просто въехать без учёта обстановки нельзя — у тебя есть обязанность уступить потоку на магистрали."]
       ],
@@ -399,7 +399,7 @@
       "Темно, ты видишь пешехода в тёмной одежде, идущего по левой стороне дороги без тротуара. Что делаешь?",
       [
         ["Senker farten, holder god avstand og bruker nærlys", "Снижаю скорость, держу дистанцию, переключаюсь на ближний"],
-        ["Blinker med fjernlys så han flytter seg", "Мигаю дальним, чтобы отошёл", "Fjernlys blender fotgjengeren i stedet for å hjelpe, bruk nærlys og senk farten.", "Дальний свет слепит пешехода вместо того, чтобы помочь — используй ближний и снизь скорость."],
+        ["Blinker med fjernlys så han ser meg og flytter seg inn til siden", "Мигаю дальним, чтобы он заметил меня и отошёл к краю", "Fjernlys blender fotgjengeren i stedet for å hjelpe, bruk nærlys og senk farten.", "Дальний свет слепит пешехода вместо того, чтобы помочь — используй ближний и снизь скорость."],
         ["Kjører som normalt, han går riktig", "Еду как обычно, он идёт правильно", "Selv om fotgjengeren går på riktig side, bør du fortsatt senke farten og holde avstand siden han er vanskelig å se i mørke klær.", "Даже если пешеход идёт правильно, всё равно стоит снизить скорость и держать дистанцию — в тёмной одежде его плохо видно."],
         ["Tuter", "Сигналю", "Signalhorn er unødvendig og upassende her, riktig reaksjon er å senke farten og holde avstand.", "Гудок тут не нужен и неуместен — правильная реакция — снизить скорость и держать дистанцию."]
       ],
@@ -413,7 +413,7 @@
       [
         ["Jeg: utkjøring fra gatetun gir vikeplikt for all trafikk", "Я: выезд из gatetun означает уступить всем"],
         ["Høyreregelen gjelder", "Действует правило правой руки", "Høyreregelen gjelder mellom likestilte veier, ikke ved utkjøring fra gatetun, der du alltid viker.", "Правило правой руки действует между равнозначными дорогами, а не при выезде из gatetun, где ты всегда уступаешь."],
-        ["Trafikken i gaten viker for meg", "Транспорт на улице уступает мне", "Det er omvendt: den som kjører ut fra gatetun har alltid vikeplikt for trafikken i gaten.", "Всё наоборот: выезжающий из gatetun всегда уступает транспорту на улице."],
+        ["Trafikken i gaten viker for meg, siden jeg kommer fra en gate med fortau", "Транспорт на улице уступает мне: я выезжаю с улицы с тротуаром", "Det er omvendt: den som kjører ut fra gatetun har alltid vikeplikt for trafikken i gaten.", "Всё наоборот: выезжающий из gatetun всегда уступает транспорту на улице."],
         ["Ingen har vikeplikt", "Никто не уступает", "Den som kjører ut fra gatetun har alltid vikeplikt, det finnes ikke situasjon uten den.", "У выезжающего из gatetun всегда есть обязанность уступить — ситуации без неё не бывает."]
       ],
       "Utkjøring fra gatetun, gågate, parkeringsplass, bensinstasjon eller gårdsveg gir alltid vikeplikt for trafikken du kjører inn i.",
@@ -425,7 +425,7 @@
       "Ты въезжаешь в длинный тоннель в солнечный день. Что нужно сделать?",
       [
         ["Ta av solbriller og senk farten litt til øynene venner seg til mørket", "Сними солнцезащитные очки и немного снизь скорость, пока глаза привыкают к темноте"],
-        ["Kjør som vanlig, tunnelen er godt opplyst", "Езжай как обычно, тоннель хорошо освещён", "Selv en godt opplyst tunnel krever at øynene venner seg til mørket, du bør senke farten litt.", "Даже хорошо освещённый тоннель требует, чтобы глаза привыкли к темноте — скорость стоит немного снизить."],
+        ["Kjør som vanlig, tunnelen er godt opplyst og øynene venner seg raskt til lyset", "Езжай как обычно: тоннель хорошо освещён, и глаза быстро привыкают к свету", "Selv en godt opplyst tunnel krever at øynene venner seg til mørket, du bør senke farten litt.", "Даже хорошо освещённый тоннель требует, чтобы глаза привыкли к темноте — скорость стоит немного снизить."],
         ["Blink med fjernlys for å varsle andre", "Мигни дальним, чтобы предупредить остальных", "Fjernlysblink løser ikke problemet med at øynene dine må venne seg til mørket.", "Мигание дальним не решает проблему привыкания твоих глаз к темноте."],
         ["Øk farten for å komme fort ut", "Увеличь скорость, чтобы быстрее выехать", "Å øke farten når synet er dårligere er farlig, du bør heller senke farten.", "Увеличивать скорость при ухудшенном зрении опасно — лучше её снизить."]
       ],
@@ -438,7 +438,7 @@
       "Ты чувствуешь сильную усталость за рулём на автомагистрали. Как правильно поступить?",
       [
         ["Stoppe på en rasteplass og hvile eller sove litt", "Остановиться на зоне отдыха и отдохнуть или немного поспать"],
-        ["Skru opp musikken og åpne vinduet", "Включить музыку погромче и открыть окно", "Musikk og åpent vindu hjelper bare kort tid og løser ikke det underliggende problemet med trøtthet.", "Музыка и открытое окно помогают лишь недолго и не решают саму проблему усталости."],
+        ["Skru opp musikken og åpne vinduet, da holder du deg våken hele veien", "Включить музыку погромче и открыть окно — так не уснёшь всю дорогу", "Musikk og åpent vindu hjelper bare kort tid og løser ikke det underliggende problemet med trøtthet.", "Музыка и открытое окно помогают лишь недолго и не решают саму проблему усталости."],
         ["Kjøre litt fortere for å komme fram raskere", "Ехать чуть быстрее, чтобы скорее доехать", "Høyere fart øker faren ved mikrosøvn i stedet for å redusere den.", "Более высокая скорость увеличивает опасность микросна, а не снижает её."],
         ["Fortsette, trøttheten går over av seg selv", "Продолжать ехать, усталость сама пройдёт", "Trøtthet bak rattet går ikke over av seg selv og kan føre til mikrosøvn, du må stoppe og hvile.", "Усталость за рулём сама не проходит и может привести к микросну — нужно остановиться и отдохнуть."]
       ],
@@ -451,7 +451,7 @@
       "Ты припарковался у правого края оживлённой дороги. Ребёнок сидит на заднем сиденье. Как ребёнку выходить из машины?",
       [
         ["Gjennom døren mot fortauet, bort fra trafikken", "Через дверь со стороны тротуара, подальше от движения"],
-        ["Gjennom døren mot kjørebanen, det går fortest", "Через дверь со стороны проезжей части, так быстрее", "Å gå ut mot kjørebanen er farlig, barnet kan bli truffet av forbikjørende trafikk.", "Выходить со стороны проезжей части опасно — ребёнка может задеть проезжающая машина."],
+        ["Gjennom døren mot kjørebanen, det går fortest og barnet rekker å komme ut", "Через дверь со стороны проезжей части: так быстрее, и ребёнок успеет выйти", "Å gå ut mot kjørebanen er farlig, barnet kan bli truffet av forbikjørende trafikk.", "Выходить со стороны проезжей части опасно — ребёнка может задеть проезжающая машина."],
         ["Det spiller ingen rolle hvilken side", "Не важно, с какой стороны", "Siden har stor betydning for sikkerheten, barnet bør alltid gå ut mot fortauet.", "Сторона выхода очень важна для безопасности — ребёнку нужно выходить к тротуару."],
         ["Barnet kan hoppe ut mens bilen ruller sakte", "Ребёнок может выпрыгнуть, пока машина медленно катится", "Å gå ut av en bil i bevegelse er farlig uansett fart, bilen skal stå helt stille.", "Выходить из движущейся машины опасно при любой скорости — машина должна полностью остановиться."]
       ],
@@ -464,7 +464,7 @@
       "Ты едешь по загородной дороге в сумерках и проезжаешь знак с изображением лося. Что делаешь?",
       [
         ["Senker farten og er klar til å bremse, dyr kommer ofte flere sammen", "Снижаю скорость и готов тормозить — животные часто идут группами"],
-        ["Kjører som normalt, skiltet gjelder bare om natten", "Еду как обычно, знак действует только ночью", "Skiltet gjelder hele døgnet, dyr kan krysse også i dagslys, ikke bare om natten.", "Знак действует круглые сутки — животные могут выходить и днём, а не только ночью."],
+        ["Kjører som normalt, skiltet gjelder bare om natten og ikke i skumringen", "Еду как обычно: знак действует только ночью, а не в сумерках", "Skiltet gjelder hele døgnet, dyr kan krysse også i dagslys, ikke bare om natten.", "Знак действует круглые сутки — животные могут выходить и днём, а не только ночью."],
         ["Blinker med fjernlys for å skremme bort dyr", "Мигаю дальним, чтобы отпугнуть животных", "Å blinke med fjernlys skremmer ikke dyr bort på en pålitelig måte og kan i stedet forvirre dem.", "Мигание дальним не гарантирует, что животное убежит, а может наоборот его запутать."],
         ["Øker farten for å passere risikoområdet raskt", "Увеличиваю скорость, чтобы быстрее проехать опасный участок", "Høyere fart gir kortere reaksjonstid hvis et dyr dukker opp, det gjør situasjonen farligere.", "На большей скорости меньше времени на реакцию, если выйдет животное, — это только опаснее."]
       ],
@@ -478,7 +478,7 @@
       [
         ["Tilhengeren svinger motsatt vei av rattet, så styr rolig og bruk speilene", "Прицеп поворачивает в сторону, противоположную повороту руля, поэтому рули плавно и следи за зеркалами"],
         ["Tilhengeren følger rattet på samme måte som bilen", "Прицеп следует за рулём так же, как сама машина", "Tilhengeren beveger seg faktisk motsatt vei av det bilen gjør ved rygging, ikke likt.", "На самом деле при движении задним ходом прицеп движется в противоположную сторону от машины, а не так же."],
-        ["Det er forbudt å rygge med tilhenger", "Сдавать назад с прицепом запрещено", "Det er ikke forbudt å rygge med tilhenger, det krever bare øvelse og forsiktig styring.", "Сдавать назад с прицепом не запрещено — просто нужны навык и аккуратное управление рулём."],
+        ["Det er forbudt å rygge med tilhenger på smale veger, selv når det skjer sakte og forsiktig", "Сдавать назад с прицепом на узкой дороге запрещено, даже медленно и осторожно", "Det er ikke forbudt å rygge med tilhenger, det krever bare øvelse og forsiktig styring.", "Сдавать назад с прицепом не запрещено — просто нужны навык и аккуратное управление рулём."],
         ["Be en passasjer dytte tilhengeren i riktig retning", "Попросить пассажира толкать прицеп в нужную сторону", "Å dytte tilhengeren fysisk er ikke en trygg eller praktisk løsning, du skal styre bilen rolig i stedet.", "Толкать прицеп руками — не безопасное и не практичное решение, нужно аккуратно управлять машиной."]
       ],
       "Når du rygger med tilhenger, svinger tilhengeren motsatt vei av det du dreier rattet. Styr i små bevegelser, bruk speilene aktivt, og be gjerne noen dirigere deg.",
@@ -492,7 +492,7 @@
         ["Broer fryser først, det kan være is selv om resten av veien er tørr", "Мосты замерзают первыми — лёд может быть, даже если остальная дорога сухая"],
         ["Broer er alltid varmere enn veien, så is er usannsynlig", "Мосты всегда теплее дороги, поэтому лёд маловероятен", "Broer er tvert imot kaldere enn vanlig vei fordi de mister varme raskere, så is er mer sannsynlig der.", "Наоборот, мосты холоднее обычной дороги, потому что быстрее теряют тепло, — лёд там как раз более вероятен."],
         ["Is dannes bare på veier med mye skygge", "Лёд появляется только на затенённых участках", "Is på bro dannes uavhengig av skygge, det handler om at broen mister varme raskt fra alle sider.", "Лёд на мосту образуется независимо от тени — дело в том, что мост быстро теряет тепло со всех сторон."],
-        ["Broer saltes automatisk, så de er alltid trygge", "Мосты автоматически солятся, поэтому всегда безопасны", "Det finnes ikke automatisk salting på alle broer, du kan ikke stole på at broen alltid er trygg.", "Автоматической подсыпки соли на всех мостах нет — полагаться на то, что мост всегда безопасен, нельзя."]
+        ["Broer saltes automatisk av vegvesenet, så de er alltid like trygge som resten av vegen", "Мосты автоматически посыпают солью, поэтому они всегда так же безопасны, как остальная дорога", "Det finnes ikke automatisk salting på alle broer, du kan ikke stole på at broen alltid er trygg.", "Автоматической подсыпки соли на всех мостах нет — полагаться на то, что мост всегда безопасен, нельзя."]
       ],
       "Broer er omgitt av kald luft på alle sider og mister varme raskere enn vanlig vei. De blir derfor ofte glatte og iskalde før resten av veien.",
       "Мосты окружены холодным воздухом со всех сторон и теряют тепло быстрее, чем обычная дорога. Поэтому они часто становятся скользкими раньше остальной трассы.",
@@ -504,7 +504,7 @@
       [
         ["Stopper og venter til lyset slutter å blinke", "Останавливаюсь и жду, пока сигнал не перестанет мигать"],
         ["Kjører raskt over før toget kommer", "Быстро проезжаю, пока поезд не подъехал", "Å prøve å rekke over før toget er ekstremt farlig, du skal stoppe når lyset blinker.", "Пытаться проскочить перед поездом крайне опасно — нужно остановиться, пока сигнал мигает."],
-        ["Kjører sakte over og ser meg for", "Медленно проезжаю, оглядываясь по сторонам", "Blinkende rødt lys krever full stopp, det holder ikke å bare kjøre sakte og se seg for.", "Мигающий красный требует полной остановки — ехать медленно и оглядываться недостаточно."],
+        ["Kjører sakte over og ser meg godt for, for det er ikke noe tog i sikte", "Медленно проезжаю, внимательно оглядываясь: поезда же не видно", "Blinkende rødt lys krever full stopp, det holder ikke å bare kjøre sakte og se seg for.", "Мигающий красный требует полной остановки — ехать медленно и оглядываться недостаточно."],
         ["Tuter og kjører over", "Сигналю и проезжаю", "Signalhorn endrer ingenting, blinkende rødt lys betyr stopp uansett.", "Гудок ничего не меняет — мигающий красный означает остановку в любом случае."]
       ],
       "Blinkende rødt lys ved planovergang betyr at tog nærmer seg. Du skal stoppe og vente til lyset slukker, selv om du ikke ser bom eller tog ennå.",
@@ -517,7 +517,7 @@
       [
         ["Holde god avstand og ikke kjøre forbi på høyre side", "Держать дистанцию и не пытаться обогнать справа"],
         ["Kjøre forbi på høyre side mens det er plass", "Обогнать справа, пока есть место", "Plassen som åpner seg til høyre er nettopp der vogntoget trenger å svinge inn, å kjøre der er svært farlig.", "Место, освобождающееся справа, — как раз то, куда грузовик собирается повернуть, ехать туда очень опасно."],
-        ["Tute for å få vogntoget til å svinge med en gang", "Посигналить, чтобы грузовик повернул сразу", "Signalhorn hjelper ikke, føreren trenger plassen til venstre for å få svingradius, ikke et signal om å skynde seg.", "Гудок не поможет — водителю нужно место слева для радиуса поворота, а не сигнал поторопиться."],
+        ["Tute for å få vogntoget til å svinge med en gang, så det slipper å vente", "Посигналить, чтобы грузовик повернул сразу и не задерживал", "Signalhorn hjelper ikke, føreren trenger plassen til venstre for å få svingradius, ikke et signal om å skynde seg.", "Гудок не поможет — водителю нужно место слева для радиуса поворота, а не сигнал поторопиться."],
         ["Kjøre tett bak for å presse fram svingen", "Прижаться вплотную сзади, чтобы поторопить с поворотом", "Å ligge tett bak reduserer din egen reaksjonstid og hjelper ikke vogntoget med svingen.", "Ехать вплотную сзади сокращает твоё время на реакцию и никак не помогает грузовику повернуть."]
       ],
       "Lange kjøretøy må ofte svinge ut til motsatt side for å få plass til høyresvingen. Å kjøre forbi på høyre side da er svært farlig — bli liggende bak og vent.",
@@ -542,7 +542,7 @@
       "Трамвай остановился на остановке посреди улицы, без островка безопасности между рельсами и тротуаром. Двери открылись. Что делаешь?",
       [
         ["Stopper bak trikken og venter til passasjerene har krysset over til fortauet", "Останавливаюсь позади трамвая и жду, пока пассажиры перейдут на тротуар"],
-        ["Kjører forbi trikken i vanlig fart, jeg har ikke plikt til å stoppe", "Проезжаю мимо трамвая с обычной скоростью — останавливаться не обязан", "Du har faktisk plikt til å stoppe når passasjerer krysser til fortauet uten trafikkøy.", "На самом деле обязанность остановиться есть — когда пассажиры переходят к тротуару без островка безопасности."],
+        ["Kjører forbi trikken i vanlig fart, jeg har ikke plikt til å stoppe når den står stille", "Проезжаю мимо трамвая с обычной скоростью: когда он стоит, останавливаться не обязан", "Du har faktisk plikt til å stoppe når passasjerer krysser til fortauet uten trafikkøy.", "На самом деле обязанность остановиться есть — когда пассажиры переходят к тротуару без островка безопасности."],
         ["Kjører forbi sakte samtidig som passasjerene krysser", "Медленно проезжаю мимо, пока пассажиры переходят", "Å kjøre forbi samtidig som passasjerene krysser er farlig, du skal stoppe helt til de er trygt over.", "Проезжать мимо, пока пассажиры переходят, опасно — нужно полностью остановиться, пока они не окажутся в безопасности."],
         ["Tuter for å få passasjerene til å skynde seg", "Сигналю, чтобы пассажиры поторопились", "Signalhorn skal ikke brukes for å presse passasjerene, du skal selv vente til de er over.", "Гудок нельзя использовать, чтобы поторопить пассажиров, — ждать должен ты сам, пока они не перейдут."]
       ],
@@ -568,7 +568,7 @@
       "Ты едешь в сильный дождь и вдруг чувствуешь, что руль стал «лёгким», а машина не реагирует на управление. Что это, и что делать?",
       [
         ["Vannplaning — slipp gassen forsiktig og hold rattet rett fram til dekkene får kontakt igjen", "Аквапланирование — плавно отпусти газ и держи руль прямо, пока шины снова не сцепятся с дорогой"],
-        ["Servostyringen har sviktet — trykk gassen i bunn for å få kontroll", "Отказал гидроусилитель руля — выжми газ до пола, чтобы вернуть контроль", "Dette er vannplaning, ikke svikt i servostyringen, og å gi full gass forverrer situasjonen.", "Это аквапланирование, а не отказ гидроусилителя, — газ до пола только ухудшит ситуацию."],
+        ["Servostyringen har sviktet — trykk gassen i bunn og hold rattet fast med begge hender for å få kontroll", "Отказал гидроусилитель руля — выжми газ до пола и держи руль двумя руками, чтобы вернуть контроль", "Dette er vannplaning, ikke svikt i servostyringen, og å gi full gass forverrer situasjonen.", "Это аквапланирование, а не отказ гидроусилителя, — газ до пола только ухудшит ситуацию."],
         ["Dette er normalt i regn — brems hardt med en gang", "Это нормально в дождь — резко затормози", "Hard bremsing ved vannplaning kan gjøre at bilen sklir enda mer ukontrollert.", "Резкое торможение при аквапланировании может сделать занос машины ещё более неконтролируемым."],
         ["Bilen er overopphetet — slå av motoren mens du kjører", "Машина перегрелась — заглуши двигатель на ходу", "Å slå av motoren i fart fjerner servostyring og bremsekraft og gjør situasjonen mye farligere.", "Заглушить двигатель на ходу — значит потерять усилитель руля и тормозов, что делает ситуацию гораздо опаснее."]
       ],
@@ -581,7 +581,7 @@
       "Ты въезжаешь в зону дорожных работ с жёлтыми (временными) знаками, показывающими ограничение скорости ниже обычного. Что действует?",
       [
         ["Den midlertidige (gule) fartsgrensen gjelder foran den faste skiltingen", "Действует временное (жёлтое) ограничение — оно важнее постоянных знаков"],
-        ["Den faste fartsgrensen gjelder alltid, gule skilt er bare informasjon", "Всегда действует постоянное ограничение, жёлтые знаки — просто информация", "Gule skilt er ikke bare informasjon, de er midlertidige og går foran den faste skiltingen.", "Жёлтые знаки — не просто информация, они временные и действуют вместо постоянных."],
+        ["Den faste fartsgrensen gjelder alltid, gule skilt er bare informasjon til de som jobber", "Всегда действует постоянное ограничение, жёлтые знаки — просто информация для дорожных рабочих", "Gule skilt er ikke bare informasjon, de er midlertidige og går foran den faste skiltingen.", "Жёлтые знаки — не просто информация, они временные и действуют вместо постоянных."],
         ["Du velger selv hvilken grense du følger", "Можно самому выбрать, какое ограничение соблюдать", "Fartsgrensen er ikke valgfri, den midlertidige gule skiltingen er bindende.", "Ограничение скорости — не на выбор, временный жёлтый знак обязателен."],
         ["Gule skilt gjelder bare for tunge kjøretøy", "Жёлтые знаки касаются только грузового транспорта", "Gule skilt gjelder alle kjøretøy i anleggsområdet, ikke bare tunge.", "Жёлтые знаки действуют для всех ТС в зоне работ, а не только для грузового транспорта."]
       ],
@@ -608,7 +608,7 @@
       [
         ["Insisterer på å utveksle navn, adresse og forsikringsopplysninger før noen kjører fra stedet", "Настаиваю на обмене именем, адресом и данными страховки, прежде чем кто-то уедет"],
         ["Lar den andre kjøre, det er bare en parkeringsplass", "Отпускаю его — это же просто парковка", "Plikten til å utveksle opplysninger gjelder også på parkeringsplass, ikke bare på vanlig vei.", "Обязанность обменяться данными действует и на парковке, а не только на обычной дороге."],
-        ["Ringer bare eget forsikringsselskap uken etter, uten å snakke med den andre føreren", "Просто звоню в свою страховую через неделю, не разговаривая со вторым водителем", "Det er ikke nok å ringe forsikringen senere, du skal utveksle opplysninger med den andre føreren på stedet.", "Позвонить в страховую позже недостаточно — данными нужно обменяться со вторым водителем на месте."],
+        ["Ringer bare eget forsikringsselskap uken etter, uten å snakke med den andre føreren eller gi navn", "Просто звоню в свою страховую через неделю, не разговаривая со вторым водителем и не называя себя", "Det er ikke nok å ringe forsikringen senere, du skal utveksle opplysninger med den andre føreren på stedet.", "Позвонить в страховую позже недостаточно — данными нужно обменяться со вторым водителем на месте."],
         ["Tar bilde av skaden og drar, det holder", "Фотографирую повреждения и уезжаю — этого достаточно", "Bilder erstatter ikke plikten til å utveksle navn og adresse med den andre parten.", "Фотографии не заменяют обязанность обменяться именем и адресом с другой стороной."]
       ],
       "Vegtrafikkloven § 12: alle som er innblandet i en trafikkulykke, skal straks stanse og har plikt til å oppgi navn og adresse (føreren også eierens navn og bilens kjennemerke). Det gjelder også ved bare materiell skade.",
@@ -685,7 +685,7 @@
       "Нерегулируемый перекрёсток без знаков. Справа едет велосипедист. Кто уступает?",
       [
         ["Du har vikeplikt for syklisten, høyreregelen gjelder også for syklister", "Ты уступаешь велосипедисту — правило правой руки действует и для велосипедистов"],
-        ["Syklisten må alltid vike for bil, uansett side", "Велосипедист всегда уступает машине, независимо от стороны", "Syklister har samme vikeplikt-status som andre kjøretøy etter høyreregelen, det finnes ikke noe unntak for dem.", "У велосипедистов те же права по правилу правой руки, что и у остальных — исключения для них нет."],
+        ["Syklisten må alltid vike for bil, uansett side, siden biler er tyngre og raskere", "Велосипедист всегда уступает машине, с какой бы стороны ни ехал, ведь машины тяжелее и быстрее", "Syklister har samme vikeplikt-status som andre kjøretøy etter høyreregelen, det finnes ikke noe unntak for dem.", "У велосипедистов те же права по правилу правой руки, что и у остальных — исключения для них нет."],
         ["Ingen har vikeplikt siden en av dere er syklist", "Никто никому не уступает, раз один из участников — велосипедист", "Høyreregelen gjelder for alt kjørende trafikk, sykkel inkludert. Det er alltid en som skal vike.", "Правило правой руки действует для любого движущегося транспорта, включая велосипед. Кто-то всегда уступает."],
         ["Du kan kjøre fort forbi fordi sykler er lettere å stoppe enn biler", "Можно проехать быстро — велосипед легче остановить, чем машину", "Vikeplikten avhenger av retning, ikke av hvor lett et kjøretøy kan stoppe.", "Кто уступает, зависит от направления движения, а не от того, насколько легко кому-то остановиться."]
       ],
@@ -698,7 +698,7 @@
       "Пешеход почти перешёл дорогу, ему осталось буквально пару шагов на дальней стороне. Можно ехать?",
       [
         ["Nei, vent til fotgjengeren er helt ute av gangfeltet", "Нет, подожди, пока пешеход полностью не покинет переход"],
-        ["Ja, siden fotgjengeren er langt unna bilen din", "Да, пешеход ведь далеко от твоей машины", "Vikeplikten gjelder hele gangfeltet, ikke bare den delen nærmest deg. Du skal vente til feltet er helt fritt.", "Обязанность уступить действует на весь переход целиком, а не только на ближнюю к тебе часть. Ждать нужно, пока переход полностью не освободится."],
+        ["Ja, siden fotgjengeren er langt unna bilen din og snart er ute av veien", "Да, пешеход ведь далеко от твоей машины и скоро уйдёт с дороги", "Vikeplikten gjelder hele gangfeltet, ikke bare den delen nærmest deg. Du skal vente til feltet er helt fritt.", "Обязанность уступить действует на весь переход целиком, а не только на ближнюю к тебе часть. Ждать нужно, пока переход полностью не освободится."],
         ["Ja, du kan kjøre sakte forbi bak fotgjengeren", "Да, можно медленно проехать позади пешехода", "Så lenge fotgjengeren er i gangfeltet, har du vikeplikt. Å kjøre forbi mens han fortsatt går, kan skremme ham og gir ham ikke ro til å gå over.", "Пока пешеход на переходе, ты обязан уступать. Проезжать, пока он ещё идёт, — значит пугать его и не давать спокойно перейти."],
         ["Ja, men bare hvis du tuter først", "Да, но только если сначала посигналить", "Lydsignal gir deg ikke rett til å kjøre gjennom et gangfelt noen fortsatt bruker.", "Сигнал не даёт права проехать через переход, пока по нему ещё идёт человек."]
       ],
@@ -711,7 +711,7 @@
       "Светофор мигает жёлтым во всех направлениях (работает в аварийном режиме). Других знаков на перекрёстке нет. Машина B едет справа. Кто уступает?",
       [
         ["Du har vikeplikt for B, høyreregelen gjelder som om lyset var slukket", "Ты уступаешь B — действует правило правой руки, как будто светофор выключен"],
-        ["Ingen har vikeplikt, blinkende gult betyr fri kjøring for alle", "Никто не уступает, мигающий жёлтый значит «можно всем ехать свободно»", "Blinkende gult betyr bare at lyset er satt ut av vanlig drift og krever særlig aktsomhet, det fjerner ikke vikepliktsreglene, det aktiverer dem.", "Мигающий жёлтый означает лишь, что светофор работает в особом режиме и требует повышенной осторожности — правила приоритета от этого не исчезают, наоборот, включаются."],
+        ["Ingen har vikeplikt, blinkende gult betyr fri kjøring for alle som kommer først", "Никто не уступает: мигающий жёлтый значит «свободный проезд» для всех, кто первым подъехал", "Blinkende gult betyr bare at lyset er satt ut av vanlig drift og krever særlig aktsomhet, det fjerner ikke vikepliktsreglene, det aktiverer dem.", "Мигающий жёлтый означает лишь, что светофор работает в особом режиме и требует повышенной осторожности — правила приоритета от этого не исчезают, наоборот, включаются."],
         ["Du har forrang siden lyset uansett teller som grønt for deg", "У тебя преимущество, потому что мигающий свет всё равно считается зелёным для тебя", "Blinkende gult er ikke det samme som grønt lys, det betyr at lyssignalet ikke styrer krysset lenger.", "Мигающий жёлтый — это не то же самое, что зелёный, это значит, что светофор больше не управляет перекрёстком."],
         ["Dere må begge stoppe helt og vente til den andre kjører først", "Обеим машинам нужно полностью остановиться и ждать, пока другая поедет первой", "Det er ikke krav om full stopp for begge, bare om å vise vikeplikt etter høyreregelen på vanlig måte.", "Полная остановка для обоих не требуется — нужно просто уступить по обычному правилу правой руки."]
       ],
@@ -752,7 +752,7 @@
         ["Se deg over skulderen og sjekke om det kommer en syklist, før du åpner døren forsiktig", "Оглянуться через плечо и проверить, не едет ли велосипедист, прежде чем аккуратно открыть дверь"],
         ["Åpne døren raskt, syklister har plikt til å se opp for dører", "Быстро открыть дверь — велосипедисты сами обязаны следить за дверями", "Det er føreren som må sjekke for syklister før døren åpnes, ikke omvendt. En syklist rekker ofte ikke å reagere på en dør som åpnes brått.", "Именно водитель должен проверить, нет ли велосипедистов, прежде чем открыть дверь, а не наоборот. Велосипедист часто просто не успевает среагировать на резко открывшуюся дверь."],
         ["Bruke høyre hånd til å åpne døren fra førersetet, det er nok", "Открыть дверь правой рукой с водительского места — этого достаточно", "Å bruke motsatt hånd hjelper deg å snu overkroppen og se bakover, men det erstatter ikke å faktisk sjekke om det kommer noen.", "Открывание дальней рукой помогает развернуть корпус и посмотреть назад, но само по себе не заменяет реальную проверку — велосипедиста всё равно нужно высматривать."],
-        ["Det er ikke noe å tenke på, sykkelfeltet er syklistens eget ansvar", "Тут не о чем думать — велополоса — это забота самого велосипедиста", "Å åpne en bildør rett foran en syklist kan forårsake en alvorlig ulykke. Ansvaret for å sjekke ligger hos deg som åpner døren.", "Открыть дверь прямо перед велосипедистом — это может привести к серьёзной аварии. Ответственность за проверку лежит на том, кто открывает дверь."]
+        ["Det er ikke noe å tenke på, sykkelfeltet er syklistens eget ansvar og han må selv se opp", "Тут не о чем думать: велополоса — забота самого велосипедиста, он сам должен смотреть", "Å åpne en bildør rett foran en syklist kan forårsake en alvorlig ulykke. Ansvaret for å sjekke ligger hos deg som åpner døren.", "Открыть дверь прямо перед велосипедистом — это может привести к серьёзной аварии. Ответственность за проверку лежит на том, кто открывает дверь."]
       ],
       "Å åpne bildøren uten å se seg for («dooring») er en vanlig årsak til alvorlige sykkelulykker. Sjekk alltid i speilet og over skulderen for syklister før du åpner døren mot et sykkelfelt eller en kjørebane.",
       "Открывание двери без проверки («дуринг») — частая причина серьёзных аварий с велосипедистами. Перед тем как открыть дверь в сторону велополосы или проезжей части, всегда проверяй зеркало и оглядывайся через плечо.",
@@ -776,7 +776,7 @@
       "Зимой ты едешь вниз по длинному крутому спуску по снегу и льду. Как разумнее всего контролировать скорость?",
       [
         ["Kjøre i et lavt gir og bruke motorbremsing, i tillegg til lette bremsetrykk", "Ехать на пониженной передаче, используя торможение двигателем, и слегка подтормаживать"],
-        ["Sette inn kraftig og lang bremsing hele veien ned", "Всю дорогу вниз тормозить сильно и долго", "Lang, kraftig bremsing på glatt føre øker faren for at hjulene mister grepet og bilen sklir ukontrollert.", "Долгое сильное торможение на скользком покрытии повышает риск, что колёса потеряют сцепление, и машину понесёт."],
+        ["Sette inn kraftig og lang bremsing hele veien ned, så bilen holder lav og jevn fart", "Всю дорогу вниз тормозить сильно и долго, чтобы машина держала низкую ровную скорость", "Lang, kraftig bremsing på glatt føre øker faren for at hjulene mister grepet og bilen sklir ukontrollert.", "Долгое сильное торможение на скользком покрытии повышает риск, что колёса потеряют сцепление, и машину понесёт."],
         ["Kjøre i fri (nøytral) for å spare drivstoff", "Ехать на нейтральной передаче, чтобы сэкономить топливо", "I fri gir mister du motorbremsingen og må stole helt på fotbremsen, det gir dårligere kontroll i bakken.", "На нейтральной передаче ты теряешь торможение двигателем и полагаешься только на педаль тормоза — контроль в спуске хуже."],
         ["Øke farten litt for å komme fortere gjennom bakken", "Слегка увеличить скорость, чтобы быстрее проехать спуск", "Høyere fart i en bratt bakke på glatt føre gjør det enda vanskeligere å stoppe i tide hvis noe skjer.", "Более высокая скорость на скользком крутом спуске ещё больше усложняет остановку вовремя, если что-то случится."]
       ],
@@ -815,7 +815,7 @@
       "Ты медленно едешь мимо тротуара. Велосипедист съезжает с тротуара на проезжую часть прямо перед тобой. Кто уступает?",
       [
         ["Syklisten har vikeplikt for meg, siden han kommer fra fortau/sykkelveg ut i kjørebanen", "Уступает велосипедист — он выезжает с тротуара/велодорожки на проезжую часть"],
-        ["Jeg må vike, syklister har alltid forrang i trafikken", "Уступаю я — у велосипедистов всегда преимущество", "Syklister har ikke automatisk forrang overalt. Den som kjører ut fra fortau eller sykkelveg til kjørebanen, skal selv vike for trafikken der.", "У велосипедистов нет автоматического преимущества везде. Тот, кто выезжает с тротуара или велодорожки на проезжую часть, сам обязан уступить транспорту на ней."],
+        ["Jeg må vike, syklister har alltid forrang i trafikken fordi de er svakere og mer utsatte", "Уступаю я: у велосипедистов всегда преимущество, ведь они слабее и уязвимее", "Syklister har ikke automatisk forrang overalt. Den som kjører ut fra fortau eller sykkelveg til kjørebanen, skal selv vike for trafikken der.", "У велосипедистов нет автоматического преимущества везде. Тот, кто выезжает с тротуара или велодорожки на проезжую часть, сам обязан уступить транспорту на ней."],
         ["Høyreregelen avgjør, siden syklisten kommer fra høyre", "Решает правило правой руки, ведь велосипедист справа", "Høyreregelen gjelder mellom veier i et kryss, ikke når noen kjører ut fra fortau eller sykkelveg til kjørebanen.", "Правило правой руки действует между дорогами на перекрёстке, а не когда кто-то выезжает с тротуара или велодорожки на проезжую часть."],
         ["Den som kommer først til stedet, kjører først", "Первым едет тот, кто раньше подъехал", "Ankomsttidspunkt er ikke avgjørende her. Regelen er klar: den som kommer fra fortau eller sykkelveg, har vikeplikt uansett.", "Момент прибытия тут роли не играет. Правило чёткое: выезжающий с тротуара или велодорожки уступает в любом случае."]
       ],
@@ -828,7 +828,7 @@
       "Ты подъезжаешь к кругу, на котором есть светофор, и горит красный. Что делаешь?",
       [
         ["Stopper for det røde lyset, selv om jeg ser at det er plass i rundkjøringen", "Останавливаюсь на красный, даже если вижу, что на круге есть место"],
-        ["Kjører inn som vanlig, i rundkjøring er det bare vikeplikt, ikke stopplikt", "Еду как обычно — на круге действует только уступание, а не остановка", "Der en rundkjøring er signalregulert, går lyset foran den vanlige vikeplikten. Rødt lys betyr stopp, akkurat som i et vanlig kryss.", "Там, где круг регулируется светофором, сигнал важнее обычного правила уступания. Красный значит стоп, точно как на обычном перекрёстке."],
+        ["Kjører inn som vanlig, i rundkjøring er det bare vikeplikt, ikke stopplikt for lyset", "Еду как обычно: на круге действует только уступание, а светофор не обязывает останавливаться", "Der en rundkjøring er signalregulert, går lyset foran den vanlige vikeplikten. Rødt lys betyr stopp, akkurat som i et vanlig kryss.", "Там, где круг регулируется светофором, сигнал важнее обычного правила уступания. Красный значит стоп, точно как на обычном перекрёстке."],
         ["Senker bare farten litt og kjører videre", "Просто немного сбрасываю скорость и еду дальше", "Rødt lys krever full stopp, ikke bare fartsreduksjon, selv i en rundkjøring.", "Красный требует полной остановки, а не просто снижения скорости, даже на круге."],
         ["Ser bort fra lyset fordi rundkjøringer alltid styres av vikeplikt", "Игнорирую светофор — круги всегда регулируются уступанием", "Noen rundkjøringer er signalregulerte nettopp for å styre stor trafikkmengde, og da gjelder lyset, ikke den vanlige vikeplikten.", "Некоторые круги как раз регулируются светофором, чтобы справляться с большим потоком — тогда действует сигнал, а не обычное правило уступания."]
       ],
@@ -854,7 +854,7 @@
       "Ты подъезжаешь к пешеходному переходу, над которым мигает жёлтый сигнал — без красного и зелёного. Пешеход готов переходить дорогу. Что делаешь?",
       [
         ["Senker farten, viser ekstra aktsomhet og slipper fotgjengeren fram i gangfeltet", "Снижаю скорость, проявляю особую осторожность и пропускаю пешехода на переходе"],
-        ["Kjører som normalt, blinkende gult betyr at jeg har forrang", "Еду как обычно — мигающий жёлтый значит, что у меня преимущество", "Blinkende gult gir ingen forrang til noen, det er bare et varsel om å vise særlig aktsomhet. Fotgjengeren i gangfeltet har fortsatt rett til å gå, og du skal slippe ham fram.", "Мигающий жёлтый никому не даёт преимущества — это просто сигнал проявить особую осторожность. Пешеход на переходе всё равно имеет право пройти, а ты его пропускаешь."],
+        ["Kjører som normalt, blinkende gult betyr at jeg har forrang foran alle fotgjengere i gangfeltet", "Еду как обычно: мигающий жёлтый значит, что у меня преимущество перед всеми пешеходами на переходе", "Blinkende gult gir ingen forrang til noen, det er bare et varsel om å vise særlig aktsomhet. Fotgjengeren i gangfeltet har fortsatt rett til å gå, og du skal slippe ham fram.", "Мигающий жёлтый никому не даёт преимущества — это просто сигнал проявить особую осторожность. Пешеход на переходе всё равно имеет право пройти, а ты его пропускаешь."],
         ["Stopper midt i gangfeltet og vinker fotgjengeren over", "Останавливаюсь прямо на переходе и машу пешеходу, чтобы переходил", "Du skal unngå stans på gangfelt (trafikkreglene § 9 nr 4). Stans foran gangfeltet.", "Останавливаться на переходе нельзя (trafikkreglene § 9 nr 4) — останавливайся перед ним."],
         ["Kjører forbi fordi lyset ikke er rødt", "Проезжаю, ведь сигнал не красный", "Fraværet av rødt lys fritar deg ikke for vikeplikten overfor fotgjengere som står klare til å gå ut i gangfeltet.", "Отсутствие красного не освобождает от обязанности уступить пешеходам, которые готовы выйти на переход."]
       ],
@@ -880,7 +880,7 @@
       "Ты едешь за трактором, который тащится медленно. Осевая прерывистая, но впереди видно, что она становится сплошной прямо перед вершиной подъёма. Что делаешь?",
       [
         ["Avbryter planen om forbikjøring der, og venter til jeg har bedre sikt og lovlig linje", "Отменяю обгон именно там и жду, пока не будет лучше видимость и разрешающая разметка"],
-        ["Rekker forbikjøringen akkurat før den heltrukne linjen begynner", "Успеваю обогнать как раз перед началом сплошной линии", "En uoversiktlig bakketopp er farlig for forbikjøring uansett hvor linjen begynner, og du vet ikke sikkert at du rekker det trygt før linjen eller bakketoppen.", "Непросматриваемая вершина подъёма опасна для обгона независимо от того, где начинается линия, и ты не можешь быть уверен, что успеешь безопасно до линии или вершины."],
+        ["Rekker forbikjøringen akkurat før den heltrukne linjen begynner, og regner med at møtende er langt unna", "Успеваю обогнать как раз перед началом сплошной линии и рассчитываю, что встречные ещё далеко", "En uoversiktlig bakketopp er farlig for forbikjøring uansett hvor linjen begynner, og du vet ikke sikkert at du rekker det trygt før linjen eller bakketoppen.", "Непросматриваемая вершина подъёма опасна для обгона независимо от того, где начинается линия, и ты не можешь быть уверен, что успеешь безопасно до линии или вершины."],
         ["Kjører forbi likevel, stiplet linje der jeg starter gjør det lovlig", "Всё равно обгоняю — раз начал на прерывистой, значит можно", "Det er hele forbikjøringen, ikke bare starten, som må skje på stiplet linje og med god sikt. Fullføres den over en heltrukket linje eller uoversiktlig bakketopp, er det ulovlig.", "На прерывистой линии и при хорошей видимости должен проходить весь обгон целиком, а не только его начало. Если он завершается на сплошной линии или у непросматриваемого подъёма — это нарушение."],
         ["Tuter og kjører forbi i høy fart for å bli fort ferdig", "Сигналю и обгоняю на большой скорости, чтобы быстрее закончить", "Høyere fart øker faren ved en uoversiktlig bakketopp i stedet for å redusere den, og signalhorn endrer ikke på at sikten er for dårlig.", "Более высокая скорость у непросматриваемого подъёма только увеличивает опасность, а не снижает её, а гудок никак не улучшает видимость."]
       ],
@@ -987,7 +987,7 @@
       [
         ["Når jeg har passert avkjøringen før min, rett før jeg skal ut", "Когда проехал съезд перед своим — прямо перед выездом"],
         ["Med en gang jeg kjører inn i rundkjøringen", "Сразу при въезде на круг", "Blinker du høyre allerede ved innkjøring, tror de som venter ved første avkjøring at du skal ut der.", "Если включить правый уже на въезде, те, кто ждёт у первого съезда, решат, что ты выезжаешь там."],
-        ["Jeg trenger ikke blinke når jeg kjører rett fram", "Не нужно включать, раз еду прямо", "Du skal alltid gi tegn til høyre før du forlater rundkjøringen, også når du skal rett fram.", "Перед выездом с круга правый поворотник включают всегда, даже если едешь прямо."],
+        ["Jeg trenger ikke blinke når jeg kjører rett fram, da følger jeg bare rundkjøringen", "Не нужно включать поворотник, когда еду прямо: я просто следую по кругу", "Du skal alltid gi tegn til høyre før du forlater rundkjøringen, også når du skal rett fram.", "Перед выездом с круга правый поворотник включают всегда, даже если едешь прямо."],
         ["Jeg blinker venstre hele veien rundt", "Всю дорогу по кругу мигаю левым", "Venstre blinklys brukes ved innkjøring bare når du skal langt rundt, og aldri når du skal ut.", "Левый включают на въезде, только если едешь далеко по кругу, и никогда — при выезде."]
       ],
       "Skal du ut i første avkjøring, blinker du høyre allerede før innkjøringen. Skal du lenger, blinker du høyre når du har passert avkjøringen før din, slik at andre ser hvor du skal ut.",
@@ -1013,7 +1013,7 @@
       [
         ["Holder avstand og venter til B er ferdig med forbikjøringen før jeg vurderer min egen", "Держу дистанцию и жду, пока B закончит обгон, прежде чем думать о своём"],
         ["Kjører forbi både B og syklisten samtidig i én bevegelse", "Обгоняю сразу и B, и велосипедиста одним манёвром", "Å kjøre forbi to kjøretøy samtidig gir deg mye dårligere oversikt og margin, og er svært farlig hvis noe uventet skjer.", "Обгон сразу двух участников одним манёвром резко снижает обзор и запас безопасности — это очень опасно при любой неожиданности."],
-        ["Ligger tett bak B for å få bedre fart til egen forbikjøring etterpå", "Прижимаюсь к B вплотную, чтобы разогнаться для своего обгона", "Kort avstand bak en bil som kjører forbi gir deg mindre tid til å reagere hvis B må bremse eller avbryte forbikjøringen.", "Короткая дистанция за обгоняющей машиной оставляет меньше времени на реакцию, если B придётся тормозить или прервать обгон."],
+        ["Ligger tett bak B for å få bedre fart til egen forbikjøring etterpå, så jeg slipper å miste tid", "Прижимаюсь к B вплотную, чтобы разогнаться для своего обгона и не терять время", "Kort avstand bak en bil som kjører forbi gir deg mindre tid til å reagere hvis B må bremse eller avbryte forbikjøringen.", "Короткая дистанция за обгоняющей машиной оставляет меньше времени на реакцию, если B придётся тормозить или прервать обгон."],
         ["Tuter for å få B til å skynde seg forbi syklisten", "Сигналю, чтобы B поторопился с обгоном велосипедиста", "Tuting for å presse en annen fører til å skynde seg under forbikjøring øker faren og kan gi en hastig, dårlig vurdert manøver.", "Сигналить, чтобы поторопить другого водителя во время обгона, опасно — это может привести к поспешному и необдуманному манёвру."]
       ],
       "Når bilen foran deg kjører forbi noen, holder du avstand og venter til manøveren er ferdig før du planlegger din egen forbikjøring.",
@@ -1027,7 +1027,7 @@
         ["Senker farten kraftig, siden barn kan løpe ut fra foran eller bak bussen uten å se seg for", "Сильно снижаю скорость — дети могут выбежать из-за автобуса, не посмотрев по сторонам"],
         ["Kjører forbi i vanlig fart, siden bussen uansett har stoppet helt", "Еду в обычном темпе — автобус же полностью остановился", "At bussen har stoppet, sier ingenting om hvor barna beveger seg, faren for at et barn løper ut i veien er like stor.", "Остановка автобуса никак не говорит о том, куда побегут дети — риск, что ребёнок выскочит на дорогу, остаётся высоким."],
         ["Tuter for å varsle barna om at jeg kommer", "Сигналю, чтобы предупредить детей о своём приближении", "Tuting skremmer og forvirrer barn mer enn det hjelper, lav fart og god oppmerksomhet er tryggere.", "Сигнал скорее пугает и путает детей, чем помогает — надёжнее низкая скорость и внимательность."],
-        ["Kjører forbi på den siden der det er mest plass, uten å senke farten", "Проезжаю с той стороны, где больше места, не снижая скорость", "Å prioritere god plass fremfor lav fart hjelper ikke hvis et barn plutselig løper ut, farten er det viktigste du kan justere.", "Думать о запасе места важнее скорости не поможет, если ребёнок внезапно выбежит — главное именно снизить скорость."]
+        ["Kjører forbi på den siden der det er mest plass, uten å senke farten, siden bussen står stille", "Проезжаю с той стороны, где больше места, не снижая скорость: автобус ведь стоит", "Å prioritere god plass fremfor lav fart hjelper ikke hvis et barn plutselig løper ut, farten er det viktigste du kan justere.", "Думать о запасе места важнее скорости не поможет, если ребёнок внезапно выбежит — главное именно снизить скорость."]
       ],
       "Barn er uforutsigbare og kan løpe ut i veien uten å se seg for, spesielt rundt en skolebuss. Senk farten kraftig og vær klar til å stoppe til bussen har kjørt videre og barna er i sikkerhet.",
       "Дети непредсказуемы и могут выбежать на дорогу, не посмотрев по сторонам, особенно у школьного автобуса. Сильно снижай скорость и будь готов остановиться, пока автобус не уедет, а дети не окажутся в безопасности.",
@@ -1051,7 +1051,7 @@
       "Тебе выписали рецептурное лекарство, на упаковке — красный предупреждающий треугольник, и после приёма тебя клонит в сон. Можно ли садиться за руль?",
       [
         ["Nei, kjøreevnen kan være nedsatt selv om legemidlet er lovlig og foreskrevet av lege", "Нет — способность управлять машиной может быть снижена, даже если лекарство законное и выписано врачом"],
-        ["Ja, siden legemidlet er foreskrevet av lege og dermed alltid lovlig å kjøre med", "Да, лекарство выписано врачом, значит с ним всегда можно за руль", "At et legemiddel er foreskrevet og lovlig å bruke, betyr ikke at det er trygt å kjøre når det faktisk påvirker kjøreevnen din.", "То, что лекарство выписано и его приём законен, не означает, что безопасно садиться за руль, если оно реально влияет на твои способности."],
+        ["Ja, siden legemidlet er foreskrevet av lege og dermed alltid lovlig å kjøre med, uansett dose", "Да, лекарство выписано врачом, значит с ним всегда можно за руль, при любой дозе", "At et legemiddel er foreskrevet og lovlig å bruke, betyr ikke at det er trygt å kjøre når det faktisk påvirker kjøreevnen din.", "То, что лекарство выписано и его приём законен, не означает, что безопасно садиться за руль, если оно реально влияет на твои способности."],
         ["Ja, varseltrekanten gjelder bare for maskiner på jobb, ikke for bilkjøring", "Да, треугольник касается только работы с техникой, не вождения", "Varseltrekanten på legemidler advarer nettopp mot bilkjøring og annen aktivitet som krever årvåkenhet.", "Предупреждающий треугольник на лекарствах как раз предупреждает об опасности вождения и другой деятельности, требующей внимания."],
         ["Ja, så lenge du ikke har drukket alkohol i tillegg", "Да, если вдобавок не пил алкоголь", "Fravær av alkohol endrer ikke på at legemidlet alene kan nedsette kjøreevnen din, det er selve påvirkningen som avgjør.", "Отсутствие алкоголя не меняет того, что само лекарство может снижать способность управлять машиной — важно само состояние, а не алкоголь."]
       ],
@@ -1075,7 +1075,7 @@
       "Подъезжаешь к перекрёстку со знаком «Stopp». Дорога слева и справа выглядит совсем пустой, насколько видно. Что делаешь?",
       [
         ["Stopper helt ved stopplinjen, selv om vegen ser tom ut, og kjører videre når det er klart", "Полностью останавливаюсь у стоп-линии, даже если дорога выглядит пустой, и еду дальше, когда убедился, что чисто"],
-        ["Senker bare farten og kjører videre siden jeg ikke ser noen biler", "Просто снижаю скорость и еду дальше, раз машин не видно", "Stoppskilt krever full stopp ved stopplinjen uansett om vegen virker klar, det er ikke nok å senke farten.", "Знак «Stopp» требует полной остановки у стоп-линии независимо от того, кажется ли дорога свободной — просто притормозить недостаточно."],
+        ["Senker bare farten og kjører videre siden jeg ikke ser noen biler i noen av retningene og har god sikt", "Просто снижаю скорость и еду дальше: машин не видно ни в одну сторону, и обзор хороший", "Stoppskilt krever full stopp ved stopplinjen uansett om vegen virker klar, det er ikke nok å senke farten.", "Знак «Stopp» требует полной остановки у стоп-линии независимо от того, кажется ли дорога свободной — просто притормозить недостаточно."],
         ["Stopper midt i krysset for å se bedre til begge sider", "Останавливаюсь посреди перекрёстка, чтобы лучше осмотреться по сторонам", "Du skal stoppe ved stopplinjen før krysset, ikke inni krysset der du er i vegen for annen trafikk.", "Останавливаться нужно у стоп-линии перед перекрёстком, а не внутри него, где ты мешаешь другому движению."],
         ["Stopper bare hvis det er andre kjøretøy synlig i krysset", "Останавливаюсь только если в перекрёстке видны другие машины", "Plikten til å stoppe ved stoppskilt gjelder alltid, den er ikke avhengig av om du ser andre kjøretøy der og da.", "Обязанность остановиться у знака «Stopp» действует всегда, она не зависит от того, видишь ли ты в этот момент другие машины."]
       ],
@@ -1114,7 +1114,7 @@
       "Тебе нужно повернуть направо через велополосу. Сзади по велополосе едет электросамокат, ему прямо. Кто уступает?",
       [
         ["Jeg har vikeplikt for elsparkesykkelen, siden den kjører rett fram i sykkelfeltet", "Уступаю я — электросамокат едет прямо по велополосе"],
-        ["Elsparkesykkelen har vikeplikt for meg siden den er mindre enn en bil", "Уступает электросамокат — он меньше машины", "Størrelsen på kjøretøyet avgjør ikke vikeplikten, det avgjørende er at føreren som svinger skal vike for den som kjører rett fram.", "Размер транспортного средства не определяет, кто уступает — важно то, что поворачивающий уступает едущему прямо."],
+        ["Elsparkesykkelen har vikeplikt for meg siden den er mindre enn en bil og kommer bakfra", "Электросамокат уступает мне: он меньше машины и едет сзади", "Størrelsen på kjøretøyet avgjør ikke vikeplikten, det avgjørende er at føreren som svinger skal vike for den som kjører rett fram.", "Размер транспортного средства не определяет, кто уступает — важно то, что поворачивающий уступает едущему прямо."],
         ["Ingen har vikeplikt, vi må bare avpasse farten etter hverandre", "Никто не уступает, просто подстраиваем скорость друг под друга", "Her gjelder en klar vikepliktregel, det er ikke en situasjon der dere bare skal avpasse farten uten en avklart vikeplikt.", "Здесь действует чёткое правило уступки, это не ситуация, где просто подстраивают скорость без определённого приоритета."],
         ["Elsparkesykkelen må stoppe helt siden den kjører i sykkelfeltet", "Электросамокат обязан полностью остановиться, потому что едет по велополосе", "Den som kjører rett fram i sykkelfeltet trenger ikke stoppe, det er bilen som svinger som skal vike og eventuelt stoppe.", "Тому, кто едет прямо по велополосе, останавливаться не нужно — уступить и при необходимости остановиться должна поворачивающая машина."]
       ],
@@ -1127,7 +1127,7 @@
       "Ты едешь прямо навстречу низкому солнцу, которое почти не даёт разглядеть дорогу. Что тебе следует сделать?",
       [
         ["Senker farten, bruker solskjerm/solbriller og er forberedt på å stoppe om nødvendig", "Снижаю скорость, использую солнцезащитный козырёк или очки и готов остановиться, если понадобится"],
-        ["Kjører som vanlig siden lav sol ikke regnes som et trafikkfarlig forhold", "Еду как обычно — низкое солнце не считается опасным дорожным фактором", "Lav sol kan blende like mye som mørke eller tåke og må tas like seriøst, det er ikke et ufarlig forhold.", "Низкое солнце может слепить не меньше, чем темнота или туман, и к нему нужно относиться так же серьёзно — это не безобидный фактор."],
+        ["Kjører som vanlig siden lav sol ikke regnes som et trafikkfarlig forhold i norsk lov eller regler", "Еду как обычно: низкое солнце не считается опасным фактором ни по закону, ни по правилам", "Lav sol kan blende like mye som mørke eller tåke og må tas like seriøst, det er ikke et ufarlig forhold.", "Низкое солнце может слепить не меньше, чем темнота или туман, и к нему нужно относиться так же серьёзно — это не безобидный фактор."],
         ["Blinker med fjernlys for å varsle møtende om at jeg nesten ikke ser", "Мигаю дальним светом, чтобы предупредить встречных, что почти не вижу дорогу", "Fjernlys mot møtende i dagslys gir ikke bedre sikt for deg og kan virke forvirrende eller unødig for andre.", "Дальний свет встречным днём не улучшает твою видимость и может только сбить с толку или быть неуместным для других."],
         ["Lukker øynene et kort øyeblikk for å unngå å bli blendet", "На короткое время закрываю глаза, чтобы не слепило", "Å kjøre med lukkede øyne, selv et kort øyeblikk, gjør at du ikke ser vegen i det hele tatt og er svært farlig.", "Вождение с закрытыми глазами, даже на мгновение, означает, что ты вообще не видишь дорогу — это очень опасно."]
       ],
@@ -1141,7 +1141,7 @@
       [
         ["Slipper gassen rolig og lar farten synke gradvis, uten å bremse brått eller styre mye", "Плавно отпускаю газ и даю скорости снизиться постепенно, не тормозя резко и не крутя руль"],
         ["Bremser hardt med en gang for å få kontroll før det blir verre", "Сразу резко торможу, чтобы взять ситуацию под контроль, пока не стало хуже", "Hard bremsing ved slingring kan forsterke svingningene og gjøre at du mister kontrollen helt.", "Резкое торможение при раскачивании может усилить колебания и привести к полной потере контроля."],
-        ["Øker farten litt for å stramme opp koblingen mellom bil og henger", "Слегка увеличиваю скорость, чтобы «подтянуть» сцепку между машиной и прицепом", "Høyere fart forsterker slingringen i stedet for å dempe den, det er stikk i strid med hva som hjelper her.", "Увеличение скорости усиливает раскачивание, а не гасит его, — это прямо противоположно тому, что нужно делать."],
+        ["Øker farten litt for å stramme opp koblingen mellom bil og henger og stabilisere vogntoget", "Слегка увеличиваю скорость, чтобы «подтянуть» сцепку между машиной и прицепом и стабилизировать состав", "Høyere fart forsterker slingringen i stedet for å dempe den, det er stikk i strid med hva som hjelper her.", "Увеличение скорости усиливает раскачивание, а не гасит его, — это прямо противоположно тому, что нужно делать."],
         ["Styrer kraftig mot siden hengeren svinger for å rette den opp", "Резко выворачиваю руль в сторону, куда качнулся прицеп, чтобы его выровнять", "Kraftig motstyring forsterker ofte slingringen videre, det beste er å styre minimalt og la farten synke.", "Резкое противоруление часто только усиливает раскачивание дальше, лучше минимально работать рулём и дать скорости упасть."]
       ],
       "Ved slingring skal du slippe gassen rolig og la farten synke gradvis, uten å bremse hardt eller styre mye. Brå inngrep forsterker som regel slingringen.",
@@ -1154,7 +1154,7 @@
       [
         ["Stopper og lar barna gå over, og kjører først når gangfeltet er fritt", "Останавливаюсь, пропускаю детей и еду, только когда переход свободен"],
         ["Kjører videre, skolepatruljen er ikke politi", "Еду дальше — школьный патруль не полиция", "Du har vikeplikt for gående som er på vei ut i gangfeltet (§ 9 nr 2), og ved skolepatrulje skal du holde særlig liten fart og stanse om nødvendig (§ 13 nr 2 b).", "Ты уступаешь пешеходам, которые выходят на переход (§ 9 nr 2), а у школьного патруля обязан ехать особенно медленно и при необходимости остановиться (§ 13 nr 2 b)."],
-        ["Senker bare farten og kjører forsiktig forbi barna", "Только сбавляю скорость и осторожно проезжаю мимо детей", "Barna er på vei ut i gangfeltet. Da skal du stanse og la dem gå over, ikke kjøre forbi.", "Дети выходят на переход — нужно остановиться и пропустить их, а не проезжать мимо."],
+        ["Senker bare farten og kjører forsiktig forbi barna uten å stoppe for dem", "Только сбавляю скорость и осторожно проезжаю мимо детей, не останавливаясь", "Barna er på vei ut i gangfeltet. Da skal du stanse og la dem gå over, ikke kjøre forbi.", "Дети выходят на переход — нужно остановиться и пропустить их, а не проезжать мимо."],
         ["Blinker med lysene så patruljen skynder seg", "Мигаю фарами, чтобы патруль поторопился", "Lyssignal brukt for å presse andre er unødig bruk og forbudt (§ 14 nr 1).", "Световой сигнал, чтобы поторопить других, — ненужное использование, оно запрещено (§ 14 nr 1)."]
       ],
       "Trafikkreglene § 13 nr 2 b: ved passering av skolepatrulje skal du holde særlig liten fart og om nødvendig stanse. § 9 nr 2: du har vikeplikt for gående som er i eller på vei ut i gangfeltet. Skolepatruljen dirigerer barna, ikke bilene.",
@@ -1176,7 +1176,7 @@
       "Зимой вдоль узкой дороги намело высокие снежные брустверы, и на твоей стороне есть разъезд (møteplass). Встречная машина (B) уже начала въезжать на суженный из-за снега участок впереди. Что делаешь?",
       [
         ["Kjører inn på møteplassen på min side og venter til B har passert den smale delen", "Заезжаю в разъезд на своей стороне и жду, пока B проедет суженный участок"],
-        ["Fortsetter rett fram i vanlig fart, siden jeg kom til møteplassen først", "Продолжаю ехать в обычном темпе — я подъехал к разъезду первым", "Det avgjør ikke hvem som kom først. Møteplassen er på din side, og B er allerede inne på den smale strekningen, så det er du som skal bruke møteplassen og vente.", "Кто первый приехал — не важно. Разъезд на твоей стороне, а B уже въехал на узкий участок, поэтому именно тебе нужно заехать в разъезд и подождать."],
+        ["Fortsetter rett fram i vanlig fart, siden jeg kom til møteplassen først og har forrang", "Продолжаю ехать в обычном темпе: я подъехал к разъезду первым и у меня приоритет", "Det avgjør ikke hvem som kom først. Møteplassen er på din side, og B er allerede inne på den smale strekningen, så det er du som skal bruke møteplassen og vente.", "Кто первый приехал — не важно. Разъезд на твоей стороне, а B уже въехал на узкий участок, поэтому именно тебе нужно заехать в разъезд и подождать."],
         ["Blinker med lysene for å signalisere at B skal rygge tilbake", "Мигаю фарами, чтобы заставить B сдать назад", "Lyssignal for å presse en annen fører til å rygge er unødig bruk av lys og løser ikke situasjonen, det er du som har møteplassen og bør vike.", "Мигать фарами, чтобы заставить другого водителя сдать назад, — ненужное использование света и не решает ситуацию: разъезд на твоей стороне, значит уступать тебе."],
         ["Kjører forbi B i det innsnevrede partiet, vi klemmer oss forbi hverandre", "Проезжаю мимо B прямо в сужении — как-нибудь протиснемся", "Brøytekantene gjør veien smalere enn vanlig, å tvinge begge bilene gjennom samtidig der øker risikoen for kollisjon eller fastkjøring i snøen.", "Снежные брустверы делают дорогу уже обычного, пытаться протиснуть обе машины там одновременно увеличивает риск столкновения или застревания в снегу."]
       ],
@@ -1189,7 +1189,7 @@
       "Ты выезжаешь с парковки у торгового центра на главную дорогу. Машина B едет слева по ближней полосе, а машина C — справа по дальней. Кто уступает?",
       [
         ["Jeg har vikeplikt for både B og C, uansett hvilken retning de kommer fra", "Уступаю я — и B, и C, независимо от того, с какой стороны они едут"],
-        ["Bare for B, siden C er lengst unna og i det andre kjørefeltet", "Только B, потому что C дальше и едет по другой полосе", "Utkjøring fra en parkeringsplass gir vikeplikt for all trafikk på vegen du kjører ut på, uavhengig av avstand eller kjørefelt.", "Выезд с парковки означает уступить всему транспорту на дороге, куда ты выезжаешь, независимо от дистанции или полосы."],
+        ["Bare for B, siden C er lengst unna og i det andre kjørefeltet på hovedveien", "Только B, потому что C дальше и едет по другой полосе главной дороги", "Utkjøring fra en parkeringsplass gir vikeplikt for all trafikk på vegen du kjører ut på, uavhengig av avstand eller kjørefelt.", "Выезд с парковки означает уступить всему транспорту на дороге, куда ты выезжаешь, независимо от дистанции или полосы."],
         ["Ingen, siden høyreregelen avgjør og C kommer fra høyre", "Никому — тут решает правило правой руки, а C едет справа", "Høyreregelen gjelder ikke ved utkjøring fra parkeringsplass, der har du alltid vikeplikt for trafikken på vegen, uansett side.", "При выезде с парковки правило правой руки не действует — там ты всегда уступаешь транспорту на дороге, с какой бы стороны он ни ехал."],
         ["Bare hvis B eller C blinker med lysene", "Только если B или C мигнут фарами", "Vikeplikten din ved utkjøring fra parkeringsplass gjelder uansett om de andre bilene gir et lyssignal eller ikke.", "Твоя обязанность уступить при выезде с парковки действует независимо от того, подают ли другие машины световой сигнал."]
       ],
@@ -1277,7 +1277,7 @@
       "Ты въезжаешь в круговое движение. Фура в полосе слева от тебя едет на тот же съезд и забирает широко, чтобы хватило места на повороте. Что делаешь?",
       [
         ["Jeg holder tilbake og lar vogntoget få plassen det trenger til å svinge, i stedet for å presse meg forbi", "Придерживаю и даю фуре место, которое ей нужно для поворота, а не пытаюсь проскочить рядом"],
-        ["Jeg legger meg tett opp til vogntoget på innsiden, siden jeg har like mye rett til feltet som det", "Прижимаюсь к фуре с внутренней стороны — у меня такое же право на полосу, как у неё", "Et vogntog må svinge bredt for å få plass til henger eller kasse, og kan ikke se eller ta hensyn til en bil som ligger tett innpå i blindsonen.", "Фура должна поворачивать широко, чтобы прицеп или кузов прошли, и просто не видит и не может учесть машину, которая прижалась рядом в слепой зоне."],
+        ["Jeg legger meg tett opp til vogntoget på innsiden, siden jeg har like mye rett til feltet som det, og kan ikke presses ut", "Прижимаюсь к фуре с внутренней стороны: у меня такое же право на полосу, как у неё, и меня нельзя вытеснить", "Et vogntog må svinge bredt for å få plass til henger eller kasse, og kan ikke se eller ta hensyn til en bil som ligger tett innpå i blindsonen.", "Фура должна поворачивать широко, чтобы прицеп или кузов прошли, и просто не видит и не может учесть машину, которая прижалась рядом в слепой зоне."],
         ["Jeg kjører fort forbi vogntoget før det får svingt bredt, siden jeg kom inn i rundkjøringen samtidig", "Проскакиваю мимо фуры, пока она не успела забрать широко — мы ведь въехали в круг одновременно", "Å presse forbi et kjøretøy som trenger bredere svingradius er farlig, uansett hvem som kom inn i rundkjøringen først.", "Пытаться проскочить мимо транспорта, которому нужен широкий радиус поворота, опасно — независимо от того, кто первым въехал в круг."],
         ["Jeg stopper helt i rundkjøringen og venter til vogntoget har kjørt helt ut", "Полностью останавливаюсь в кругу и жду, пока фура не выедет совсем", "Å stoppe midt i rundkjøringen er ikke nødvendig og skaper fare for trafikken bak deg, det er nok å holde avstand og la vogntoget svinge.", "Останавливаться прямо в кругу не нужно и опасно для машин позади — достаточно держать дистанцию и дать фуре повернуть."]
       ],
@@ -1303,7 +1303,7 @@
       "Ты въезжаешь в длинный тоннель и через несколько секунд понимаешь, что проехал нужный тебе съезд. Что делаешь?",
       [
         ["Jeg fortsetter i vanlig fart til jeg kommer ut av tunnelen, og finner en ny vei derfra", "Продолжаю ехать в обычном темпе до выезда из тоннеля, а дальше нахожу новый путь"],
-        ["Jeg snur bilen midt i tunnelen så snart det er en lomme å bruke", "Разворачиваюсь прямо в тоннеле, как только появляется карман для этого", "Havarilommen er for nødstans, ikke for å vende. Å snu i en tunnel er svært farlig: sikten er dårlig, og den som vender, har vikeplikt for all annen trafikk (§ 11 nr 1).", "Карман — для вынужденной остановки, а не для разворота. Разворачиваться в тоннеле очень опасно: обзор плохой, а тот, кто разворачивается, уступает всем (§ 11 nr 1)."],
+        ["Jeg snur bilen midt i tunnelen så snart det er en lomme å bruke, så jeg slipper å kjøre for langt", "Разворачиваюсь прямо в тоннеле, как только появляется карман, чтобы не ехать слишком далеко", "Havarilommen er for nødstans, ikke for å vende. Å snu i en tunnel er svært farlig: sikten er dårlig, og den som vender, har vikeplikt for all annen trafikk (§ 11 nr 1).", "Карман — для вынужденной остановки, а не для разворота. Разворачиваться в тоннеле очень опасно: обзор плохой, а тот, кто разворачивается, уступает всем (§ 11 nr 1)."],
         ["Jeg bremser kraftig ned og rygger tilbake til riktig avkjøring", "Резко торможу и сдаю назад до нужного съезда", "Å rygge i en tunnel er livsfarlig: trafikken bak deg regner ikke med det og har ikke tid til å reagere. På motorveg og motortrafikkveg er rygging dessuten forbudt (§ 11 nr 2).", "Сдавать назад в тоннеле смертельно опасно: машины сзади этого не ждут и не успеют среагировать. А на motorveg и motortrafikkveg задний ход вообще запрещён (§ 11 nr 2)."],
         ["Jeg stopper midt i kjørefeltet for å tenke meg om før jeg kjører videre", "Останавливаюсь прямо в полосе, чтобы подумать, прежде чем ехать дальше", "Det er forbudt å stanse i tunnel (trafikkreglene § 17 nr 1 a), bortsett fra nødstans. Du skal kjøre videre til utgangen.", "Останавливаться в тоннеле запрещено (trafikkreglene § 17 nr 1 a), кроме вынужденной остановки. Нужно ехать дальше до выезда."]
       ],
@@ -1366,7 +1366,7 @@
       [
         ["Jeg har vikeplikt, en bil som svinger skal vike for møtende som kjører rett fram", "Я уступаю — поворачивающая машина уступает встречной, которая едет прямо"],
         ["B har vikeplikt siden jeg kom til krysset litt før B", "У B уступка, ведь я подъехал к перекрёстку чуть раньше", "Det er ikke avgjørende hvem som kom først, den som svinger til venstre, skal vike for møtende trafikk som skal rett fram.", "Кто подъехал первым — не имеет значения: при повороте налево ты уступаешь встречной машине, которая едет прямо."],
-        ["Ingen har vikeplikt, vi kan begge kjøre samtidig siden vegene er like store", "Никто не уступает, можем проехать одновременно — дороги одинаковые", "Det finnes alltid en vikeplikt når to kjøretøy skal gjennom samme punkt i krysset, her er det du som svinger som må vike.", "В такой ситуации уступка всегда есть: раз два пути пересекаются в одной точке, уступает тот, кто поворачивает, то есть ты."],
+        ["Ingen har vikeplikt, vi kan begge kjøre samtidig siden vegene er like store og vi har lik rett", "Никто не уступает, можем проехать одновременно: дороги одинаковые и права у нас равные", "Det finnes alltid en vikeplikt når to kjøretøy skal gjennom samme punkt i krysset, her er det du som svinger som må vike.", "В такой ситуации уступка всегда есть: раз два пути пересекаются в одной точке, уступает тот, кто поворачивает, то есть ты."],
         ["B har vikeplikt siden høyreregelen gjelder, og B kommer fra min venstre side", "Уступает B, ведь действует правило правой руки, а B для меня слева", "B kommer ikke fra venstre, B kommer imot deg. Når du svinger til venstre, kommer B på din høyre side, og da har du vikeplikt (§ 7 nr 2).", "B едет не слева, а навстречу. Когда ты поворачиваешь налево, B оказывается справа от тебя, поэтому уступаешь ты (§ 7 nr 2)."]
       ],
       "Når du svinger til venstre i et kryss, skal du vike for møtende kjøretøy som kommer rett mot deg og skal rett fram eller svinge til høyre. Dette gjelder uansett hvem som kom til krysset først.",
@@ -1392,7 +1392,7 @@
       [
         ["Jeg har vikeplikt: alle skal gi trikken fri veg, også når den kommer fra venstre", "Уступаю я: трамваю уступают все, даже если он едет слева"],
         ["Trikken har vikeplikt, fordi jeg kommer fra høyre for den", "Уступает трамвай, ведь я для него справа", "Høyreregelen gjelder ikke overfor sporvogn. Etter § 10 nr 2 skal alle gi trikken fri veg, uansett hvilken side den kommer fra.", "Правило правой руки к трамваю не применяется. По § 10 nr 2 трамваю уступают все, с какой бы стороны он ни ехал."],
-        ["Ingen av oss har vikeplikt, trikken må følge vanlige vikepliktregler som biler", "Никто не уступает — трамвай подчиняется тем же правилам, что и машины", "For sporvogn gjelder en egen regel: § 10 nr 2 sier at alle skal gi den fri veg og om nødvendig stanse.", "Для трамвая есть отдельное правило: по § 10 nr 2 ему все уступают и при необходимости останавливаются."],
+        ["Ingen av oss har vikeplikt, trikken må følge vanlige vikepliktregler som biler, uten unntak", "Никто не уступает: трамвай подчиняется тем же правилам, что и машины, без исключений", "For sporvogn gjelder en egen regel: § 10 nr 2 sier at alle skal gi den fri veg og om nødvendig stanse.", "Для трамвая есть отдельное правило: по § 10 nr 2 ему все уступают и при необходимости останавливаются."],
         ["Jeg har bare vikeplikt for trikken hvis den ringer med klokken sin", "Уступаю трамваю только если он звонит в звонок", "Plikten til å gi trikken fri veg gjelder uansett om den varsler med lyd eller ikke, det er ingen slik betingelse.", "Обязанность уступить трамваю действует независимо от того, подаёт он звуковой сигнал или нет — такого условия нет."]
       ],
       "Trafikkreglene § 10 nr 2: trafikant skal gi fri veg og om nødvendig stanse for sporvogn og jernbanetog. Høyreregelen gjelder ikke overfor trikken, selv om den kommer fra venstre. (Står det trafikklys, eller vikepliktskilt for trikken, gjelder de foran denne regelen, § 3.)",
@@ -1417,7 +1417,7 @@
       "Из-за дорожных работ одна полоса закрыта, конусы заставляют поток слиться в одну полосу. Ты едешь по закрывающейся полосе. Как правильно поступить?",
       [
         ["Jeg blinker, tilpasser farten og fletter inn vekselvis med bilene i det åpne feltet der feltene går sammen", "Включаю поворотник, подстраиваю скорость и встраиваюсь поочерёдно с машинами из открытой полосы там, где полосы сливаются"],
-        ["Jeg har vikeplikt for alle i det åpne feltet og må vente til det er helt tomt før jeg kjører inn", "Я обязан уступить всем в открытой полосе и должен ждать, пока она полностью не опустеет", "Når antallet kjørefelt reduseres, gjelder ikke den vanlige vikeplikten ved feltskifte (§ 8 nr 1). Farten skal tilpasses gjensidig, så bilene kjører inn vekselvis.", "Когда число полос сокращается, обычная обязанность уступать при перестроении не действует (§ 8 nr 1). Скорость подстраивают обе стороны, и машины встраиваются поочерёдно."],
+        ["Jeg har vikeplikt for alle i det åpne feltet og må vente til det er helt tomt før jeg kjører inn, selv om det tar flere minutter", "Я обязан уступить всем в открытой полосе и должен ждать, пока она полностью не опустеет, даже если это займёт несколько минут", "Når antallet kjørefelt reduseres, gjelder ikke den vanlige vikeplikten ved feltskifte (§ 8 nr 1). Farten skal tilpasses gjensidig, så bilene kjører inn vekselvis.", "Когда число полос сокращается, обычная обязанность уступать при перестроении не действует (§ 8 nr 1). Скорость подстраивают обе стороны, и машины встраиваются поочерёдно."],
         ["Jeg stopper helt og venter på at en annen bil skal vinke meg inn i det åpne feltet", "Полностью останавливаюсь и жду, когда другая машина махнёт мне, пропуская в открытую полосу", "Du skal ikke stoppe i kjørefeltet og vente på et tegn. Tilpass farten mens du kjører, og flett inn vekselvis.", "Не нужно останавливаться в полосе и ждать знака. Подстрой скорость на ходу и встраивайся поочерёдно."],
         ["Jeg øker farten for å komme forbi flest mulig biler før feltet stenger helt", "Увеличиваю скорость, чтобы обогнать как можно больше машин, пока полоса не закрылась окончательно", "Å øke farten for å kjøre forbi andre øker risikoen for kollisjon ved selve sammenflettingen. Farten skal tilpasses trafikken i det andre feltet.", "Разгон, чтобы обогнать других перед слиянием, повышает риск столкновения в самом месте сужения. Скорость нужно подстраивать под соседнюю полосу."]
       ],

@@ -154,7 +154,7 @@
                 const cls = ["option", o.image ? "option-image" : "", q.multi ? "option-multi" : "", isSel(it, i) ? "is-selected" : ""];
                 if (revealed) { if (o.correct) cls.push("is-correct"); else if (isSel(it, i)) cls.push("is-wrong"); }
                 return `
-                <button class="${cls.join(" ")}" data-action="select" data-index="${i}" ${revealed ? "disabled" : ""}>
+                <button class="${cls.join(" ")}" data-action="select" data-index="${i}" aria-pressed="${isSel(it, i) ? "true" : "false"}" ${revealed ? "disabled" : ""}>
                   <span class="option-letter">${"ABCD"[i]}</span>
                   ${o.image ? `<span class="option-pic">${o.image}</span>` : ""}
                   <span class="option-body ${o.image && !revealed ? "option-body-hidden" : ""}">
@@ -211,7 +211,7 @@
           if (isDouble && !exam) {
             if (isMulti(it)) { if (!(it.selected || []).includes(idx)) it.selected = (it.selected || []).concat(idx); }
             else it.selected = idx;
-            container.querySelectorAll("[data-action=select]").forEach((b, i) => b.classList.toggle("is-selected", isSel(it, i)));
+            container.querySelectorAll("[data-action=select]").forEach((b, i) => { b.classList.toggle("is-selected", isSel(it, i)); b.setAttribute("aria-pressed", isSel(it, i) ? "true" : "false"); });
             const chk = container.querySelector("[data-action=check]");
             if (chk) { chk.disabled = false; chk.click(); }
             return;
@@ -222,7 +222,7 @@
           } else {
             it.selected = idx;
           }
-          container.querySelectorAll("[data-action=select]").forEach((b, i) => b.classList.toggle("is-selected", isSel(it, i)));
+          container.querySelectorAll("[data-action=select]").forEach((b, i) => { b.classList.toggle("is-selected", isSel(it, i)); b.setAttribute("aria-pressed", isSel(it, i) ? "true" : "false"); });
           const check = container.querySelector("[data-action=check]");
           if (check) check.disabled = !hasSel(it);
           if (exam) {
@@ -241,6 +241,9 @@
         session.showRu = false;
         window.Storage.recordAnswer(it.base, isOk(it));
         renderQuestion();
+        /* для скринридера: результат проверки зачитывается */
+        const live = document.getElementById("sr-live");
+        if (live) { live.textContent = ""; setTimeout(() => { live.textContent = isOk(it) ? "Riktig! " + t("Верно!") : "Feil. " + t("Неверно"); }, 50); }
         const fb = container.querySelector(".feedback");
         if (fb) fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
       };

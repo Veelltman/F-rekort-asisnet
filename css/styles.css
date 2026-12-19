@@ -725,6 +725,7 @@ main {
 .circle-name { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .crown { color: var(--warn-strong); }
 .good-text { color: var(--ok); font-weight: 650; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .danger-text { color: var(--danger); font-weight: 650; }
 .pin-reset { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
 .pin-reset summary { cursor: pointer; font-weight: 650; color: var(--brand-ink); font-size: 0.9rem; }

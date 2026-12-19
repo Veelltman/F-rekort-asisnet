@@ -146,6 +146,38 @@
     window.scrollTo(0, y);                    /* не прыгать наверх */
   };
 
+  /* Копия прогресса в файл (для тех, кто не вошёл в аккаунт): браузер может стереть данные сайта */
+  function backupSave() {
+    const blob = new Blob([JSON.stringify({ app: "teoriklar", v: 1, name: S.getCurrentProfile(), state: S.exportState() })], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "teoriklar-progress-" + S.todayKey() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    if (window.PWA && window.PWA.toast) window.PWA.toast(tr("Копия сохранена в файл"));
+  }
+  function backupLoad() {
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = "application/json,.json";
+    inp.onchange = async () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      try {
+        if (f.size > 2000000) throw new Error("big");
+        const data = JSON.parse(await f.text());
+        const st = data && data.state ? data.state : data;
+        if (!st || typeof st !== "object" || !st.answers || typeof st.answers !== "object" || Array.isArray(st.answers)) throw new Error("bad");
+        S.mergeInto(st);
+        if (C.isLoggedIn()) C.schedulePush(true);
+        if (window.PWA && window.PWA.toast) window.PWA.toast(tr("Прогресс загружен, вопросов:") + " " + Object.keys(st.answers).length);
+        go("home");
+      } catch (e) {
+        if (window.PWA && window.PWA.toast) window.PWA.toast(tr("Не удалось прочитать файл копии"));
+      }
+    };
+    inp.click();
+  }
+
   function openProfileMenu() {
     const existing = document.querySelector(".profile-menu");
     if (existing) { existing.remove(); return; }
@@ -713,9 +745,14 @@
           </div>` : ""}
       </div>
       <div class="danger-zone">
+        <p class="muted" style="margin:0 0 8px">${tr("Копия прогресса в файле защитит его, если браузер сотрёт данные сайта.")}</p>
+        <button class="btn btn-ghost" id="backup-save">${icon("download")}${tr("Сохранить копию прогресса")}</button>
+        <button class="btn btn-ghost" id="backup-load">${icon("refresh")}${tr("Загрузить копию из файла")}</button>
         <button class="btn btn-ghost" id="reset-progress">${tr("Сбросить прогресс этого профиля")}</button>
       </div>`;
     /* обработчик в JS, а не в onclick="…": кавычка в имени профиля ломала строку */
+    document.getElementById("backup-save").onclick = backupSave;
+    document.getElementById("backup-load").onclick = backupLoad;
     document.getElementById("reset-progress").onclick = () => {
       if (confirm(`${tr("Стереть весь прогресс профиля «")}${S.getCurrentProfile()}»?`)) { S.reset(); go("home"); }
     };
